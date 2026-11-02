@@ -1,0 +1,19 @@
+# =========================================================
+# Racine du projet : seules les pages de l'application sont publiques.
+# Indispensable dès que le site est exposé (tunnel cloudflared, hébergeur…).
+# Les règles propres à views/, config/ et uploads/ restent dans leurs .htaccess.
+# =========================================================
+
+# 1. Pas de liste des fichiers quand on ouvre un dossier sans page d'accueil
+Options -Indexes
+
+# 2. Dossiers internes jamais accessibles depuis le navigateur :
+#    dépôt git et dossiers cachés, bibliothèques composer, fichiers PHP inclus, scripts SQL.
+#    (publique/vendor/ — Bootstrap, Leaflet — reste servi normalement)
+RedirectMatch 404 "^(?!.*/publique/).*/(\.[^/]+|vendor|includes|migrations)(/|$)"
+
+# 3. Fichiers sensibles ou inutiles au site : export de la base, notes,
+#    configuration composer, sources des diagrammes, fichiers cachés (.gitignore, .sql…)
+<FilesMatch "(?i)\.(sql|txt|md|log|bak|old|tmp|ini|env|lock|json|puml)$|^\.|^read$">
+    Require all denied
+</FilesMatch>

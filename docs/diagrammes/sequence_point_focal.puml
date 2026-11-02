@@ -1,0 +1,180 @@
+@startuml sequence_point_focal
+' Diagramme de séquence — acteur Point focal
+' Plateforme de consultation des avis citoyens (MRRI)
+' Rendu : https://www.plantuml.com/plantuml ou extension PlantUML de VS Code
+
+title Diagramme de séquence — Point focal
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+autonumber
+
+actor "Point focal" as PF
+boundary "Vue\n(pages HTML/Bootstrap)" as V
+control "Contrôleur\n(scripts PHP)" as C
+entity "Modèle\n(requêtes PDO)" as M
+database "Base MySQL" as BD
+collections "Serveur de fichiers\n(uploads/)" as FS
+
+== 1. Authentification ==
+PF -> V : Ouvrir la page de connexion
+V --> PF : Formulaire (identifiant, mot de passe, jeton CSRF)
+PF -> C : Soumettre identifiant + mot de passe
+activate C
+C -> C : Vérifier le jeton CSRF
+C -> M : Compter les tentatives récentes (IP, identifiant)
+M -> BD : SELECT COUNT(*) FROM tentatives_connexion
+BD --> M : nombre de tentatives
+M --> C : nombre de tentatives
+alt trop de tentatives
+  C --> V : Message « compte temporairement bloqué »
+  V --> PF : Afficher l'erreur
+else tentatives autorisées
+  C -> M : Rechercher l'utilisateur
+  M -> BD : SELECT * FROM utilisateurs WHERE username = ?
+  BD --> M : utilisateur
+  M --> C : utilisateur
+  C -> C : password_verify()
+  alt identifiants invalides
+    C -> M : Enregistrer l'échec
+    M -> BD : INSERT INTO tentatives_connexion
+    C --> V : Message « identifiants incorrects »
+    V --> PF : Afficher l'erreur
+  else identifiants valides et rôle = point_focal
+    C -> M : Effacer les tentatives
+    M -> BD : DELETE FROM tentatives_connexion
+    C -> C : Ouvrir la session (user_id, role)
+    C --> V : Rediriger vers le tableau de bord
+  end
+end
+deactivate C
+
+== 2. Tableau de bord ==
+PF -> C : Accéder au tableau de bord
+activate C
+C -> C : is_authenticated() + rôle = point_focal
+C -> M : Charger la structure rattachée
+M -> BD : SELECT * FROM structure WHERE id_responsable = ?
+BD --> M : structure
+C -> M : Compter actualités et documents
+M -> BD : SELECT COUNT(*) FROM actualites / documents
+BD --> M : statistiques
+M --> C : structure + statistiques
+C --> V : Données du tableau de bord
+deactivate C
+V --> PF : Afficher le tableau de bord
+
+== 3. Opérations du point focal ==
+note over PF, BD
+  Chaque requête POST passe d'abord par :
+  vérification de la session, du rôle point_focal,
+  du jeton CSRF et de la structure rattachée au compte.
+end note
+
+alt Créer une consultation
+  PF -> V : Remplir titre, contenu, date de fermeture
+  V -> C : POST mes_consultations.php (action = creer)
+  activate C
+  C -> C : Valider la saisie (titre 3–255 car., contenu ≥ 10, date non passée)
+  alt saisie invalide
+    C --> V : Message d'erreur
+    V --> PF : Afficher l'erreur
+  else saisie valide
+    C -> M : creer_consultation()
+    M -> BD : INSERT INTO consultations (statut = 'ouverte')
+    BD --> M : OK
+    M --> C : succès
+    C --> V : Message flash « Consultation publiée »
+    V --> PF : Liste des consultations mise à jour
+  end
+  deactivate C
+
+else Fermer une consultation
+  PF -> V : Cliquer sur « Fermer »
+  V -> C : POST mes_consultations.php (action = fermer)
+  activate C
+  C -> M : fermer_consultation(id, id_structure)
+  M -> BD : UPDATE consultations SET statut = 'fermee'\nWHERE id = ? AND id_structure = ? AND statut = 'ouverte'
+  BD --> M : lignes modifiées
+  M --> C : vrai / faux
+  C --> V : « Consultation fermée » ou « Action impossible »
+  deactivate C
+  V --> PF : Afficher le résultat
+
+else Publier une actualité
+  PF -> V : Saisir titre, contenu, photos
+  V -> C : POST ajouter_actualite.php
+  activate C
+  C -> M : Enregistrer l'actualité
+  M -> BD : INSERT INTO actualites
+  BD --> M : id_actualite
+  loop pour chaque photo valide
+    C -> C : Vérifier type et taille
+    C -> FS : move_uploaded_file()
+    C -> M : Enregistrer la photo
+    M -> BD : INSERT INTO actualites_photos
+  end
+  C --> V : Message flash (succès ou avertissement)
+  deactivate C
+  V --> PF : Tableau de bord
+
+else Supprimer une actualité
+  PF -> V : Cliquer sur « Supprimer »
+  V -> C : POST supprimer_actualites.php
+  activate C
+  C -> M : Vérifier que l'actualité appartient à la structure
+  M -> BD : SELECT id_actu WHERE id_actu = ? AND id_structure = ?
+  BD --> M : résultat
+  alt actualité d'une autre structure
+    C --> PF : « Action non autorisée »
+  else actualité autorisée
+    C -> M : Transaction de suppression
+    M -> BD : BEGIN ; DELETE actualites_photos ; DELETE actualites ; COMMIT
+    C -> FS : Supprimer les fichiers photos
+    C --> V : Message flash « Actualité supprimée »
+    V --> PF : Liste des actualités
+  end
+  deactivate C
+
+else Déposer un document
+  PF -> V : Choisir titre, visibilité, fichier
+  V -> C : POST upload.php
+  activate C
+  C -> C : Valider titre, visibilité (public/privé), type de fichier
+  alt fichier refusé
+    C --> V : Message d'erreur
+    V --> PF : Afficher l'erreur
+  else fichier accepté
+    C -> FS : move_uploaded_file() (nom aléatoire)
+    C -> M : Enregistrer le document
+    M -> BD : INSERT INTO documents (nom_affichage, doc_url, est_public, id_structure)
+    C --> V : Message flash « Document téléversé »
+    V --> PF : Tableau de bord
+  end
+  deactivate C
+
+else Modifier la fiche de la structure
+  PF -> V : Modifier les informations, logo, photos
+  V -> C : POST modifier_structure.php
+  activate C
+  C -> C : Valider les champs et coordonnées GPS
+  opt nouveau logo ou nouvelles photos
+    C -> FS : move_uploaded_file()
+    C -> M : Enregistrer les photos
+    M -> BD : INSERT INTO structure_photos
+  end
+  C -> M : Mettre à jour la structure
+  M -> BD : UPDATE structure SET ... WHERE id_struc = ?
+  C --> V : Message flash
+  deactivate C
+  V --> PF : Tableau de bord
+end
+
+== 4. Déconnexion ==
+PF -> C : Cliquer sur « Déconnexion »
+activate C
+C -> C : session_unset() + session_destroy()
+C --> V : Rediriger vers la page de connexion
+deactivate C
+V --> PF : Page de connexion
+
+@enduml

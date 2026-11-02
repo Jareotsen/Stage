@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séquence Point focal</title>
+<style>
+  body { margin: 0; padding: 24px 16px; background: #fff; color: #1f2937; font-family: system-ui, sans-serif; }
+  h1 { font-size: 1.25rem; text-align: center; margin: 0 0 4px; }
+  p { text-align: center; color: #6b7280; margin: 0 0 24px; font-size: .9rem; }
+  .mermaid { max-width: 1400px; margin: 0 auto; }
+</style>
+</head>
+<body>
+<h1>Diagramme de séquence — Point focal</h1>
+<p>Plateforme de consultation des avis citoyens · architecture MVC (PHP / MySQL)</p>
+
+<pre class="mermaid">
+sequenceDiagram
+    autonumber
+    actor PF as Point focal
+    participant V as Vue (HTML/Bootstrap)
+    participant C as Contrôleur (PHP)
+    participant M as Modèle (PDO)
+    participant BD as Base MySQL
+    participant FS as Serveur de fichiers
+
+    rect rgba(37, 99, 235, 0.06)
+    Note over PF,FS: 1. Authentification
+    PF->>V: Ouvrir la page de connexion
+    V-->>PF: Formulaire (identifiant, mot de passe, jeton CSRF)
+    PF->>+C: Soumettre identifiant + mot de passe
+    C->>C: Vérifier le jeton CSRF
+    C->>M: Compter les tentatives récentes
+    M->>BD: SELECT COUNT(*) FROM tentatives_connexion
+    BD-->>M: nombre de tentatives
+    M-->>C: nombre de tentatives
+    alt trop de tentatives
+        C-->>V: « Compte temporairement bloqué »
+        V-->>PF: Afficher l'erreur
+    else tentatives autorisées
+        C->>M: Rechercher l'utilisateur
+        M->>BD: SELECT * FROM utilisateurs WHERE username = ?
+        BD-->>M: utilisateur
+        M-->>C: utilisateur
+        C->>C: password_verify()
+        alt identifiants invalides
+            C->>M: Enregistrer l'échec
+            M->>BD: INSERT INTO tentatives_connexion
+            C-->>V: « Identifiants incorrects »
+            V-->>PF: Afficher l'erreur
+        else identifiants valides et rôle = point_focal
+            C->>M: Effacer les tentatives
+            M->>BD: DELETE FROM tentatives_connexion
+            C->>C: Ouvrir la session (user_id, role)
+            C-->>V: Rediriger vers le tableau de bord
+        end
+    end
+    deactivate C
+    end
+
+    rect rgba(16, 185, 129, 0.06)
+    Note over PF,FS: 2. Tableau de bord
+    PF->>+C: Accéder au tableau de bord
+    C->>C: is_authenticated() + rôle = point_focal
+    C->>M: Charger la structure rattachée
+    M->>BD: SELECT * FROM structure WHERE id_responsable = ?
+    BD-->>M: structure
+    C->>M: Compter actualités et documents
+    M->>BD: SELECT COUNT(*) FROM actualites / documents
+    BD-->>M: statistiques
+    M-->>C: structure + statistiques
+    C-->>-V: Données du tableau de bord
+    V-->>PF: Afficher le tableau de bord
+    end
+
+    Note over PF,FS: 3. Opérations — chaque POST vérifie session, rôle point_focal, jeton CSRF et structure rattachée
+    alt Créer une consultation
+        PF->>V: Remplir titre, contenu, date de fermeture
+        V->>+C: POST mes_consultations.php (action = creer)
+        C->>C: Valider (titre 3–255 car., contenu ≥ 10, date non passée)
+        alt saisie invalide
+            C-->>V: Message d'erreur
+            V-->>PF: Afficher l'erreur
+        else saisie valide
+            C->>M: creer_consultation()
+            M->>BD: INSERT INTO consultations (statut = 'ouverte')
+            BD-->>M: OK
+            M-->>C: succès
+            C-->>V: « Consultation publiée »
+            V-->>PF: Liste des consultations mise à jour
+        end
+        deactivate C
+    else Fermer une consultation
+        PF->>V: Cliquer sur « Fermer »
+        V->>+C: POST mes_consultations.php (action = fermer)
+        C->>M: fermer_consultation(id, id_structure)
+        M->>BD: UPDATE consultations SET statut = 'fermee' WHERE id = ? AND id_structure = ? AND statut = 'ouverte'
+        BD-->>M: lignes modifiées
+        M-->>C: vrai / faux
+        C-->>-V: « Consultation fermée » ou « Action impossible »
+        V-->>PF: Afficher le résultat
+    else Publier une actualité
+        PF->>V: Saisir titre, contenu, photos
+        V->>+C: POST ajouter_actualite.php
+        C->>M: Enregistrer l'actualité
+        M->>BD: INSERT INTO actualites
+        BD-->>M: id_actualite
+        loop pour chaque photo valide
+            C->>C: Vérifier type et taille
+            C->>FS: move_uploaded_file()
+            C->>M: Enregistrer la photo
+            M->>BD: INSERT INTO actualites_photos
+        end
+        C-->>-V: Message (succès ou avertissement)
+        V-->>PF: Tableau de bord
+    else Supprimer une actualité
+        PF->>V: Cliquer sur « Supprimer »
+        V->>+C: POST supprimer_actualites.php
+        C->>M: Vérifier que l'actualité appartient à la structure
+        M->>BD: SELECT id_actu WHERE id_actu = ? AND id_structure = ?
+        BD-->>M: résultat
+        alt actualité d'une autre structure
+            C-->>PF: « Action non autorisée »
+        else actualité autorisée
+            C->>M: Transaction de suppression
+            M->>BD: BEGIN · DELETE actualites_photos · DELETE actualites · COMMIT
+            C->>FS: Supprimer les fichiers photos
+            C-->>V: « Actualité supprimée »
+            V-->>PF: Liste des actualités
+        end
+        deactivate C
+    else Déposer un document
+        PF->>V: Choisir titre, visibilité, fichier
+        V->>+C: POST upload.php
+        C->>C: Valider titre, visibilité (public/privé), type de fichier
+        alt fichier refusé
+            C-->>V: Message d'erreur
+            V-->>PF: Afficher l'erreur
+        else fichier accepté
+            C->>FS: move_uploaded_file() (nom aléatoire)
+            C->>M: Enregistrer le document
+            M->>BD: INSERT INTO documents (nom_affichage, doc_url, est_public, id_structure)
+            C-->>V: « Document téléversé »
+            V-->>PF: Tableau de bord
+        end
+        deactivate C
+    else Modifier la fiche de la structure
+        PF->>V: Modifier informations, logo, photos
+        V->>+C: POST modifier_structure.php
+        C->>C: Valider les champs et coordonnées GPS
+        opt nouveau logo ou nouvelles photos
+            C->>FS: move_uploaded_file()
+            C->>M: Enregistrer les photos
+            M->>BD: INSERT INTO structure_photos
+        end
+        C->>M: Mettre à jour la structure
+        M->>BD: UPDATE structure SET … WHERE id_struc = ?
+        C-->>-V: Message de confirmation
+        V-->>PF: Tableau de bord
+    end
+
+    rect rgba(239, 68, 68, 0.06)
+    Note over PF,FS: 4. Déconnexion
+    PF->>+C: Cliquer sur « Déconnexion »
+    C->>C: session_unset() + session_destroy()
+    C-->>-V: Rediriger vers la page de connexion
+    V-->>PF: Page de connexion
+    end
+</pre>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({ startOnLoad: true, theme: 'default', sequence: { mirrorActors: true, showSequenceNumbers: true, wrap: true, width: 170 } });
+</script>
+</body>
+</html>
