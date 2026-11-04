@@ -63,25 +63,19 @@ if (televersement_trop_volumineux()) {
 }
 
 /* =========================================================
-   CONTRIBUTIONS (tous statuts) + votes
+   CONTRIBUTIONS VALIDÉES + votes. Les contributions en attente de modération
+   ou rejetées ne sont jamais chargées pour le conseiller membre.
    ========================================================= */
-$filtreStatut = in_array($_GET['statut'] ?? '', ['en_attente', 'validee', 'rejetee'], true) ? $_GET['statut'] : '';
-
-$compteurs = $db->prepare("SELECT statut, COUNT(*) FROM contributions WHERE id_consultation = :id GROUP BY statut");
-$compteurs->execute([':id' => $idConsultation]);
-$nbParStatut = array_map('intval', $compteurs->fetchAll(PDO::FETCH_KEY_PAIR)) + ['en_attente' => 0, 'validee' => 0, 'rejetee' => 0];
-
-$sqlContrib =
-    "SELECT c.id_contribution, c.email_contributeur, c.contenu, c.statut, c.date_contribution,
+$contribStmt = $db->prepare(
+    "SELECT c.id_contribution, c.email_contributeur, c.contenu, c.date_contribution,
             SUM(v.valeur_vote = 'pour') AS nb_pour, SUM(v.valeur_vote = 'contre') AS nb_contre
      FROM contributions c
      LEFT JOIN votes v ON v.id_contribution = c.id_contribution
-     WHERE c.id_consultation = :id"
-    . ($filtreStatut !== '' ? " AND c.statut = :statut" : "") .
-    " GROUP BY c.id_contribution
-     ORDER BY c.date_contribution DESC";
-$contribStmt = $db->prepare($sqlContrib);
-$contribStmt->execute([':id' => $idConsultation] + ($filtreStatut !== '' ? [':statut' => $filtreStatut] : []));
+     WHERE c.id_consultation = :id AND c.statut = 'validee'
+     GROUP BY c.id_contribution
+     ORDER BY c.date_contribution DESC"
+);
+$contribStmt->execute([':id' => $idConsultation]);
 $contributions = $contribStmt->fetchAll(PDO::FETCH_ASSOC);
 
 /* =========================================================
@@ -99,7 +93,6 @@ $documents = $docsStmt->fetchAll(PDO::FETCH_ASSOC);
 
 $ouverte = consultationEstOuverte($consultation);
 $token = generer_token_csrf();
-$libellesStatuts = ['en_attente' => 'En attente', 'validee' => 'Validée', 'rejetee' => 'Rejetée'];
 
 require '../../includes/header_dashboard.php';
 ?>
@@ -107,8 +100,8 @@ require '../../includes/header_dashboard.php';
 <style>
     .cm-badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: .7rem; font-weight: 700; white-space: nowrap; }
     .cm-badge.ouverte, .cm-badge.validee, .cm-badge.public { background: #E5F5EC; color: #0B6B3A; }
-    .cm-badge.fermee, .cm-badge.rejetee { background: #EEF1F2; color: #667085; }
-    .cm-badge.en_attente, .cm-badge.theme { background: #FFF4DB; color: #8A5A00; }
+    .cm-badge.fermee { background: #EEF1F2; color: #667085; }
+    .cm-badge.theme { background: #FFF4DB; color: #8A5A00; }
     .cm-badge.confidentiel { background: #FDECEC; color: #B42318; }
     .cm-texte { white-space: pre-line; font-size: .9rem; line-height: 1.65; color: #344054; max-height: 340px; overflow-y: auto; }
     .cm-onglets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
@@ -179,34 +172,26 @@ require '../../includes/header_dashboard.php';
 
                     <div class="mrri-panel" id="contributions">
                         <div class="mrri-panel-header">
-                            <h2 class="mrri-panel-title">Avis des citoyens (<?= array_sum($nbParStatut) ?>)</h2>
+                            <h2 class="mrri-panel-title">Avis des citoyens (<?= count($contributions) ?>)</h2>
                         </div>
                         <div class="mrri-panel-body">
-                            <nav class="cm-onglets" aria-label="Filtrer par statut">
-                                <a href="<?= echapper($urlPage) ?>#contributions" class="<?= $filtreStatut === '' ? 'actif' : '' ?>">Toutes (<?= array_sum($nbParStatut) ?>)</a>
-                                <?php foreach ($libellesStatuts as $cle => $libelle): ?>
-                                    <a href="<?= echapper($urlPage . '&statut=' . $cle) ?>#contributions" class="<?= $filtreStatut === $cle ? 'actif' : '' ?>"><?= $libelle ?> (<?= $nbParStatut[$cle] ?>)</a>
-                                <?php endforeach; ?>
-                            </nav>
+                            <p class="mrri-page-description" style="margin-top:0;">Contributions validées par la modération.</p>
 
                             <?php if (empty($contributions)): ?>
-                                <p class="mrri-page-description">Aucune contribution<?= $filtreStatut !== '' ? ' avec ce statut' : '' ?>.</p>
+                                <p class="mrri-page-description">Aucune contribution validée pour le moment.</p>
                             <?php endif; ?>
 
                             <?php foreach ($contributions as $contrib): ?>
                                 <article class="cm-contrib">
                                     <div class="cm-contrib-tete">
-                                        <span class="cm-badge <?= echapper($contrib['statut']) ?>"><?= $libellesStatuts[$contrib['statut']] ?? echapper($contrib['statut']) ?></span>
                                         <span><?= echapper(masquerEmail((string) $contrib['email_contributeur'])) ?></span>
                                         <span>· <?= formaterDateFr($contrib['date_contribution']) ?></span>
                                     </div>
                                     <p><?= echapper($contrib['contenu']) ?></p>
-                                    <?php if ($contrib['statut'] === 'validee'): ?>
-                                        <div class="cm-votes">
-                                            <span class="pour"><i class="bi bi-hand-thumbs-up" aria-hidden="true"></i> <?= (int) $contrib['nb_pour'] ?> pour</span>
-                                            <span class="contre"><i class="bi bi-hand-thumbs-down" aria-hidden="true"></i> <?= (int) $contrib['nb_contre'] ?> contre</span>
-                                        </div>
-                                    <?php endif; ?>
+                                    <div class="cm-votes">
+                                        <span class="pour"><i class="bi bi-hand-thumbs-up" aria-hidden="true"></i> <?= (int) $contrib['nb_pour'] ?> pour</span>
+                                        <span class="contre"><i class="bi bi-hand-thumbs-down" aria-hidden="true"></i> <?= (int) $contrib['nb_contre'] ?> contre</span>
+                                    </div>
                                 </article>
                             <?php endforeach; ?>
                         </div>

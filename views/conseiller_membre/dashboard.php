@@ -17,7 +17,7 @@ if ($_SESSION['role'] !== 'conseiller_membre') {
 $conditionOuverte = "co.statut = 'ouverte' AND (co.date_fermeture IS NULL OR co.date_fermeture >= NOW())";
 
 $nbOuvertes = (int) $db->query("SELECT COUNT(*) FROM consultations co WHERE $conditionOuverte")->fetchColumn();
-$nbContributions = (int) $db->query("SELECT COUNT(*) FROM contributions")->fetchColumn();
+$nbContributions = (int) $db->query("SELECT COUNT(*) FROM contributions WHERE statut = 'validee'")->fetchColumn();
 $nbConfidentiels = (int) $db->query("SELECT COUNT(*) FROM documents WHERE est_public = 0")->fetchColumn();
 
 /* =========================================================
@@ -47,8 +47,7 @@ $whereSQL = $conditions ? ' WHERE ' . implode(' AND ', $conditions) : '';
 $liste = $db->prepare(
     "SELECT co.id_consultation, co.titre, co.theme, co.statut, co.date_ouverture, co.date_fermeture,
             co.id_structure, s.nom_struc, s.sigle,
-            (SELECT COUNT(*) FROM contributions c WHERE c.id_consultation = co.id_consultation) AS nb_contributions,
-            (SELECT COUNT(*) FROM contributions c WHERE c.id_consultation = co.id_consultation AND c.statut = 'en_attente') AS nb_en_attente,
+            (SELECT COUNT(*) FROM contributions c WHERE c.id_consultation = co.id_consultation AND c.statut = 'validee') AS nb_contributions,
             (SELECT COUNT(*) FROM documents d WHERE d.id_consultation = co.id_consultation) AS nb_documents
      FROM consultations co
      LEFT JOIN structure s ON s.id_struc = co.id_structure"
@@ -72,7 +71,6 @@ require '../../includes/header_dashboard.php';
     .cm-badge.ouverte { background: #E5F5EC; color: #0B6B3A; }
     .cm-badge.fermee { background: #EEF1F2; color: #667085; }
     .cm-badge.theme { background: #FFF4DB; color: #8A5A00; }
-    .cm-attente { color: #8A5A00; font-size: .74rem; font-weight: 700; }
     .cm-lien { color: #1B3FAE; font-weight: 700; font-size: .8rem; white-space: nowrap; }
 </style>
 
@@ -119,7 +117,7 @@ require '../../includes/header_dashboard.php';
                     <div class="mrri-stat-icon">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="currentColor" fill-opacity=".16"/><path d="M8 9h8"/><path d="M8 13h5"/></svg>
                     </div>
-                    <div class="mrri-stat-label">Contributions reçues</div>
+                    <div class="mrri-stat-label">Contributions validées</div>
                     <div class="mrri-stat-value"><?= $nbContributions ?></div>
                 </div>
                 <div class="mrri-stat-card stat-or">
@@ -195,9 +193,6 @@ require '../../includes/header_dashboard.php';
                                         <td><?= !empty($c['date_fermeture']) ? formaterDateFr($c['date_fermeture']) : '—' ?></td>
                                         <td>
                                             <?= (int) $c['nb_contributions'] ?>
-                                            <?php if ((int) $c['nb_en_attente'] > 0): ?>
-                                                <br><span class="cm-attente"><?= (int) $c['nb_en_attente'] ?> en attente</span>
-                                            <?php endif; ?>
                                         </td>
                                         <td><?= (int) $c['nb_documents'] ?></td>
                                         <td><a class="cm-lien" href="consultation.php?id=<?= (int) $c['id_consultation'] ?>">Ouvrir le dossier →</a></td>
