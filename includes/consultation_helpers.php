@@ -25,3 +25,21 @@ if (!function_exists('echapper')) {
     }
 }
  
+
+if (!defined('THEMES_CONSULTATION')) {
+    // Clé stockée en base => libellé affiché (même ordre partout)
+    define('THEMES_CONSULTATION', [
+        'economie'        => 'Économie',
+        'social'          => 'Social',
+        'culturel'        => 'Culturel',
+        'environnemental' => 'Environnemental',
+    ]);
+}
+
+if (!function_exists('libelleTheme')) {
+    /** Libellé d'un thème ; les anciennes consultations sans thème sont « Non classée ». */
+    function libelleTheme(?string $theme): string
+    {
+        return THEMES_CONSULTATION[$theme ?? ''] ?? 'Non classée';
+    }
+}

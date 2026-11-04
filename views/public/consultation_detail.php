@@ -18,7 +18,7 @@ $consultation = null;
 if ($id !== '' && ctype_digit((string) $id)) {
     $id = (int) $id;
     $stmt = $db->prepare(
-        "SELECT c.id_consultation, c.titre, c.contenu, c.date_ouverture, c.date_fermeture,
+        "SELECT c.id_consultation, c.titre, c.contenu, c.theme, c.date_ouverture, c.date_fermeture,
                 c.statut, c.id_structure, s.nom_struc, s.sigle
          FROM consultations c
          LEFT JOIN structure s ON c.id_structure = s.id_struc
@@ -430,6 +430,20 @@ $afficherTexte = static function (?string $texte): string {
 };
 
 $nbContributions = count($contributions);
+
+// Documents publics joints par le point focal ou le ministère (jamais les notes confidentielles des conseillers)
+$documentsConsultation = [];
+if ($consultation) {
+    $docsStmt = $db->prepare(
+        "SELECT id_document, nom_affichage, doc_url, date_ajout
+         FROM documents
+         WHERE id_consultation = :id AND est_public = 1
+         ORDER BY date_ajout DESC, id_document DESC"
+    );
+    $docsStmt->execute([':id' => $consultation['id_consultation']]);
+    $documentsConsultation = $docsStmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
 $joursRestants = null;
 if ($consultation && $ouverte && !empty($consultation['date_fermeture'])) {
     // Jours calendaires jusqu'à la clôture, comme sur la liste des consultations
@@ -472,6 +486,16 @@ require '../../includes/header.php';
 .cdp-texte h3 { margin: 1.8rem 0 .6rem; color: var(--acc-encre); font-family: var(--font-title); font-size: 1.2rem; font-weight: 600; }
 .cdp-texte h3:first-child { margin-top: 0; }
 .cdp-texte > :last-child { margin-bottom: 0; }
+
+/* Documents joints */
+.cdp-docs { margin: 0; padding: 0; list-style: none; border: 1px solid var(--acc-ligne); border-radius: 4px; background: #fff; }
+.cdp-docs li { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; padding: .9rem 1.1rem; }
+.cdp-docs li + li { border-top: 1px solid var(--acc-ligne); }
+.cdp-docs .bi-file-earmark-text { color: var(--acc-bleu); font-size: 1.2rem; }
+.cdp-doc-nom { flex: 1 1 200px; min-width: 0; color: var(--acc-encre); font-weight: 700; overflow-wrap: anywhere; }
+.cdp-doc-nom:hover { color: var(--acc-bleu-fonce); }
+.cdp-doc-ext { padding: .1rem .5rem; border-radius: 2px; background: var(--acc-fond); color: var(--acc-gris); font-size: .7rem; font-weight: 800; }
+.cdp-doc-dl { color: var(--acc-vert-fonce); font-size: .85rem; font-weight: 700; white-space: nowrap; }
 
 /* Contributions */
 .cdp-vide { padding: 2.2rem 1rem; border: 1px dashed #CBD3DF; border-radius: 4px; color: var(--acc-gris); text-align: center; }
@@ -558,8 +582,9 @@ require '../../includes/header.php';
   /* Sur mobile : présentation, puis participation, puis contributions */
   .cdp-colonne { display: contents; }
   .cdp-presentation { order: 1; }
-  .cdp-participer { order: 2; }
-  .cdp-contributions { order: 3; }
+  .cdp-documents { order: 2; }
+  .cdp-participer { order: 3; }
+  .cdp-contributions { order: 4; }
 }
 @media (max-width: 575.98px) {
   .cdp-reperes dl { grid-template-columns: 1fr; }
@@ -618,6 +643,11 @@ require '../../includes/header.php';
                     <i class="bi <?= $estGenerale ? 'bi-globe2' : 'bi-building' ?>" aria-hidden="true"></i>
                     <?= $estGenerale ? 'Consultation générale' : echapper($consultation['nom_struc']) ?>
                 </span>
+                <?php if (!empty($consultation['theme'])): ?>
+                    <a class="cdp-badge" href="consultations.php?theme=<?= echapper($consultation['theme']) ?>">
+                        <i class="bi bi-tag" aria-hidden="true"></i> <?= libelleTheme($consultation['theme']) ?>
+                    </a>
+                <?php endif; ?>
             </div>
 
             <h1><?= echapper($consultation['titre']) ?></h1>
@@ -668,6 +698,28 @@ require '../../includes/header.php';
                 <h2 class="cdp-titre">Présentation</h2>
                 <div class="cdp-texte"><?= $afficherTexte($consultation['contenu']) ?></div>
             </article>
+
+            <!-- ================= DOCUMENTS DE LA CONSULTATION ================= -->
+            <?php if ($documentsConsultation): ?>
+            <section class="cdp-documents" aria-labelledby="titre-documents">
+                <h2 class="cdp-titre" id="titre-documents">
+                    Documents
+                    <span class="cdp-compteur"><?= count($documentsConsultation) ?></span>
+                </h2>
+                <ul class="cdp-docs">
+                    <?php foreach ($documentsConsultation as $doc): ?>
+                        <li>
+                            <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+                            <a class="cdp-doc-nom" href="document.php?id=<?= (int) $doc['id_document'] ?>"><?= echapper($doc['nom_affichage']) ?></a>
+                            <span class="cdp-doc-ext"><?= echapper(strtoupper(pathinfo((string) $doc['doc_url'], PATHINFO_EXTENSION))) ?></span>
+                            <a class="cdp-doc-dl" href="../telecharger.php?id_document=<?= (int) $doc['id_document'] ?>">
+                                <i class="bi bi-download" aria-hidden="true"></i> Télécharger
+                            </a>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            </section>
+            <?php endif; ?>
 
             <!-- ================= CONTRIBUTIONS VALIDÉES ================= -->
             <section class="cdp-contributions" id="contributions" aria-labelledby="titre-contributions">

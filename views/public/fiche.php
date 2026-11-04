@@ -8,7 +8,8 @@ if (!isset($_GET['id'])) {
 }
 $id = (int) $_GET['id'];
 
-$estAgent = isset($_SESSION['role']) && $_SESSION['role'] === 'agent_ministere';
+// Agents du ministère et conseillers membres voient aussi les documents confidentiels
+$estAgent = in_array($_SESSION['role'] ?? '', ['agent_ministere', 'conseiller_membre'], true);
 $sql = $estAgent
     ? "SELECT * FROM documents WHERE id_structure = :id"
     : "SELECT * FROM documents WHERE id_structure = :id AND est_public = 1";

@@ -44,6 +44,14 @@ if ($document) {
     $structureStmt->execute([':id' => $document['id_structure']]);
     $structure = $structureStmt->fetch(PDO::FETCH_ASSOC);
 
+    // Consultation de rattachement : le fil d'Ariane et le retour mènent alors à la consultation
+    $consultationLiee = null;
+    if (!empty($document['id_consultation'])) {
+        $consultationStmt = $db->prepare("SELECT id_consultation, titre FROM consultations WHERE id_consultation = :id");
+        $consultationStmt->execute([':id' => $document['id_consultation']]);
+        $consultationLiee = $consultationStmt->fetch(PDO::FETCH_ASSOC) ?: null;
+    }
+
     // Contenu de l'aperçu selon le type de fichier
     $texte = null;
     $paragraphes = null;
@@ -66,8 +74,14 @@ require '../../includes/header.php';
     <div class="container">
 
         <nav class="fiche-fil" aria-label="Fil d'Ariane">
+            <?php if ($consultationLiee): ?>
+            <a href="consultations.php">Consultations</a>
+            <span aria-hidden="true">/</span>
+            <a href="consultation_detail.php?id=<?= (int) $consultationLiee['id_consultation'] ?>"><?= $h(mb_strimwidth($consultationLiee['titre'], 0, 60, '…')) ?></a>
+            <?php else: ?>
             <a href="catalogue.php">Structures</a>
-            <?php if ($structure): ?>
+            <?php endif; ?>
+            <?php if ($structure && !$consultationLiee): ?>
                 <span aria-hidden="true">/</span>
                 <a href="fiche.php?id=<?= (int) $structure['id_struc'] ?>"><?= $h($structure['nom_struc']) ?></a>
             <?php endif; ?>
@@ -90,7 +104,11 @@ require '../../includes/header.php';
             <a class="btn btn-mrri-accent" href="<?= $h($lienTelecharger) ?>">
                 <i class="bi bi-download" aria-hidden="true"></i> Télécharger
             </a>
-            <?php if ($structure): ?>
+            <?php if ($consultationLiee): ?>
+                <a class="document-retour" href="consultation_detail.php?id=<?= (int) $consultationLiee['id_consultation'] ?>">
+                    <i class="bi bi-arrow-left" aria-hidden="true"></i> Retour à la consultation
+                </a>
+            <?php elseif ($structure): ?>
                 <a class="document-retour" href="fiche.php?id=<?= (int) $structure['id_struc'] ?>">
                     <i class="bi bi-arrow-left" aria-hidden="true"></i> Retour à la fiche
                 </a>

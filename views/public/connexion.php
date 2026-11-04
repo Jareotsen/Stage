@@ -73,6 +73,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 header('Location: ../agent_ministere/dashboard.php');
                 exit;
 
+            case 'conseiller_membre':
+                header('Location: ../conseiller_membre/dashboard.php');
+                exit;
+
             default:
                 $erreur = "Rôle utilisateur inconnu.";
         }

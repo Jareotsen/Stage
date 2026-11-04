@@ -3,7 +3,7 @@ require_once '../../config/database.php';
 require_once '../../includes/auth.php';
 require_once '../../includes/flash.php';
 require_once '../../includes/csrf.php';
-require_once '../../includes/verif_doc.php';
+require_once '../../includes/documents_televersement.php';
 
 is_authenticated();
 
@@ -26,11 +26,7 @@ $structures = $resultat->fetch(PDO::FETCH_ASSOC);
 
 $erreur = '';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST'
-    && empty($_POST)
-    && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
-
-    // Envoi plus gros que post_max_size : PHP vide $_POST et $_FILES
+if (televersement_trop_volumineux()) {
     $erreur = "Le fichier dépasse la taille autorisée.";
 
 } elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -41,142 +37,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'
         exit('Requête invalide. Veuillez réessayer.');
     }
 
+    $visibility = $_POST['visibility'] ?? 'public';
+
     // 2. Vérifier que le point focal possède une structure
     if (!$structures) {
         $erreur = "Aucune structure n'est associée à votre compte.";
+
+    } elseif (!in_array($visibility, ['public', 'prive'], true)) {
+        $erreur = "La visibilité sélectionnée est invalide.";
+
     } else {
+        // 3. Contrôles du fichier, enregistrement sur le disque et en base
+        $erreur = televerser_document(
+            $db,
+            $_FILES['documents'] ?? null,
+            $_POST['nom_affichage'] ?? '',
+            $visibility === 'public',
+            (int) $structures['id_struc'],
+            null,
+            (int) $_SESSION['user_id']
+        );
 
-        // 3. Récupérer et vérifier les données du formulaire
-        $titre = trim($_POST['nom_affichage'] ?? '');
-        $visibility = $_POST['visibility'] ?? 'public';
-        $id_structure = $structures['id_struc'];
-
-        if ($titre === '') {
-            $erreur = "Le titre du document est obligatoire.";
-
-        } elseif (mb_strlen($titre) > 225) {
-            $erreur = "Le titre ne doit pas dépasser 225 caractères.";
-
-        } elseif (!in_array($visibility, ['public', 'prive'], true)) {
-            $erreur = "La visibilité sélectionnée est invalide.";
-
-        } elseif (!isset($_FILES['documents'])) {
-            $erreur = "Aucun fichier n'a été envoyé.";
-
-        } elseif ($_FILES['documents']['error'] !== UPLOAD_ERR_OK) {
-
-            // 4. Gérer les erreurs de téléversement
-            switch ($_FILES['documents']['error']) {
-                case UPLOAD_ERR_INI_SIZE:
-                case UPLOAD_ERR_FORM_SIZE:
-                    $erreur = "Le fichier dépasse la taille autorisée.";
-                    break;
-
-                case UPLOAD_ERR_PARTIAL:
-                    $erreur = "Le fichier n'a été que partiellement téléversé.";
-                    break;
-
-                case UPLOAD_ERR_NO_FILE:
-                    $erreur = "Veuillez sélectionner un fichier.";
-                    break;
-
-                default:
-                    $erreur = "Une erreur est survenue lors du téléversement.";
-                    break;
-            }
-
-        } else {
-
-            // 5. Vérifier le type de fichier
-            if (!fichier_est_valide(
-                $_FILES['documents']['tmp_name'],
-                $_FILES['documents']['name']
-            )) {
-                $erreur = "Type de fichier non autorisé.";
-
-            } else {
-
-                // 6. Préparer le nom du fichier
-                $extension = strtolower(
-                    pathinfo(
-                        $_FILES['documents']['name'],
-                        PATHINFO_EXTENSION
-                    )
-                );
-
-                $nomFichierServeur = bin2hex(random_bytes(16))
-                    . '.' . $extension;
-
-                $dossierUpload = '../../uploads/documents/';
-
-                $uploadFile = $dossierUpload . $nomFichierServeur;
-
-                // 7. Vérifier que le dossier existe
-                if (!is_dir($dossierUpload)) {
-                    $erreur = "Le dossier de stockage des documents est introuvable.";
-
-                } elseif (!is_writable($dossierUpload)) {
-                    $erreur = "Le dossier de stockage n'est pas accessible en écriture.";
-
-                } elseif (!is_uploaded_file($_FILES['documents']['tmp_name'])) {
-                    $erreur = "Le fichier envoyé n'est pas valide.";
-
-                } else {
-
-                    // 8. Déplacer le fichier
-                    if (move_uploaded_file(
-                        $_FILES['documents']['tmp_name'],
-                        $uploadFile
-                    )) {
-
-                        try {
-
-                            // 9. Enregistrer le document dans la base de données
-                            $insertStmt = $db->prepare(
-                                "INSERT INTO documents
-                                (nom_affichage, doc_url, est_public, id_structure)
-                                VALUES
-                                (:titre, :chemin, :visibility, :id_structure)"
-                            );
-
-                            $isPublic = ($visibility === 'public') ? 1 : 0;
-
-                            $insertStmt->execute([
-                                ':titre' => $titre,
-                                ':chemin' => $nomFichierServeur,
-                                ':visibility' => $isPublic,
-                                ':id_structure' => $id_structure
-                            ]);
-
-                            // 10. Confirmer le succès
-                            definir_flash(
-                                "Le document a été téléversé avec succès."
-                            );
-
-                            header("Location: dashboard.php");
-                            exit();
-
-                        } catch (PDOException $e) {
-
-                            // Supprimer le fichier si l'insertion SQL échoue
-                            if (is_file($uploadFile)) {
-                                unlink($uploadFile);
-                            }
-
-                            // Enregistrer l'erreur dans les journaux du serveur
-                            error_log(
-                                "Erreur SQL lors de l'ajout d'un document : "
-                                . $e->getMessage()
-                            );
-
-                            $erreur = "Impossible d'enregistrer le document. Veuillez réessayer.";
-                        }
-
-                    } else {
-                        $erreur = "Erreur lors du déplacement du fichier.";
-                    }
-                }
-            }
+        if ($erreur === null) {
+            definir_flash("Le document a été téléversé avec succès.");
+            header("Location: dashboard.php");
+            exit();
         }
     }
 }

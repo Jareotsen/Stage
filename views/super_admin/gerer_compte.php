@@ -75,7 +75,7 @@ if (!verifier_token_csrf($_POST['csrf_token'] ?? null)) {
     header("Location: gerer_compte.php");
     exit();
 } elseif ($action === 'modifier') {
-        $nouveauRole = in_array($_POST['role'] ?? '', ['point_focal', 'agent_ministere'], true) ? $_POST['role'] : '';
+        $nouveauRole = in_array($_POST['role'] ?? '', ['point_focal', 'agent_ministere', 'conseiller_membre'], true) ? $_POST['role'] : '';
         if ($nouveauRole === '') {
             exit('Rôle invalide.');
         }
@@ -147,6 +147,13 @@ $comptesStmt = $db->query("
 ");
 $comptes = $comptesStmt->fetchAll(PDO::FETCH_ASSOC);
 
+// rôle => [classes du badge, libellé]
+$badgesRoles = [
+    'point_focal'       => ['bg-secondary-subtle text-secondary', 'Point focal'],
+    'agent_ministere'   => ['bg-warning-subtle text-warning-emphasis', 'Agent du Ministère'],
+    'conseiller_membre' => ['bg-info-subtle text-info-emphasis', 'Conseiller Membre'],
+];
+
 $structuresStmt = $db->query("SELECT id_struc, nom_struc FROM structure ORDER BY nom_struc");
 $toutesLesStructures = $structuresStmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -193,9 +200,8 @@ require '../../includes/header_dashboard.php';
                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 border-bottom py-3">
                     <div>
                         <div class="fw-semibold"><?= htmlspecialchars($compte['username']) ?></div>
-                        <span class="badge <?= $compte['role'] === 'point_focal' ? 'bg-secondary-subtle text-secondary' : 'bg-warning-subtle text-warning-emphasis' ?>">
-                           <?= $compte['role'] === 'point_focal' ? 'Point focal' : 'Agent du Ministère' ?>
-                        </span>
+                        <?php [$classeBadge, $libelleRole] = $badgesRoles[$compte['role']] ?? ['bg-light text-dark', $compte['role']]; ?>
+                        <span class="badge <?= $classeBadge ?>"><?= htmlspecialchars($libelleRole) ?></span>
                         <?php if ($compte['nom_struc']): ?>
                             <span class="small text-secondary">Rattaché à : <?= htmlspecialchars($compte['nom_struc']) ?></span>
                         <?php endif; ?>
@@ -209,6 +215,7 @@ require '../../includes/header_dashboard.php';
                             <select name="role" class="form-select form-select-sm" onchange="basculerStructure(<?= $compte['id'] ?>, this.value)">
                                 <option value="point_focal" <?= $compte['role'] === 'point_focal' ? 'selected' : '' ?>>Point focal</option>
                                 <option value="agent_ministere" <?= $compte['role'] === 'agent_ministere' ? 'selected' : '' ?>>Agent Ministère</option>
+                                <option value="conseiller_membre" <?= $compte['role'] === 'conseiller_membre' ? 'selected' : '' ?>>Conseiller Membre</option>
                             </select>
                             <select name="structure" id="structure-select-<?= $compte['id'] ?>" class="form-select form-select-sm" style="display: <?= $compte['role'] === 'point_focal' ? 'inline-block' : 'none' ?>;">
                                 <?php foreach ($toutesLesStructures as $s): ?>

@@ -48,7 +48,7 @@ if (!verifier_token_csrf($_POST['csrf_token'] ?? null)) {
 
         $erreur = "Le mot de passe doit contenir au moins 8 caractères.";
 
-    } elseif (!in_array($role, ['point_focal', 'agent_ministere'], true)) {
+    } elseif (!in_array($role, ['point_focal', 'agent_ministere', 'conseiller_membre'], true)) {
 
         // Liste blanche : on ne peut pas créer de super administrateur depuis ce formulaire
         $erreur = "Rôle invalide.";
@@ -147,6 +147,20 @@ $nbStructures = count($structures);
 $nbUtilisateurs = (int) $db->query("SELECT COUNT(*) FROM utilisateurs")->fetchColumn();
 $nbCategories = (int) $db->query("SELECT COUNT(*) FROM categories")->fetchColumn();
 
+// Répartition des comptes par rôle et structures dotées d'un point focal
+$libellesRoles = [
+    'point_focal' => ['Points focaux', 'vert'],
+    'agent_ministere' => ['Agents du ministère', 'or'],
+    'conseiller_membre' => ['Conseillers membres', 'bleu'],
+    'super_admin' => ['Super administrateurs', 'nuit'],
+];
+$comptesParRole = array_fill_keys(array_keys($libellesRoles), 0);
+foreach ($db->query("SELECT role, COUNT(*) AS n FROM utilisateurs GROUP BY role") as $ligne) {
+    $comptesParRole[$ligne['role']] = (int) $ligne['n'];
+}
+$nbStrucAvecPf = count(array_filter($structures, static fn($s) => !empty($s['id_responsable'])));
+$couverturePf = $nbStructures ? (int) round(100 * $nbStrucAvecPf / $nbStructures) : 0;
+
 require '../../includes/header_dashboard.php';
 ?>
 
@@ -236,9 +250,10 @@ require '../../includes/header_dashboard.php';
                                     <select name="role" id="role" class="mrri-form-control">
                                         <option value="point_focal" <?= $roleSaisi === 'point_focal' ? 'selected' : '' ?>>Point Focal</option>
                                         <option value="agent_ministere" <?= $roleSaisi === 'agent_ministere' ? 'selected' : '' ?>>Agent Ministère</option>
+                                        <option value="conseiller_membre" <?= $roleSaisi === 'conseiller_membre' ? 'selected' : '' ?>>Conseiller Membre</option>
                                     </select>
                                 </div>
-                                <div class="mb-3" id="champ_structure" <?= $roleSaisi === 'agent_ministere' ? 'style="display:none"' : '' ?>>
+                                <div class="mb-3" id="champ_structure" <?= $roleSaisi !== 'point_focal' ? 'style="display:none"' : '' ?>>
                                     <label class="mrri-form-label" for="structure">Structure rattachée</label>
                                     <select name="structure" id="structure" class="mrri-form-control">
                                         <?php foreach ($structures as $s): ?>
@@ -256,14 +271,60 @@ require '../../includes/header_dashboard.php';
                     </div>
                 </div>
 
-                <div class="col-lg-6">
+                <div class="col-lg-6 d-flex flex-column gap-4">
                     <div class="mrri-panel">
                         <div class="mrri-panel-header">
-                            <h2 class="mrri-panel-title">Accès rapides</h2>
+                            <h2 class="mrri-panel-title">Actions rapides</h2>
                         </div>
-                        <div class="mrri-panel-body d-flex flex-column gap-2">
-                            <a href="gerer_compte.php" class="mrri-btn mrri-btn-outline">Gérer les comptes</a>
-                            <a href="gerer_categories.php" class="mrri-btn mrri-btn-outline">Gérer les catégories</a>
+                        <div class="mrri-panel-body">
+                            <div class="cx-tuiles cx-tuiles-3">
+                                <a href="gerer_compte.php" class="cx-tuile">
+                                    <span class="cx-tuile-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4" fill="currentColor" fill-opacity=".16"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                                    Gérer les comptes
+                                </a>
+                                <a href="gerer_categories.php" class="cx-tuile">
+                                    <span class="cx-tuile-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" fill="currentColor" fill-opacity=".16"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span>
+                                    Catégories
+                                </a>
+                                <a href="../public/catalogue.php" class="cx-tuile" target="_blank" rel="noopener">
+                                    <span class="cx-tuile-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 20.5 7h-17z" fill="currentColor" fill-opacity=".16"/><path d="M3 21.5h18"/><path d="M6 18v-7.5"/><path d="M10 18v-7.5"/><path d="M14 18v-7.5"/><path d="M18 18v-7.5"/></svg></span>
+                                    Annuaire public
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mrri-panel">
+                        <div class="mrri-panel-header">
+                            <h2 class="mrri-panel-title">Comptes par rôle</h2>
+                        </div>
+                        <div class="mrri-panel-body">
+                            <ul class="cx-barres">
+                                <?php foreach ($libellesRoles as $cleRole => [$libelleRole, $couleur]): ?>
+                                    <?php $n = $comptesParRole[$cleRole]; ?>
+                                    <li>
+                                        <span><?= $libelleRole ?></span>
+                                        <b><?= $n ?></b>
+                                        <span class="cx-jauge cx-jauge-<?= $couleur ?>"><span style="width: <?= $nbUtilisateurs ? round(100 * $n / $nbUtilisateurs) : 0 ?>%"></span></span>
+                                    </li>
+                                <?php endforeach; ?>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mrri-panel">
+                        <div class="mrri-panel-header">
+                            <h2 class="mrri-panel-title">Structures dotées d'un point focal</h2>
+                            <span class="cx-pastille-pct"><?= $couverturePf ?> %</span>
+                        </div>
+                        <div class="mrri-panel-body">
+                            <div class="cx-jauge" role="progressbar" aria-valuenow="<?= $couverturePf ?>" aria-valuemin="0" aria-valuemax="100" aria-label="Structures avec point focal">
+                                <span style="width: <?= $couverturePf ?>%"></span>
+                            </div>
+                            <p class="cx-note">
+                                <?= $nbStrucAvecPf ?> structure(s) sur <?= $nbStructures ?> ont un point focal.
+                                <?= $nbStructures - $nbStrucAvecPf ?> attendent encore un responsable : créez son compte à gauche.
+                            </p>
                         </div>
                     </div>
                 </div>

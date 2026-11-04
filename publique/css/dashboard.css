@@ -1,13 +1,13 @@
 /* =========================================================
    MRRI — HABILLAGE DES ESPACES PROFESSIONNELS
    Chargé uniquement par includes/header_dashboard.php, après theme.css.
-   Palette : celle de la page de connexion (vert irlandais, or, bleu roi).
-   Style : minimal et chaleureux — fond ivoire, titres serif,
-   libellés en capitales espacées, cartes très arrondies.
+   Palette d'origine (vert, or, bleu roi) dans un style « tableau de bord »
+   épuré : fond gris très clair, barre latérale blanche, lien actif vert
+   plein, cartes blanches arrondies sans bordure, icônes en pastille.
    ========================================================= */
 
 :root {
-    /* ---------- Palette de la page de connexion ---------- */
+    /* ---------- Palette d'origine de l'espace professionnel ---------- */
     --cx-bleu-roi: #1B3FAE;
     --cx-bleu-fonce: #102A73;
     --cx-vert: #009A44;
@@ -16,55 +16,74 @@
     --cx-or: #D4AF37;
     --cx-or-clair: #F4E7B5;
     --cx-texte: #172033;
-    --cx-gris: #758096;
+    --cx-gris: #6A7489;
 
-    /* ---------- Déclinaisons ---------- */
-    --cx-ivoire: #F6F4EE;
-    --cx-ivoire-fonce: #EFEBE0;
+    /* ---------- Neutres chauds de la première version (fond ivoire) ---------- */
+    --cx-fond: #F6F4EE;
     --cx-carte: #FFFFFF;
+    --cx-tuile: #F8F6F0;
     --cx-ligne: #E9E4D7;
     --cx-ligne-douce: #F1EDE3;
+    --cx-champ: #DCD6C8;
+    --cx-tricolore: linear-gradient(90deg, var(--cx-vert) 0 33.33%, var(--cx-or) 33.33% 66.66%, var(--cx-bleu-roi) 66.66% 100%);
     --cx-or-fonce: #8C6D12;
-    --cx-or-pale: #FAF3DC;
-    --cx-vert-pale: #E4F3EA;
-    --cx-bleu-pale: #EAEFFB;
+    --cx-or-pale: #FBF4DE;
+    --cx-vert-pale: #E6F4EC;
+    --cx-vert-brume: #F1F8F4;
+    --cx-bleu-pale: #EBF0FB;
 
     /* ---------- Tokens du thème redirigés vers la palette ---------- */
+    --font-title: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
     --texte: var(--cx-texte);
-    --arriere-plan: var(--cx-ivoire);
-    --primaire: var(--cx-bleu-roi);
-    --primaire-fonce: var(--cx-bleu-fonce);
-    --primaire-nuit: var(--cx-bleu-fonce);
-    --primaire-clair: var(--cx-bleu-pale);
+    --arriere-plan: var(--cx-fond);
+    --primaire: var(--cx-vert-fonce);
+    --primaire-fonce: var(--cx-vert-nuit);
+    --primaire-nuit: var(--cx-vert-nuit);
+    --primaire-clair: var(--cx-vert-pale);
     --accent: var(--cx-vert);
     --accent-fonce: var(--cx-vert-fonce);
     --accent-tres-fonce: var(--cx-vert-nuit);
     --accent-clair: var(--cx-vert-pale);
     --texte-secondaire: #4A5468;
-    --texte-leger: #6A7489;
+    --texte-leger: var(--cx-gris);
     --bordure: var(--cx-ligne);
 
     --attention: var(--cx-or);
     --attention-fonce: var(--cx-or-fonce);
     --attention-clair: var(--cx-or-pale);
-    --danger: #B83A3A;
-    --danger-clair: #FBEDEC;
+    --danger: #C03A2B;
+    --danger-clair: #FDEEEC;
 
-    --radius-sm: 10px;
-    --radius-md: 18px;
-    --radius-lg: 26px;
-    --shadow-sm: 0 1px 2px rgba(23, 32, 51, .03), 0 6px 18px rgba(23, 32, 51, .04);
-    --shadow-md: 0 14px 36px rgba(23, 32, 51, .08);
+    /* Arrondis généreux et ombres très douces */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --cx-r-carte: 16px;
+    --cx-r-ctrl: 10px;
+    --shadow-sm: 0 1px 2px rgba(16, 24, 40, .04);
+    --shadow-md: 0 12px 28px rgba(16, 24, 40, .08);
+    --cx-ombre: 0 1px 2px rgba(23, 32, 51, .03), 0 6px 18px rgba(23, 32, 51, .04);
 
-    --mrri-sidebar-width: 264px;
-    --mrri-radius-sm: 12px;
-    --mrri-shadow-hover: 0 16px 34px rgba(0, 74, 34, .10);
+    --mrri-sidebar-width: 248px;
+    --mrri-radius-sm: 8px;
+    --mrri-shadow-hover: 0 12px 28px rgba(16, 24, 40, .08);
 }
 
 body {
-    background: var(--cx-ivoire);
+    background: var(--cx-fond);
     color: var(--cx-texte);
+    font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-body);
+    letter-spacing: -.01em;
+}
+
+.mrri-stat-value,
+.st-kpi .val {
+    font-variant-numeric: tabular-nums;
 }
 
 a:focus-visible,
@@ -72,38 +91,42 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-    outline: 3px solid rgba(212, 175, 55, .55);
+    outline: 3px solid rgba(0, 154, 68, .35);
     outline-offset: 2px;
 }
 
 /* =========================================================
-   SIDEBAR — bloc vert profond, comme le panneau de connexion
+   BARRE LATÉRALE — dégradé vert de la première version, accents or,
+   lien actif en bloc plein (blanc) comme sur la maquette de référence
    ========================================================= */
 
 .mrri-sidebar {
     background: linear-gradient(170deg, var(--cx-vert-fonce) 0%, var(--cx-vert-nuit) 100%);
-    border-radius: 0 28px 28px 0;
+    color: #fff;
+    border-right: 0;
+    border-radius: 0;
     box-shadow: 8px 0 30px rgba(0, 74, 34, .12);
     overflow-x: hidden;
 }
 
-/* Bande tricolore en haut */
+/* Bande tricolore en haut, prolongée par celle de la barre supérieure */
 .mrri-sidebar::before {
+    display: block;
     height: 4px;
-    background: linear-gradient(90deg, var(--cx-vert) 0 33.33%, var(--cx-or) 33.33% 66.66%, var(--cx-bleu-roi) 66.66% 100%);
+    background: var(--cx-tricolore);
 }
 
-/* Cercles décoratifs (repris de la page de connexion) */
+/* Cercle décoratif en bas */
 .mrri-sidebar::after {
     content: "";
+    display: block;
     position: absolute;
-    left: -110px;
-    bottom: -90px;
-    width: 240px;
-    height: 240px;
+    left: -120px;
+    bottom: -120px;
+    width: 280px;
+    height: 280px;
+    border: 1px solid rgba(255, 255, 255, .08);
     border-radius: 50%;
-    background: rgba(212, 175, 55, .07);
-    box-shadow: 0 0 0 46px rgba(255, 255, 255, .02);
     pointer-events: none;
 }
 
@@ -113,50 +136,45 @@ textarea:focus-visible {
 }
 
 .mrri-sidebar-brand {
-    gap: 14px;
-    padding: 26px 22px 24px;
-    border-bottom: 1px solid rgba(255, 255, 255, .09);
+    gap: 12px;
+    padding: 22px 20px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
 }
 
 .mrri-sidebar-brand img {
-    width: 48px;
-    height: 48px;
-    padding: 5px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, .10);
-    border: 1px solid rgba(255, 255, 255, .14);
+    width: 46px;
+    height: 46px;
+    padding: 4px;
+    border: 0;
+    border-radius: 12px;
+    background: #fff;
+    object-fit: contain;
 }
 
 .mrri-sidebar-brand strong {
-    font-family: var(--font-title);
-    font-weight: 500;
-    font-size: .9rem;
-    letter-spacing: .005em;
+    display: block;
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: .78rem;
+    font-weight: 700;
+    line-height: 1.35;
 }
 
 .mrri-sidebar-brand small {
     margin-top: 5px;
     color: var(--cx-or);
-    font-size: .6rem;
-    font-weight: 600;
-    letter-spacing: .14em;
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
 }
 
 .mrri-sidebar-section {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 26px 24px 10px;
-    color: rgba(255, 255, 255, .45);
-    font-size: .6rem;
-    letter-spacing: .2em;
-}
-
-.mrri-sidebar-section::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: rgba(255, 255, 255, .09);
+    padding: 20px 24px 8px;
+    color: rgba(255, 255, 255, .5);
+    font-size: .64rem;
+    font-weight: 700;
+    letter-spacing: .14em;
 }
 
 .mrri-sidebar-nav {
@@ -164,40 +182,39 @@ textarea:focus-visible {
 }
 
 .mrri-sidebar-nav li {
-    margin-bottom: 6px;
+    margin-bottom: 4px;
 }
 
 .mrri-sidebar-link {
-    gap: 13px;
-    padding: 10px 12px;
-    border-radius: 14px;
-    color: rgba(255, 255, 255, .72);
-    font-size: .83rem;
+    position: relative;
+    gap: 12px;
+    padding: 8px 12px;
+    border-radius: var(--cx-r-ctrl);
+    color: rgba(255, 255, 255, .8);
+    font-size: .87rem;
+    font-weight: 500;
 }
 
 .mrri-sidebar-link .icon {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
     flex-shrink: 0;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, .07);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, .08);
+    color: #fff;
     transition: background var(--mrri-transition), color var(--mrri-transition);
 }
 
 .mrri-sidebar-link:hover {
-    background: rgba(255, 255, 255, .06);
+    background: rgba(255, 255, 255, .08);
     color: #fff;
-}
-
-.mrri-sidebar-link:hover .icon {
-    background: rgba(255, 255, 255, .12);
 }
 
 .mrri-sidebar-link.active {
-    background: rgba(255, 255, 255, .11);
-    color: #fff;
-    font-weight: 600;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+    background: #fff;
+    color: var(--cx-vert-nuit);
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .18);
 }
 
 .mrri-sidebar-link.active .icon {
@@ -205,200 +222,270 @@ textarea:focus-visible {
     color: var(--cx-vert-nuit);
 }
 
+/* Carte « site public » : remplit le bas de la barre latérale */
+.cx-sidebar-carte {
+    margin: auto 14px 14px;
+    padding: 16px;
+    border: 1px solid rgba(212, 175, 55, .35);
+    border-radius: 14px;
+    background: linear-gradient(160deg, rgba(212, 175, 55, .16), rgba(255, 255, 255, .04));
+}
+
+.cx-sidebar-date {
+    color: var(--cx-or);
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.cx-sidebar-carte p {
+    margin: 6px 0 12px;
+    color: rgba(255, 255, 255, .78);
+    font-size: .78rem;
+    line-height: 1.5;
+}
+
+.cx-sidebar-carte a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    background: var(--cx-or);
+    color: var(--cx-vert-nuit);
+    font-size: .76rem;
+    font-weight: 700;
+    transition: background var(--mrri-transition);
+}
+
+.cx-sidebar-carte a:hover {
+    background: var(--cx-or-clair);
+    color: var(--cx-vert-nuit);
+}
+
 .mrri-sidebar-bottom {
-    padding: 16px 14px 20px;
-    border-top: 1px solid rgba(255, 255, 255, .09);
+    margin-top: 0;
+    padding: 14px 14px 20px;
+    border-top: 1px solid rgba(255, 255, 255, .1);
 }
 
 .mrri-sidebar-logout {
-    padding: 11px 14px;
-    border-radius: 14px;
-    color: rgba(255, 255, 255, .65);
-    border: 1px solid rgba(255, 255, 255, .10);
+    padding: 10px 14px;
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: var(--cx-r-ctrl);
+    color: rgba(255, 255, 255, .78);
+    font-weight: 500;
 }
 
 .mrri-sidebar-logout:hover {
     background: rgba(212, 175, 55, .14);
-    border-color: rgba(212, 175, 55, .35);
+    border-color: rgba(212, 175, 55, .5);
     color: var(--cx-or-clair);
 }
 
 /* =========================================================
-   STRUCTURE / BARRE SUPÉRIEURE
+   BARRE SUPÉRIEURE
    ========================================================= */
 
 .mrri-dashboard {
-    background: var(--cx-ivoire);
+    background: var(--cx-fond);
+}
+
+/* Élément flex : sans min-width 0, un large tableau élargirait toute la page */
+.mrri-main {
+    min-width: 0;
 }
 
 .mrri-topbar {
-    height: 76px;
-    padding: 0 40px;
-    background: rgba(246, 244, 238, .86);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    position: sticky;
+    height: 72px;
+    padding: 0 36px;
+    background: rgba(255, 255, 255, .92);
     border-bottom: 1px solid var(--cx-ligne);
+    backdrop-filter: saturate(1.4) blur(8px);
+    -webkit-backdrop-filter: saturate(1.4) blur(8px);
+}
+
+.mrri-topbar::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--cx-tricolore);
 }
 
 .mrri-topbar-title {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 6px;
     color: var(--cx-gris);
-    font-size: .68rem;
-    font-weight: 600;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-}
-
-.mrri-topbar-title::before {
-    content: "✦";
-    color: var(--cx-or);
-    font-size: .85rem;
-    letter-spacing: 0;
+    font-size: .84rem;
+    font-weight: 500;
 }
 
 .mrri-topbar-title strong {
     color: var(--cx-texte);
+    font-family: var(--font-body);
+    font-size: .92rem;
+    font-weight: 600;
 }
 
 .mrri-user {
-    gap: 12px;
-    padding: 6px 16px 6px 6px;
-    border: 1px solid var(--cx-ligne);
-    border-radius: 999px;
-    background: var(--cx-carte);
+    gap: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
 }
 
 .mrri-user-avatar {
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
     background: var(--cx-vert-fonce);
     color: var(--cx-or);
-    font-family: var(--font-title);
-    font-size: .82rem;
-    font-weight: 600;
-    letter-spacing: .04em;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--cx-or-clair);
+    font-family: var(--font-body);
+    font-size: .8rem;
+    font-weight: 700;
 }
 
 .mrri-user-name {
     color: var(--cx-texte);
-    font-size: .78rem;
+    font-size: .84rem;
+    font-weight: 600;
 }
 
 .mrri-user-role {
     color: var(--cx-gris);
-    font-size: .64rem;
-    letter-spacing: .02em;
-}
-
-.dashboard-super-admin .mrri-topbar {
-    border-top: 3px solid var(--cx-or);
+    font-size: .72rem;
 }
 
 .mrri-content {
-    padding: 40px 40px 56px;
+    padding: 28px 36px 56px;
 }
 
 /* =========================================================
-   EN-TÊTE DE PAGE — grand titre serif façon éditorial
+   EN-TÊTE DE PAGE — grand titre simple, actions à droite
    ========================================================= */
 
-.mrri-page-header {
-    align-items: flex-end;
-    gap: 24px;
-    margin-bottom: 34px;
+.mrri-page-header,
+.mes-actu-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    margin-bottom: 24px;
 }
 
 .mrri-breadcrumb {
-    gap: 12px;
-    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 6px;
     color: var(--cx-gris);
-    font-size: .64rem;
-    font-weight: 600;
-    letter-spacing: .2em;
-    text-transform: uppercase;
-}
-
-.mrri-breadcrumb::after {
-    content: "";
-    width: 26px;
-    height: 1px;
-    background: var(--cx-or);
-    order: 2;
+    font-size: .78rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
 }
 
 .mrri-breadcrumb .active {
     color: var(--cx-vert-fonce);
+    font-weight: 600;
 }
 
-.mrri-page-title {
-    font-family: var(--font-title);
-    font-size: clamp(1.75rem, 2.6vw, 2.5rem);
-    font-weight: 500;
-    line-height: 1.1;
-    letter-spacing: -.02em;
+.mrri-breadcrumb a {
+    color: var(--cx-gris);
+}
+
+.mrri-breadcrumb a:hover {
+    color: var(--cx-vert-fonce);
+}
+
+.mrri-page-title,
+.mes-actu-heading h1 {
+    margin: 0;
     color: var(--cx-texte);
+    font-family: var(--font-body);
+    font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.02em;
 }
 
-.mrri-page-description {
-    margin-top: 10px;
-    color: var(--texte-secondaire);
-    font-size: .84rem;
-    line-height: 1.65;
+.mrri-page-description,
+.mes-actu-heading p {
+    max-width: 70ch;
+    margin: 6px 0 0;
+    color: var(--cx-gris);
+    font-size: .9rem;
+    line-height: 1.6;
 }
 
 /* =========================================================
-   CARTES STATISTIQUES — pastille ronde à droite, chiffre serif
+   CARTES STATISTIQUES — pastille d'icône à gauche, chiffre à droite
    ========================================================= */
 
 .mrri-stat-grid {
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 18px;
-    margin-bottom: 30px;
+    gap: 16px;
+    margin-bottom: 24px;
 }
 
 .mrri-stat-card {
-    padding: 24px 24px 26px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 16px;
+    align-items: center;
+    padding: 20px 22px;
     background: var(--cx-carte);
-    border: 1px solid var(--cx-ligne);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-sm);
+    border: 1px solid transparent;
+    border-radius: var(--cx-r-carte);
+    box-shadow: var(--cx-ombre);
+    transition: transform var(--mrri-transition), box-shadow var(--mrri-transition);
 }
 
 .mrri-stat-card:hover {
-    transform: translateY(-3px);
-    border-color: #DDD5C2;
+    transform: translateY(-2px);
     box-shadow: var(--mrri-shadow-hover);
 }
 
 .mrri-stat-icon {
-    position: absolute;
-    top: 22px;
-    right: 22px;
+    grid-row: 1 / span 2;
+    position: static;
     width: 52px;
     height: 52px;
     margin: 0;
     border-radius: 50%;
+    background: var(--cx-vert-pale);
+    color: var(--cx-vert-fonce);
 }
 
 .mrri-stat-label {
-    padding-right: 64px;
-    color: var(--texte-secondaire);
-    font-size: .64rem;
-    font-weight: 600;
-    letter-spacing: .16em;
-    text-transform: uppercase;
+    align-self: end;
+    padding: 0;
+    color: var(--cx-gris);
+    font-size: .8rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
 }
 
 .mrri-stat-value {
-    margin-top: 14px;
-    font-family: var(--font-title);
-    font-size: 2.3rem;
-    font-weight: 500;
-    line-height: 1;
-    letter-spacing: -.02em;
+    align-self: start;
+    margin-top: 2px;
     color: var(--cx-texte);
+    font-family: var(--font-body);
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.02em;
 }
 
 .stat-vert .mrri-stat-icon {
@@ -421,71 +508,389 @@ textarea:focus-visible {
     color: var(--danger);
 }
 
+.stat-nuit .mrri-stat-icon {
+    background: var(--cx-vert-fonce);
+    color: var(--cx-or);
+}
+
+/* Carte cliquable (ex. « À modérer ») */
+a.mrri-stat-card,
+a.mrri-stat-card:hover {
+    color: inherit;
+}
+
 /* =========================================================
-   PANNEAUX
+   COMPOSANTS DE REMPLISSAGE — actions rapides, activité,
+   échéances, jauges, états vides
+   ========================================================= */
+
+/* Lien « Tout voir → » dans l'en-tête d'un panneau */
+.cx-lien-fleche {
+    color: var(--cx-vert-fonce);
+    font-size: .82rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.cx-lien-fleche::after {
+    content: " →";
+}
+
+.cx-lien-fleche:hover {
+    color: var(--cx-vert-nuit);
+}
+
+/* Actions rapides : tuiles avec icône ronde (cf. « Quick Actions ») */
+.cx-tuiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+}
+
+.cx-tuiles-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.cx-tuile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 112px;
+    padding: 16px 12px;
+    border: 1px solid var(--cx-tuile);
+    border-radius: 14px;
+    background: var(--cx-tuile);
+    color: var(--cx-texte);
+    font-size: .82rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+    transition: background var(--mrri-transition), border-color var(--mrri-transition),
+        box-shadow var(--mrri-transition), transform var(--mrri-transition);
+}
+
+.cx-tuile-ic {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--cx-vert-fonce);
+    box-shadow: 0 2px 6px rgba(23, 32, 51, .06);
+    transition: background var(--mrri-transition), color var(--mrri-transition);
+}
+
+.cx-tuile:hover {
+    transform: translateY(-2px);
+    background: #fff;
+    border-color: var(--cx-vert);
+    color: var(--cx-vert-fonce);
+    box-shadow: 0 8px 20px rgba(0, 107, 48, .1);
+}
+
+.cx-tuile:hover .cx-tuile-ic {
+    background: var(--cx-vert-fonce);
+    color: var(--cx-or);
+}
+
+/* Activité récente : barre colorée à gauche selon le type */
+.cx-activite {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cx-activite li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 12px;
+    padding: 2px 0 2px 14px;
+    border-left: 3px solid var(--cx-vert);
+}
+
+.cx-activite .cx-activite-type {
+    grid-column: 1;
+    color: var(--cx-gris);
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.cx-activite strong {
+    grid-column: 1;
+    overflow: hidden;
+    color: var(--cx-texte);
+    font-size: .85rem;
+    font-weight: 600;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.cx-activite time {
+    grid-column: 2;
+    grid-row: 1;
+    color: var(--cx-gris);
+    font-size: .72rem;
+    white-space: nowrap;
+}
+
+.cx-activite-document { border-left-color: var(--cx-bleu-roi) !important; }
+.cx-activite-consultation { border-left-color: var(--cx-or) !important; }
+.cx-activite-contribution { border-left-color: var(--cx-vert-nuit) !important; }
+
+/* Échéances : pavé calendrier + titre */
+.cx-echeances {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cx-echeances li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.cx-calendrier {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: var(--cx-or-pale);
+    color: var(--cx-or-fonce);
+    font-size: .64rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.1;
+}
+
+.cx-calendrier b {
+    color: var(--cx-texte);
+    font-size: 1.15rem;
+}
+
+.cx-echeances strong {
+    display: block;
+    color: var(--cx-texte);
+    font-size: .86rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.cx-echeances small {
+    color: var(--cx-gris);
+    font-size: .74rem;
+}
+
+/* Jauges de progression */
+.cx-jauge {
+    display: block;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--cx-ligne-douce);
+}
+
+.cx-jauge > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--cx-vert-fonce), var(--cx-vert));
+}
+
+.cx-jauge-or > span { background: var(--cx-or); }
+.cx-jauge-bleu > span { background: var(--cx-bleu-roi); }
+.cx-jauge-nuit > span { background: var(--cx-vert-nuit); }
+
+.cx-pastille-pct {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--cx-vert-pale);
+    color: var(--cx-vert-fonce);
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.cx-note {
+    margin: 12px 0 14px;
+    color: var(--cx-gris);
+    font-size: .82rem;
+    line-height: 1.55;
+}
+
+/* Barres horizontales libellé / valeur / jauge */
+.cx-barres {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cx-barres li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 12px;
+    font-size: .84rem;
+}
+
+.cx-barres b {
+    color: var(--cx-texte);
+}
+
+.cx-barres .cx-jauge {
+    grid-column: 1 / -1;
+}
+
+/* États vides : icône, titre, explication, action */
+.cx-vide {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 24px;
+    text-align: center;
+}
+
+.cx-vide::before {
+    content: "";
+    width: 64px;
+    height: 64px;
+    margin-bottom: 16px;
+    border-radius: 50%;
+    background: var(--cx-vert-pale) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24' fill='none' stroke='%23006B30' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12h-6l-2 3h-4l-2-3H2'/%3E%3Cpath d='M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z'/%3E%3C/svg%3E") center / 28px no-repeat;
+    box-shadow: 0 0 0 8px rgba(230, 244, 236, .5);
+}
+
+.cx-vide-ok::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24' fill='none' stroke='%23006B30' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
+}
+
+.cx-vide strong {
+    color: var(--cx-texte);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.cx-vide p {
+    max-width: 46ch;
+    margin: 6px 0 18px;
+    color: var(--cx-gris);
+    font-size: .86rem;
+    line-height: 1.6;
+}
+
+.cx-vide-mini {
+    margin: 0;
+    padding: 18px;
+    border: 1px dashed var(--cx-champ);
+    border-radius: 12px;
+    color: var(--cx-gris);
+    font-size: .84rem;
+    text-align: center;
+}
+
+/* =========================================================
+   PANNEAUX — cartes blanches arrondies, sans bordure
    ========================================================= */
 
 .mrri-panel {
     background: var(--cx-carte);
-    border: 1px solid var(--cx-ligne);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-sm);
+    border: 1px solid transparent;
+    border-radius: var(--cx-r-carte);
+    box-shadow: var(--cx-ombre);
 }
 
 .mrri-panel-header {
-    padding: 20px 24px;
-    border-bottom: 1px solid var(--cx-ligne-douce);
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px 22px 6px;
+    border-bottom: 0;
+}
+
+.mrri-panel-header > .mrri-panel-title {
+    flex: 1 1 auto;
 }
 
 .mrri-panel-title {
     color: var(--cx-texte);
     font-family: var(--font-body);
-    font-size: .7rem;
+    font-size: 1.05rem;
     font-weight: 700;
-    letter-spacing: .16em;
-    text-transform: uppercase;
+    letter-spacing: -.01em;
+    text-transform: none;
 }
 
 .mrri-panel-body {
-    padding: 24px;
+    padding: 14px 22px 22px;
 }
 
-/* Cartes imbriquées (liste des structures, accès rapides) */
+/* Cartes imbriquées (accès rapides, liste des structures) : tuiles grises,
+   contour vert au survol, comme les « Quick Actions » */
 .mrri-panel .mrri-panel {
-    border-radius: 16px;
-    transition: transform var(--mrri-transition), border-color var(--mrri-transition), box-shadow var(--mrri-transition);
+    background: var(--cx-tuile);
+    border: 1px solid var(--cx-tuile);
+    border-radius: 12px;
+    box-shadow: none !important;
+    transition: background var(--mrri-transition), border-color var(--mrri-transition),
+        box-shadow var(--mrri-transition), transform var(--mrri-transition);
 }
 
 .mrri-panel .mrri-panel:hover {
     transform: translateY(-2px);
-    border-color: rgba(212, 175, 55, .55) !important;
-    box-shadow: var(--mrri-shadow-hover) !important;
+    background: var(--cx-carte);
+    border-color: var(--cx-vert) !important;
+    box-shadow: 0 8px 20px rgba(0, 107, 48, .1) !important;
 }
 
 .mrri-panel .mrri-panel h5 {
-    font-family: var(--font-title);
-    font-weight: 500;
     color: var(--cx-texte);
-    line-height: 1.35;
+    font-family: var(--font-body);
+    font-weight: 700;
+    line-height: 1.3;
 }
 
 a.mrri-panel {
     position: relative;
     color: var(--cx-texte);
-    background: var(--cx-ivoire);
-    box-shadow: none;
 }
 
 a.mrri-panel:hover {
-    background: var(--cx-carte);
+    color: var(--cx-texte);
 }
 
 a.mrri-panel strong {
     display: block;
-    font-family: var(--font-title);
-    font-weight: 500;
-    font-size: .95rem !important;
     color: var(--cx-texte);
+    font-family: var(--font-body);
+    font-size: .95rem !important;
+    font-weight: 600;
+}
+
+a.mrri-panel:hover strong {
+    color: var(--cx-vert-fonce);
+}
+
+a.mrri-panel .mrri-page-description {
+    font-size: .8rem;
 }
 
 /* =========================================================
@@ -493,34 +898,118 @@ a.mrri-panel strong {
    ========================================================= */
 
 .mrri-table th,
+.mrri-main .cg-table th,
+.mrri-main .cm-table th,
 .mrri-sidebar ~ main .table > thead th {
-    background: var(--cx-ivoire);
+    background: var(--cx-tuile);
     color: var(--cx-gris);
-    font-size: .62rem;
-    font-weight: 700;
-    letter-spacing: .14em;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .03em;
     text-transform: uppercase;
     border-bottom: 1px solid var(--cx-ligne);
 }
 
-.mrri-table td {
+.mrri-main .cg-table th:first-child,
+.mrri-main .cm-table th:first-child,
+.mrri-table th:first-child {
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+
+.mrri-main .cg-table th:last-child,
+.mrri-main .cm-table th:last-child,
+.mrri-table th:last-child {
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+.mrri-main .cg-table th,
+.mrri-main .cm-table th,
+.mrri-table th {
+    border-bottom: 0;
+}
+
+.mrri-table td,
+.mrri-main .cg-table td,
+.mrri-main .cm-table td {
+    padding-top: 14px;
+    padding-bottom: 14px;
     border-bottom: 1px solid var(--cx-ligne-douce);
 }
 
-.mrri-table tbody tr:hover {
-    background: #FBFAF6;
+.mrri-table tbody tr:last-child td,
+.mrri-main .cg-table tbody tr:last-child td,
+.mrri-main .cm-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.mrri-table tbody tr:hover,
+.mrri-main .cg-table tbody tr:hover,
+.mrri-main .cm-table tbody tr:hover {
+    background: var(--cx-vert-brume);
+}
+
+/* Seule la colonne du titre passe à la ligne : dates, compteurs et actions restent sur une ligne */
+.mrri-main .cg-table td,
+.mrri-main .cm-table td {
+    white-space: nowrap;
+}
+
+.mrri-main .cg-table td:first-child,
+.mrri-main .cm-table td:first-child {
+    min-width: 220px;
+    white-space: normal;
+}
+
+.mrri-main .cg-table td:first-child strong,
+.mrri-main .cm-table td:first-child strong {
+    font-weight: 600;
+}
+
+.mrri-main .cg-lien,
+.mrri-main .cm-lien {
+    color: var(--cx-vert-fonce);
+    font-weight: 600;
+}
+
+.mrri-main .cg-lien:hover,
+.mrri-main .cm-lien:hover {
+    color: var(--cx-vert-nuit);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 /* =========================================================
-   BADGES / BOUTONS
+   BADGES — pastilles arrondies, couleurs douces
    ========================================================= */
 
-.mrri-badge {
-    padding: 5px 11px;
+.mrri-badge,
+.mrri-main .cg-badge,
+.mrri-main .cm-badge {
+    padding: 4px 10px;
     border-radius: 999px;
-    font-size: .62rem;
-    letter-spacing: .04em;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.35;
+    text-transform: none;
 }
+
+/* Noms de structure longs : passage à la ligne, coins moins ronds */
+.mrri-main .cg-badge.structure,
+.mrri-main .cg-badge.generale {
+    max-width: 240px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    white-space: normal;
+}
+
+.mrri-main .cg-badge.ouverte { background: var(--cx-vert-pale); color: var(--cx-vert-fonce); }
+.mrri-main .cg-badge.fermee { background: #F2F4F7; color: #475467; }
+.mrri-main .cg-badge.generale { background: var(--cx-bleu-pale); color: var(--cx-bleu-roi); }
+.mrri-main .cg-badge.structure { background: var(--cx-vert-pale); color: var(--cx-vert-fonce); }
+.mrri-main .cg-badge.theme { background: var(--cx-or-pale); color: var(--cx-or-fonce); }
 
 .mrri-badge-vert {
     background: var(--cx-vert-pale);
@@ -537,11 +1026,18 @@ a.mrri-panel strong {
     color: var(--cx-or-fonce);
 }
 
+/* =========================================================
+   BOUTONS
+   ========================================================= */
+
 .mrri-btn {
-    padding: 10px 20px;
-    border-radius: 999px;
-    font-size: .76rem;
-    letter-spacing: .01em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: var(--cx-r-ctrl);
+    font-size: .85rem;
+    font-weight: 600;
     transition: background var(--mrri-transition), border-color var(--mrri-transition),
         color var(--mrri-transition), transform var(--mrri-transition), box-shadow var(--mrri-transition);
 }
@@ -551,26 +1047,29 @@ a.mrri-panel strong {
     background: var(--cx-vert-fonce);
     border-color: var(--cx-vert-fonce);
     color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 107, 48, .18);
 }
 
 .mrri-btn-primary:hover,
 .btn-mrri:hover {
     background: var(--cx-vert-nuit);
     border-color: var(--cx-vert-nuit);
-    color: var(--cx-or-clair);
+    color: #fff;
     transform: translateY(-1px);
-    box-shadow: 0 8px 18px rgba(0, 74, 34, .18);
+    box-shadow: 0 8px 18px rgba(0, 74, 34, .22);
 }
 
 .btn-mrri {
-    padding: 10px 22px;
-    border-radius: 999px;
-    font-size: .85rem;
+    padding: 10px 20px;
+    border-radius: var(--cx-r-ctrl);
+    font-size: .86rem;
+    font-weight: 600;
 }
 
 .mrri-btn-blue {
     background: var(--cx-bleu-roi);
     border-color: var(--cx-bleu-roi);
+    box-shadow: 0 4px 12px rgba(27, 63, 174, .18);
 }
 
 .mrri-btn-blue:hover {
@@ -579,19 +1078,42 @@ a.mrri-panel strong {
 }
 
 .mrri-btn-outline {
-    background: transparent;
-    color: var(--cx-vert-fonce);
-    border-color: var(--cx-ligne);
+    background: var(--cx-carte);
+    color: var(--cx-texte);
+    border-color: var(--cx-champ);
 }
 
 .mrri-btn-outline:hover {
-    background: var(--cx-vert-pale);
-    border-color: var(--cx-vert-fonce);
-    color: var(--cx-vert-nuit);
+    background: var(--cx-vert-brume);
+    border-color: var(--cx-vert);
+    color: var(--cx-vert-fonce);
 }
 
 .mrri-btn-danger-outline {
-    border-color: #EBCFCC;
+    border-color: #F1C9C4;
+}
+
+.mrri-main .cg-btn-fermer {
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.mrri-sidebar ~ main .btn,
+.mrri-sidebar ~ main .btn-sm {
+    border-radius: var(--cx-r-ctrl);
+    font-weight: 600;
+}
+
+.mrri-sidebar ~ main .btn-primary,
+.mrri-sidebar ~ main .btn-success {
+    background: var(--cx-vert-fonce);
+    border-color: var(--cx-vert-fonce);
+}
+
+.mrri-sidebar ~ main .btn-primary:hover,
+.mrri-sidebar ~ main .btn-success:hover {
+    background: var(--cx-vert-nuit);
+    border-color: var(--cx-vert-nuit);
 }
 
 /* =========================================================
@@ -600,77 +1122,121 @@ a.mrri-panel strong {
 
 .mrri-alert,
 .mrri-sidebar ~ main .alert,
+.mrri-main .alert,
 .contenu-principal .alert {
-    border-radius: 14px;
-    font-size: .8rem;
+    border-radius: 12px;
+    border-width: 1px;
+    border-left-width: 4px;
+    font-size: .86rem;
 }
 
-.mrri-alert-success {
+.mrri-alert-success,
+.mrri-main .alert-success {
     background: var(--cx-vert-pale);
     color: var(--cx-vert-nuit);
-    border: 1px solid #C5E5D1;
+    border-color: #C6E6D3;
+    border-left-color: var(--cx-vert);
 }
 
-.mrri-alert-danger {
+.mrri-alert-danger,
+.mrri-main .alert-danger {
     background: var(--danger-clair);
-    color: #9A2F2F;
-    border: 1px solid #EFCFCB;
+    color: #9A2F25;
+    border-color: #F3D1CC;
+    border-left-color: var(--danger);
+}
+
+.mrri-main .alert-warning {
+    background: var(--cx-or-pale);
+    color: #6B520C;
+    border-color: #EEDFAE;
+    border-left-color: var(--cx-or);
 }
 
 /* =========================================================
-   FORMULAIRES (classes MRRI et Bootstrap)
+   FORMULAIRES
    ========================================================= */
 
 .mrri-form-label,
-.mrri-sidebar ~ main .form-label {
-    color: var(--texte-secondaire);
-    font-size: .64rem;
-    font-weight: 700;
-    letter-spacing: .14em;
-    text-transform: uppercase;
+.mrri-sidebar ~ main .form-label,
+.mrri-main .form-label,
+.mrri-main .cg-champ label {
+    margin-bottom: 6px;
+    color: #344054;
+    font-size: .84rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
 }
 
 .mrri-form-control,
 .mrri-sidebar ~ main .form-control,
-.mrri-sidebar ~ main .form-select {
+.mrri-sidebar ~ main .form-select,
+.mrri-main .cg-champ input,
+.mrri-main .cg-champ textarea,
+.mrri-main .cg-champ select {
     min-height: 44px;
     padding: 10px 14px;
-    background-color: #FDFCF9;
+    background-color: var(--cx-carte);
     color: var(--cx-texte);
-    border: 1px solid var(--cx-ligne);
-    border-radius: 12px;
-    font-size: .84rem;
+    border: 1px solid var(--cx-champ);
+    border-radius: var(--cx-r-ctrl);
+    font-size: .9rem;
+    transition: border-color var(--mrri-transition), box-shadow var(--mrri-transition);
+}
+
+.mrri-main .cg-champ input[type="file"] {
+    padding: 8px;
+    background: var(--cx-tuile);
+    border-style: dashed;
+}
+
+.mrri-main .cg-champ input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 6px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--cx-vert-pale);
+    color: var(--cx-vert-fonce);
+    font-weight: 600;
+    cursor: pointer;
 }
 
 .mrri-sidebar ~ main .form-control-sm,
 .mrri-sidebar ~ main .form-select-sm {
     min-height: 34px;
     padding: 5px 10px;
-    border-radius: 10px;
-    font-size: .78rem;
+    font-size: .8rem;
+    border-radius: 8px;
 }
 
-.mrri-sidebar ~ main .form-select {
+.mrri-sidebar ~ main .form-select,
+.mrri-main .cg-champ select {
     padding-right: 2.25rem;
 }
 
 .mrri-form-control:hover,
 .mrri-sidebar ~ main .form-control:hover,
 .mrri-sidebar ~ main .form-select:hover {
-    border-color: #DAD2BF;
+    border-color: #C2CAD4;
 }
 
 .mrri-form-control:focus,
 .mrri-sidebar ~ main .form-control:focus,
-.mrri-sidebar ~ main .form-select:focus {
-    background-color: #fff;
-    border-color: var(--cx-or);
-    box-shadow: 0 0 0 4px rgba(212, 175, 55, .16);
+.mrri-sidebar ~ main .form-select:focus,
+.mrri-main .cg-champ input:focus,
+.mrri-main .cg-champ textarea:focus,
+.mrri-main .cg-champ select:focus {
+    outline: 0;
+    background-color: var(--cx-carte);
+    border-color: var(--cx-vert);
+    box-shadow: 0 0 0 4px rgba(0, 154, 68, .14);
 }
 
-.mrri-sidebar ~ main .form-text {
+.mrri-sidebar ~ main .form-text,
+.mrri-main .cg-aide {
     color: var(--cx-gris);
-    font-size: .74rem;
+    font-size: .78rem;
 }
 
 .mrri-sidebar ~ main .form-check-input:checked {
@@ -683,51 +1249,53 @@ a.mrri-panel strong {
    ========================================================= */
 
 .mrri-sidebar ~ main.container {
-    margin-left: calc(var(--mrri-sidebar-width) + clamp(24px, 5vw, 72px));
+    margin-left: calc(var(--mrri-sidebar-width) + clamp(24px, 4vw, 56px));
     margin-right: auto;
-    padding: 40px 44px 44px;
+    padding: 36px 40px 40px;
     background: var(--cx-carte);
-    border: 1px solid var(--cx-ligne);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-sm);
-    margin-top: 40px !important;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    box-shadow: var(--cx-ombre);
+    margin-top: 36px !important;
     margin-bottom: 48px !important;
 }
 
 .mrri-sidebar ~ main.container > h1,
 .mrri-sidebar ~ main.container > .h3 {
-    font-family: var(--font-title);
-    font-size: clamp(1.6rem, 2.3vw, 2.15rem);
-    font-weight: 500;
-    letter-spacing: -.02em;
+    margin-bottom: 8px;
     color: var(--cx-texte);
-    margin-bottom: 10px;
+    font-family: var(--font-body);
+    font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.02em;
 }
 
 .mrri-sidebar ~ main.container > h1::before {
-    content: "✦";
+    content: "Espace professionnel";
     display: block;
-    margin-bottom: 14px;
-    color: var(--cx-or);
-    font-family: var(--font-body);
-    font-size: 1rem;
+    margin-bottom: 6px;
+    color: var(--cx-vert-fonce);
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: 0;
 }
 
 .mrri-sidebar ~ main .link-secondary {
     color: var(--cx-vert-fonce) !important;
-    font-size: .82rem;
+    font-size: .84rem;
     font-weight: 600;
 }
 
 .mrri-sidebar ~ main .link-secondary:hover {
-    color: var(--cx-or-fonce) !important;
+    color: var(--cx-vert-nuit) !important;
 }
 
 .mrri-sidebar ~ main .card {
-    border: 1px solid var(--cx-ligne);
-    border-radius: var(--radius-md);
-    box-shadow: none !important;
     background: var(--cx-carte);
+    border: 1px solid var(--cx-ligne);
+    border-radius: var(--cx-r-carte);
+    box-shadow: none !important;
 }
 
 .mrri-sidebar ~ main .card:hover {
@@ -737,44 +1305,40 @@ a.mrri-panel strong {
 
 .mrri-sidebar ~ main .card .h5,
 .mrri-sidebar ~ main .card h2 {
-    font-family: var(--font-body);
-    font-size: .7rem;
-    font-weight: 700;
-    letter-spacing: .16em;
-    text-transform: uppercase;
+    margin-bottom: 16px;
+    padding-bottom: 0;
+    border-bottom: 0;
     color: var(--cx-texte);
-    margin-bottom: 18px;
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    text-transform: none;
 }
 
 .mrri-sidebar ~ main .border-bottom {
     border-color: var(--cx-ligne-douce) !important;
 }
 
-.mrri-sidebar ~ main .btn-outline-danger,
-.mrri-sidebar ~ main .btn-outline-secondary,
-.mrri-sidebar ~ main .btn-outline-success,
-.mrri-sidebar ~ main .btn-sm {
-    border-radius: 999px;
-}
-
 .mrri-sidebar ~ main .badge {
     border-radius: 999px;
     font-weight: 600;
+    letter-spacing: 0;
 }
 
 /* Blocs de modifier_structure.php */
 .mrri-sidebar ~ main .ms-bloc {
-    background: var(--cx-ivoire);
-    border-color: var(--cx-ligne);
-    border-radius: var(--radius-md);
     padding: 1.5rem 1.5rem .75rem;
+    background: var(--cx-tuile);
+    border-color: var(--cx-tuile);
+    border-radius: 14px;
 }
 
 .mrri-sidebar ~ main .ms-bloc legend {
-    font-family: var(--font-title);
-    font-weight: 500;
-    font-size: 1.15rem;
     color: var(--cx-texte);
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 700;
 }
 
 /* =========================================================
@@ -782,51 +1346,26 @@ a.mrri-panel strong {
    ========================================================= */
 
 .page-avec-sidebar {
-    background: var(--cx-ivoire);
+    background: var(--cx-fond);
 }
 
 .contenu-principal {
     margin-left: var(--mrri-sidebar-width);
-    padding: 44px 44px 56px;
-}
-
-.mes-actu-heading {
-    align-items: flex-end;
-    margin-bottom: 30px;
-}
-
-.mes-actu-heading h1 {
-    font-family: var(--font-title);
-    font-size: clamp(1.75rem, 2.6vw, 2.5rem);
-    font-weight: 500;
-    letter-spacing: -.02em;
-    color: var(--cx-texte);
-}
-
-.mes-actu-heading h1::before {
-    content: "✦";
-    display: block;
-    margin-bottom: 14px;
-    color: var(--cx-or);
-    font-family: var(--font-body);
-    font-size: 1rem;
-}
-
-.mes-actu-heading p {
-    margin-top: 10px;
-    color: var(--texte-secondaire);
+    padding: 32px 36px 56px;
 }
 
 .btn-retour {
-    border-radius: 999px;
-    border-color: var(--cx-ligne);
+    border-radius: var(--cx-r-ctrl);
+    border-color: var(--cx-champ);
     background: var(--cx-carte);
-    color: var(--cx-vert-fonce);
+    color: var(--cx-texte);
+    font-weight: 600;
 }
 
 .btn-retour:hover {
-    border-color: var(--cx-vert-fonce);
-    color: var(--cx-vert-nuit);
+    background: var(--cx-vert-brume);
+    border-color: var(--cx-vert);
+    color: var(--cx-vert-fonce);
 }
 
 .actu-liste {
@@ -836,93 +1375,103 @@ a.mrri-panel strong {
 
 .actu-row {
     position: relative;
-    padding: 20px 24px 20px 84px;
-    border-color: var(--cx-ligne);
-    border-radius: var(--radius-md);
+    padding: 18px 22px 18px 80px;
     background: var(--cx-carte);
+    border-color: transparent;
+    border-radius: 14px;
+    box-shadow: var(--cx-ombre);
 }
 
-/* Numérotation 01, 02… à la manière des « priorités » */
+/* Numéro dans une pastille verte, comme les icônes des cartes */
 .actu-row::before {
     counter-increment: actu;
     content: counter(actu, decimal-leading-zero);
     position: absolute;
-    left: 26px;
+    left: 22px;
     top: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
     transform: translateY(-50%);
-    color: var(--cx-or);
-    font-family: var(--font-title);
-    font-size: 1.6rem;
-    font-weight: 400;
+    border-radius: 50%;
+    background: var(--cx-vert-pale);
+    color: var(--cx-vert-fonce);
+    font-size: .85rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
 }
 
 .actu-row:hover {
-    border-color: rgba(212, 175, 55, .6);
+    border-color: transparent;
     box-shadow: var(--mrri-shadow-hover);
 }
 
 .actu-row-infos h3 {
-    font-family: var(--font-title);
-    font-weight: 500;
     color: var(--cx-texte);
+    font-family: var(--font-body);
+    font-weight: 600;
 }
 
 .actu-row-infos .actu-date {
     color: var(--cx-gris);
-    font-size: .74rem;
-    letter-spacing: .02em;
+    font-size: .76rem;
 }
 
 .btn-supprimer {
-    border-radius: 999px;
-    border-color: #E6C3C0;
+    border-radius: var(--cx-r-ctrl);
+    border-color: #F1C9C4;
 }
 
 .actu-vide,
 .mod-vide {
-    border: 1px dashed #DAD2BF;
-    border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, .6);
+    border: 1px dashed var(--cx-champ);
+    border-radius: var(--cx-r-carte);
+    background: var(--cx-carte);
     color: var(--cx-gris);
 }
 
 /* =========================================================
-   MODÉRATION
+   MODÉRATION — onglets en pastilles
    ========================================================= */
 
 .mod-onglets {
-    gap: 10px;
-    margin-bottom: 24px;
+    gap: 8px;
+    margin-bottom: 22px;
 }
 
 .mod-onglet {
-    border-radius: 999px;
-    border-color: var(--cx-ligne);
+    border-radius: var(--cx-r-ctrl);
+    border-color: transparent;
     background: var(--cx-carte);
-    color: var(--texte-secondaire);
+    color: #475467;
+    font-weight: 600;
+    box-shadow: var(--cx-ombre);
 }
 
 .mod-onglet:hover {
-    border-color: var(--cx-vert-fonce);
+    border-color: var(--cx-vert);
     color: var(--cx-vert-fonce);
 }
 
 .mod-onglet.actif {
     background: var(--cx-vert-fonce);
     border-color: var(--cx-vert-fonce);
+    box-shadow: 0 6px 16px rgba(0, 107, 48, .22);
     color: #fff;
 }
 
 .mod-onglet.actif .nb {
-    background: var(--cx-or);
-    color: var(--cx-vert-nuit);
+    background: rgba(255, 255, 255, .2);
+    color: #fff;
 }
 
 .mod-carte {
-    border-color: var(--cx-ligne);
-    border-radius: var(--radius-md);
     background: var(--cx-carte);
-    box-shadow: var(--shadow-sm);
+    border-color: transparent;
+    border-radius: var(--cx-r-carte);
+    box-shadow: var(--cx-ombre);
 }
 
 .mod-meta strong {
@@ -930,7 +1479,8 @@ a.mrri-panel strong {
 }
 
 .mod-btn {
-    border-radius: 999px;
+    border-radius: var(--cx-r-ctrl);
+    font-weight: 600;
 }
 
 /* =========================================================
@@ -938,39 +1488,57 @@ a.mrri-panel strong {
    ========================================================= */
 
 .st-kpis {
-    gap: 18px;
-    margin-bottom: 30px;
+    gap: 16px;
+    margin-bottom: 24px;
 }
 
 .st-kpi {
-    padding: 22px 24px;
+    position: relative;
+    padding: 20px 22px 20px 26px;
     background: var(--cx-carte);
-    border-color: var(--cx-ligne);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-sm);
+    border: 1px solid transparent;
+    border-radius: var(--cx-r-carte);
+    box-shadow: var(--cx-ombre);
+    overflow: hidden;
 }
+
+/* Barre de couleur à gauche, comme les éléments de « Recent Activity » */
+.st-kpi::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 18px;
+    bottom: 18px;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: var(--cx-vert);
+}
+
+.st-kpi:nth-child(2)::before { background: var(--cx-bleu-roi); }
+.st-kpi:nth-child(3)::before { background: var(--cx-or); }
+.st-kpi:nth-child(4)::before { background: var(--cx-vert-nuit); }
 
 .st-kpi .lib {
     color: var(--cx-gris);
-    font-size: .64rem;
-    letter-spacing: .14em;
-    text-transform: uppercase;
+    font-size: .8rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
 }
 
 .st-kpi .val {
-    margin: 10px 0 6px;
-    font-family: var(--font-title);
-    font-size: 2.3rem;
-    font-weight: 500;
-    line-height: 1;
-    letter-spacing: -.02em;
+    margin: 6px 0 4px;
     color: var(--cx-texte);
+    font-family: var(--font-body);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -.02em;
 }
 
 .st-kpi .lib + .val + .lib {
-    text-transform: none;
-    letter-spacing: .01em;
     color: var(--cx-vert-fonce);
+    font-weight: 600;
 }
 
 /* Couleurs des graphiques alignées sur la palette */
@@ -989,24 +1557,24 @@ a.mrri-panel strong {
 }
 
 .st-bascule {
-    border-radius: 999px;
-    border-color: var(--cx-ligne);
-    background: var(--cx-ivoire);
+    border-radius: var(--cx-r-ctrl);
+    border-color: transparent;
+    background: var(--cx-tuile);
 }
 
 .st-bascule button {
-    border-radius: 999px;
+    border-radius: 8px;
 }
 
 .st-bascule button[aria-pressed="true"] {
     background: var(--cx-carte);
     color: var(--cx-vert-fonce);
-    box-shadow: 0 1px 4px rgba(23, 32, 51, .08);
+    box-shadow: 0 1px 4px rgba(16, 24, 40, .1);
 }
 
 .st-infobulle {
     border-color: var(--cx-ligne);
-    border-radius: 14px;
+    border-radius: 10px;
 }
 
 /* =========================================================
@@ -1016,11 +1584,11 @@ a.mrri-panel strong {
 @media (max-width: 1100px) {
     .mrri-content,
     .contenu-principal {
-        padding: 32px 28px 44px;
+        padding: 24px 24px 44px;
     }
 
     .mrri-topbar {
-        padding: 0 28px;
+        padding: 0 24px;
     }
 }
 
@@ -1041,7 +1609,7 @@ a.mrri-panel strong {
 @media (max-width: 768px) {
     .mrri-menu-btn {
         position: fixed;
-        top: 16px;
+        top: 14px;
         left: 14px;
         z-index: 1100;
         display: flex;
@@ -1051,10 +1619,10 @@ a.mrri-panel strong {
         height: 44px;
         padding: 0;
         border: none;
-        border-radius: 50%;
+        border-radius: 12px;
         background: var(--cx-vert-fonce);
         color: var(--cx-or);
-        box-shadow: 0 6px 16px rgba(0, 74, 34, .25);
+        box-shadow: 0 6px 16px rgba(0, 107, 48, .25);
         cursor: pointer;
         transition: left .25s ease, background var(--mrri-transition);
     }
@@ -1070,19 +1638,19 @@ a.mrri-panel strong {
 
     /* Menu ouvert : le bouton se place à droite du menu et devient une croix */
     .menu-ouvert .mrri-menu-btn {
-        left: calc(min(264px, 82vw) + 12px);
+        left: calc(min(248px, 82vw) + 12px);
         background: #fff;
         color: var(--cx-vert-fonce);
     }
 
     .mrri-sidebar {
-        width: min(264px, 82vw);
-        border-radius: 0 24px 24px 0;
+        width: min(248px, 82vw);
+        border-right: 0;
         box-shadow: none;
     }
 
     .mrri-sidebar.show {
-        box-shadow: 12px 0 40px rgba(0, 0, 0, .25);
+        box-shadow: 12px 0 40px rgba(16, 24, 40, .2);
     }
 
     .mrri-sidebar-overlay:not([hidden]) {
@@ -1090,7 +1658,7 @@ a.mrri-panel strong {
         position: fixed;
         inset: 0;
         z-index: 999;
-        background: rgba(10, 20, 15, .45);
+        background: rgba(16, 24, 40, .4);
         backdrop-filter: blur(2px);
         -webkit-backdrop-filter: blur(2px);
     }
@@ -1102,17 +1670,26 @@ a.mrri-panel strong {
 
     /* Place réservée au bouton du menu */
     .mrri-topbar {
-        height: 76px;
+        height: 72px;
         padding: 0 16px 0 72px;
     }
 
     .mrri-topbar-title {
-        font-size: .6rem;
-        letter-spacing: .1em;
+        font-size: .76rem;
+    }
+
+    .mrri-topbar-title strong {
+        font-size: .88rem;
     }
 
     .mrri-content {
-        padding: 24px 16px 36px;
+        padding: 20px 16px 36px;
+    }
+
+    .mrri-page-header > .mrri-btn,
+    .mrri-page-header > a.mrri-btn {
+        width: 100%;
+        justify-content: center;
     }
 
     .contenu-principal {
@@ -1124,8 +1701,8 @@ a.mrri-panel strong {
         margin-left: 12px;
         margin-right: 12px;
         margin-top: 80px !important;
-        padding: 28px 20px;
-        border-radius: var(--radius-md);
+        padding: 26px 20px;
+        border-radius: 16px;
     }
 
     /* Formulaires en ligne (gestion des comptes) : retour à la ligne sur petit écran */
@@ -1146,19 +1723,25 @@ a.mrri-panel strong {
     .mrri-user-info {
         display: none;
     }
-
-    .mrri-user {
-        padding: 4px;
-    }
 }
 
 @media (max-width: 480px) {
-    .mrri-page-title {
-        font-size: 1.6rem;
+    .cx-tuiles,
+    .cx-tuiles-3 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mrri-stat-card {
+        padding: 16px 18px;
+    }
+
+    .mrri-stat-icon {
+        width: 46px;
+        height: 46px;
     }
 
     .actu-row {
-        padding-left: 24px;
+        padding-left: 20px;
     }
 
     .actu-row::before {

@@ -22,6 +22,9 @@ function redirection_vers_les_dashboards($role) {
         case 'agent_ministere':
             header('Location: ../agent_ministere/dashboard.php');
             exit;
+        case 'conseiller_membre':
+            header('Location: ../conseiller_membre/dashboard.php');
+            exit;
         default:
             echo "Rôle utilisateur inconnu.";
             exit;

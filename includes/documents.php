@@ -19,7 +19,8 @@ function document_charger(PDO $db, $id_document) {
         return null;
     }
 
-    $query = $db->prepare("SELECT id_document, doc_url, nom_affichage, est_public, id_structure
+    $query = $db->prepare("SELECT id_document, doc_url, nom_affichage, est_public, id_structure,
+                                  id_consultation, id_auteur
                            FROM documents
                            WHERE id_document = :id_doc");
     $query->execute(['id_doc' => $id]);
@@ -41,8 +42,9 @@ function document_accessible(PDO $db, array $document) {
         return false;
     }
 
-    // Règle 1 : les agents du ministère sont autorisés.
-    if ($role === 'agent_ministere') {
+    // Règle 1 : les agents du ministère et les conseillers membres (préparation
+    // des séances plénières) sont autorisés.
+    if ($role === 'agent_ministere' || $role === 'conseiller_membre') {
         return true;
     }
 

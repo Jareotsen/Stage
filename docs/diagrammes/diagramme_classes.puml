@@ -1,0 +1,233 @@
+@startuml diagramme_classes
+' Diagramme de classes — Plateforme de consultation des avis citoyens (MRRI)
+' Déduit de la base MySQL actuelle (MRRI) : les tables demande / demande_structure n'existent plus.
+' La table structure_sauvegarde (copie de sauvegarde) n'est pas modélisée.
+' Rendu : https://www.plantuml.com/plantuml ou extension PlantUML de VS Code
+
+title Diagramme de classes — Plateforme de consultation MRRI
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam shadowing false
+hide empty members
+
+' ===================== Énumérations =====================
+enum RoleUtilisateur <<enumeration>> {
+  super_admin
+  agent_ministere
+  point_focal
+  conseiller_membre
+}
+enum ThemeConsultation <<enumeration>> {
+  economie
+  social
+  culturel
+  environnemental
+}
+enum StatutConsultation <<enumeration>> {
+  ouverte
+  fermee
+}
+enum StatutContribution <<enumeration>> {
+  en_attente
+  validee
+  rejetee
+}
+enum ValeurVote <<enumeration>> {
+  pour
+  contre
+}
+enum Genre <<enumeration>> {
+  femme
+  homme
+}
+enum TrancheAge <<enumeration>> {
+  moins_18
+  18_24
+  25_34
+  35_44
+  45_54
+  55_plus
+}
+enum SecteurActivite <<enumeration>> {
+  secteur_public
+  secteur_prive
+  independant
+  etudiant
+  sans_emploi
+  autre
+}
+
+' ===================== Comptes et sécurité =====================
+class Utilisateur {
+  - id : int
+  - username : string
+  - password : string <<hash bcrypt>>
+  - role : RoleUtilisateur
+  + seConnecter(username, password) : bool
+  + seDeconnecter() : void
+  + redirigerVersDashboard() : void
+}
+
+class TentativeConnexion {
+  - id : int
+  - ip : string
+  - username : string
+  - tente_le : datetime
+  + enregistrer() : void
+  + compterRecentes(ip, username) : int
+}
+
+' ===================== Annuaire des structures =====================
+class Categorie {
+  - id_cat : int
+  - nom_cat : string
+}
+
+class Structure {
+  - id_struc : int
+  - nom_struc : string
+  - sigle : string
+  - adresse : string
+  - telephone : string
+  - email : string
+  - site_web : string
+  - mission : text
+  - historique : text
+  - composition : text
+  - date_creation : date
+  - texte_fondateur : string
+  - directeur_general : string
+  - fonction_dirigeant : string
+  - dirigeant_depuis : date
+  - photo_dirigeant : string
+  - latitude : decimal
+  - longitude : decimal
+}
+
+class PhotoStructure {
+  - id_photos : int
+  - photos_url : string
+  - position : int
+}
+
+class Actualite {
+  - id_actu : int
+  - titre : string
+  - contenu : text
+  - date_publication : date
+}
+
+class PhotoActualite {
+  - id_actulites_photos : int
+  - photos_actu_url : string
+  - position : int
+}
+
+class Document {
+  - id_document : int
+  - nom_affichage : string
+  - doc_url : string
+  - est_public : bool
+  - date_ajout : datetime
+  + televerser(fichier, titre, estPublic) : void
+  + estAccessible(utilisateur) : bool
+  + telecharger() : fichier
+  + supprimer() : void
+}
+
+' ===================== Consultations publiques =====================
+class Consultation {
+  - id_consultation : int
+  - titre : string
+  - contenu : text
+  - theme : ThemeConsultation
+  - date_ouverture : datetime
+  - date_fermeture : datetime
+  - statut : StatutConsultation
+  + creer() : void
+  + estOuverte() : bool
+  + libelleTheme() : string
+}
+
+class Contribution {
+  - id_contribution : int
+  - email_contributeur : string
+  - contenu : text
+  - statut : StatutContribution
+  - date_contribution : datetime
+  - date_moderation : datetime
+  + deposer() : void
+  + moderer(statut) : void
+}
+
+class Vote {
+  - id_vote : int
+  - email_votant : string
+  - valeur_vote : ValeurVote
+  - date_vote : datetime
+  + voter() : void
+}
+
+class Citoyen {
+  - email : string
+  - genre : Genre
+  - tranche_age : TrancheAge
+  - secteur_activite : SecteurActivite
+  - consentement_statistiques_le : datetime
+  - email_verifie_le : datetime
+}
+
+class VerificationCitoyen {
+  - email : string
+  - genre : Genre
+  - tranche_age : TrancheAge
+  - secteur_activite : SecteurActivite
+  - code_hash : string
+  - expire_le : datetime
+  - envoye_le : datetime
+  - tentatives : int
+  + envoyerCode() : void
+  + verifierCode(code) : bool
+}
+
+' ===================== Associations =====================
+Categorie "0..1 parent" -- "0..* sous-catégories" Categorie : hiérarchie >
+Categorie "1" -- "0..*" Structure : classe >
+Utilisateur "0..1 point focal" -- "0..1" Structure : est responsable de >
+Structure "1" *-- "0..*" PhotoStructure : possède >
+Structure "0..1" -- "0..*" Actualite : publie >
+Actualite "1" *-- "0..*" PhotoActualite : illustrée par >
+
+Structure "0..1" -- "0..*" Consultation : concerne <
+Utilisateur "0..1 créateur" -- "0..*" Consultation : crée >
+Consultation "1" *-- "0..*" Contribution : reçoit >
+Utilisateur "0..1 modérateur" -- "0..*" Contribution : modère >
+Contribution "1" *-- "0..*" Vote : reçoit >
+Citoyen "1" -- "0..*" Contribution : dépose >
+Citoyen "1" -- "0..*" Vote : émet >
+
+Structure "0..1" -- "0..*" Document : détient >
+Consultation "0..1" -- "0..*" Document : rattaché à <
+Utilisateur "0..1 auteur" -- "0..*" Document : téléverse >
+
+VerificationCitoyen ..> Citoyen : <<devient>> après code valide
+TentativeConnexion ..> Utilisateur : <<protège>> (username)
+
+note bottom of Document
+  est_public = 1 : visible et téléchargeable par tous
+  est_public = 0 : confidentiel (agents du ministère,
+  conseillers membres, point focal de la structure)
+end note
+
+note bottom of Citoyen
+  Liens Citoyen–Contribution et Citoyen–Vote
+  portés par l'adresse email (pas de clé étrangère).
+  Un même email ne vote qu'une fois par contribution.
+end note
+
+note right of Consultation
+  id_structure NULL = consultation générale
+  du ministère
+end note
+
+@enduml

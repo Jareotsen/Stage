@@ -14,12 +14,15 @@ if ($_SESSION['role'] !== 'agent_ministere') {
 }
 
 $erreur = null;
-$saisie = ['titre' => '', 'contenu' => '', 'date_fermeture' => ''];
+$saisie = ['titre' => '', 'contenu' => '', 'theme' => '', 'date_fermeture' => ''];
 
 /* =========================================================
    TRAITEMENT : créer (consultation générale) ou fermer
    ========================================================= */
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if (televersement_trop_volumineux()) {
+    $erreur = "Les documents joints dépassent la taille totale autorisée (20 Mo). La consultation n'a pas été publiée.";
+
+} elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!verifier_token_csrf($_POST['csrf_token'] ?? null)) {
         exit('Requête invalide.');
@@ -31,17 +34,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $saisie = [
             'titre' => trim($_POST['titre'] ?? ''),
             'contenu' => trim($_POST['contenu'] ?? ''),
+            'theme' => (string) ($_POST['theme'] ?? ''),
             'date_fermeture' => trim($_POST['date_fermeture'] ?? ''),
         ];
 
         // id_structure = null : consultation GÉNÉRALE, créée par le ministère
         $erreur = creer_consultation(
-            $db, $saisie['titre'], $saisie['contenu'], $saisie['date_fermeture'],
-            null, (int) $_SESSION['user_id']
+            $db, $saisie['titre'], $saisie['contenu'], $saisie['theme'], $saisie['date_fermeture'],
+            null, (int) $_SESSION['user_id'], $idConsultation
         );
 
         if ($erreur === null) {
-            definir_flash("Consultation publiée avec succès.");
+            // Documents publics joints dès la création (facultatifs)
+            flash_consultation_publiee(joindre_documents_consultation(
+                $db, $_FILES['documents'] ?? null, $idConsultation, null, (int) $_SESSION['user_id']
+            ));
             header('Location: gerer_consultation.php');
             exit();
         }
@@ -60,9 +67,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
    LISTE : l'agent voit toutes les consultations
    ========================================================= */
 $consultations = $db->query(
-    "SELECT co.id_consultation, co.titre, co.statut, co.date_ouverture, co.date_fermeture,
+    "SELECT co.id_consultation, co.titre, co.theme, co.statut, co.date_ouverture, co.date_fermeture,
             co.id_structure, s.nom_struc,
-            (SELECT COUNT(*) FROM contributions c WHERE c.id_consultation = co.id_consultation) AS nb_contributions
+            (SELECT COUNT(*) FROM contributions c WHERE c.id_consultation = co.id_consultation) AS nb_contributions,
+            (SELECT COUNT(*) FROM documents d WHERE d.id_consultation = co.id_consultation AND d.est_public = 1) AS nb_documents
      FROM consultations co
      LEFT JOIN structure s ON s.id_struc = co.id_structure
      ORDER BY co.date_ouverture DESC"

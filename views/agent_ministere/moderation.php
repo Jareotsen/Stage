@@ -143,10 +143,15 @@ require '../../includes/header_dashboard.php';
             </nav>
 
             <?php if (empty($contributions)): ?>
-                <div class="mod-vide">
-                    <?= $filtre === 'en_attente'
-                        ? "Aucune contribution en attente de modération."
-                        : "Aucune contribution dans cette catégorie." ?>
+                <div class="mod-vide cx-vide cx-vide-ok">
+                    <?php if ($filtre === 'en_attente'): ?>
+                        <strong>Tout est à jour</strong>
+                        <p>Aucune contribution n'attend de modération. Les nouvelles contributions des citoyens apparaîtront ici.</p>
+                        <a href="statistiques.php" class="mrri-btn mrri-btn-outline">Voir les statistiques</a>
+                    <?php else: ?>
+                        <strong>Aucune contribution dans cette catégorie</strong>
+                        <p>Changez d'onglet pour consulter les autres contributions.</p>
+                    <?php endif; ?>
                 </div>
             <?php endif; ?>
 

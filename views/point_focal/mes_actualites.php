@@ -82,8 +82,10 @@ require '../../includes/header_dashboard.php';
 
             <?php if (empty($mon_actu)): ?>
 
-                <div class="actu-vide">
-                    Aucune actualité publiée pour l'instant.
+                <div class="actu-vide cx-vide">
+                    <strong>Aucune actualité publiée pour l'instant</strong>
+                    <p>Partagez les annonces, décisions et événements de votre structure : ils apparaîtront sur votre fiche publique.</p>
+                    <a href="ajouter_actualite.php" class="mrri-btn mrri-btn-primary">+ Publier une actualité</a>
                 </div>
 
             <?php else: ?>

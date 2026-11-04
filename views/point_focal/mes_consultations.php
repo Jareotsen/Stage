@@ -19,12 +19,15 @@ $resultat->execute([':id_responsable' => $_SESSION['user_id']]);
 $structure = $resultat->fetch(PDO::FETCH_ASSOC);
 
 $erreur = null;
-$saisie = ['titre' => '', 'contenu' => '', 'date_fermeture' => ''];
+$saisie = ['titre' => '', 'contenu' => '', 'theme' => '', 'date_fermeture' => ''];
 
 /* =========================================================
    TRAITEMENT : créer ou fermer (uniquement pour SA structure)
    ========================================================= */
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if (televersement_trop_volumineux()) {
+    $erreur = "Les documents joints dépassent la taille totale autorisée (20 Mo). La consultation n'a pas été publiée.";
+
+} elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!verifier_token_csrf($_POST['csrf_token'] ?? null)) {
         exit('Requête invalide.');
@@ -43,16 +46,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $saisie = [
             'titre' => trim($_POST['titre'] ?? ''),
             'contenu' => trim($_POST['contenu'] ?? ''),
+            'theme' => (string) ($_POST['theme'] ?? ''),
             'date_fermeture' => trim($_POST['date_fermeture'] ?? ''),
         ];
 
         $erreur = creer_consultation(
-            $db, $saisie['titre'], $saisie['contenu'], $saisie['date_fermeture'],
-            $idStructure, (int) $_SESSION['user_id']
+            $db, $saisie['titre'], $saisie['contenu'], $saisie['theme'], $saisie['date_fermeture'],
+            $idStructure, (int) $_SESSION['user_id'], $idConsultation
         );
 
         if ($erreur === null) {
-            definir_flash("Consultation publiée avec succès.");
+            // Documents publics joints dès la création (facultatifs)
+            flash_consultation_publiee(joindre_documents_consultation(
+                $db, $_FILES['documents'] ?? null, $idConsultation, $idStructure, (int) $_SESSION['user_id']
+            ));
             header('Location: mes_consultations.php');
             exit();
         }
@@ -74,9 +81,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $consultations = [];
 if ($structure) {
     $liste = $db->prepare(
-        "SELECT co.id_consultation, co.titre, co.statut, co.date_ouverture, co.date_fermeture,
+        "SELECT co.id_consultation, co.titre, co.theme, co.statut, co.date_ouverture, co.date_fermeture,
                 co.id_structure,
-                (SELECT COUNT(*) FROM contributions c WHERE c.id_consultation = co.id_consultation) AS nb_contributions
+                (SELECT COUNT(*) FROM contributions c WHERE c.id_consultation = co.id_consultation) AS nb_contributions,
+            (SELECT COUNT(*) FROM documents d WHERE d.id_consultation = co.id_consultation AND d.est_public = 1) AS nb_documents
          FROM consultations co
          WHERE co.id_structure = :id_structure
          ORDER BY co.date_ouverture DESC"

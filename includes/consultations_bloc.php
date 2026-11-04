@@ -5,7 +5,7 @@
  *   $consultations   tableau des consultations à lister
  *   $token           jeton CSRF
  *   $erreur          message d'erreur du formulaire (ou null)
- *   $saisie          valeurs saisies (titre, contenu, date_fermeture)
+ *   $saisie          valeurs saisies (titre, contenu, theme, date_fermeture)
  *   $titreFormulaire texte du titre du formulaire
  *   $afficherPortee  true pour afficher la colonne "Portée" (agent)
  *   $formulaireActif false pour masquer le formulaire (ex. point focal sans structure)
@@ -24,8 +24,8 @@
 <style>
     .cg-champ { margin-bottom: 14px; }
     .cg-champ label { display: block; font-weight: 600; font-size: .85rem; margin-bottom: 4px; }
-    .cg-champ input, .cg-champ textarea { width: 100%; padding: 9px 12px; border: 1px solid #E4E7EC; border-radius: 8px; font-size: .9rem; }
-    .cg-champ input:focus, .cg-champ textarea:focus { outline: none; border-color: #1B3FAE; box-shadow: 0 0 0 3px rgba(27,63,174,.14); }
+    .cg-champ input, .cg-champ textarea, .cg-champ select { width: 100%; padding: 9px 12px; border: 1px solid #E4E7EC; border-radius: 8px; font-size: .9rem; background: #fff; }
+    .cg-champ input:focus, .cg-champ textarea:focus, .cg-champ select:focus { outline: none; border-color: #1B3FAE; box-shadow: 0 0 0 3px rgba(27,63,174,.14); }
     .cg-aide { font-size: .78rem; color: #667085; margin-top: 3px; }
     .cg-table { width: 100%; border-collapse: collapse; font-size: .84rem; }
     .cg-table th { text-align: left; padding: 10px 12px; background: #F5F7FA; color: #667085; font-size: .72rem; text-transform: uppercase; border-bottom: 1px solid #E4E7EC; white-space: nowrap; }
@@ -35,6 +35,7 @@
     .cg-badge.fermee { background: #EEF1F2; color: #667085; }
     .cg-badge.generale { background: #E8EDFB; color: #1B3FAE; }
     .cg-badge.structure { background: #E5F5EC; color: #0B6B3A; }
+    .cg-badge.theme { background: #FFF4DB; color: #8A5A00; }
     .cg-btn-fermer { padding: 6px 14px; border: 1px solid #c0392b; border-radius: 6px; background: #fff; color: #c0392b; font-weight: 700; font-size: .78rem; cursor: pointer; }
     .cg-btn-fermer:hover { background: #c0392b; color: #fff; }
     .cg-lien { color: #1B3FAE; font-weight: 600; font-size: .8rem; margin-right: 10px; }
@@ -54,7 +55,7 @@
                     <div class="mrri-alert mrri-alert-danger"><?= echapper($erreur) ?></div>
                 <?php endif; ?>
 
-                <form action="" method="post">
+                <form action="" method="post" enctype="multipart/form-data">
                     <input type="hidden" name="csrf_token" value="<?= echapper($token) ?>">
                     <input type="hidden" name="action" value="creer">
 
@@ -71,10 +72,32 @@
                     </div>
 
                     <div class="cg-champ">
+                        <label for="theme">Thème</label>
+                        <select id="theme" name="theme" required>
+                            <option value="">— Choisir un thème —</option>
+                            <?php foreach (THEMES_CONSULTATION as $cleTheme => $libelleTheme): ?>
+                                <option value="<?= $cleTheme ?>" <?= $saisie['theme'] === $cleTheme ? 'selected' : '' ?>><?= $libelleTheme ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                        <div class="cg-aide">Les citoyens peuvent filtrer les consultations par thème.</div>
+                    </div>
+
+                    <div class="cg-champ">
                         <label for="date_fermeture">Date de fermeture (facultative)</label>
                         <input type="date" id="date_fermeture" name="date_fermeture"
                                min="<?= date('Y-m-d') ?>" value="<?= echapper($saisie['date_fermeture']) ?>">
                         <div class="cg-aide">Sans date, la consultation reste ouverte jusqu'à sa clôture manuelle.</div>
+                    </div>
+
+                    <div class="cg-champ">
+                        <label for="documents">Documents à joindre (facultatif)</label>
+                        <input type="file" id="documents" name="documents[]" multiple
+                               accept=".pdf,.doc,.docx,.txt">
+                        <div class="cg-aide">
+                            <i class="bi bi-globe2" aria-hidden="true"></i>
+                            Visibles et téléchargeables par tous les citoyens. PDF, Word ou texte ·
+                            10 Mo par fichier, 20 Mo au total. Le nom du fichier sert de titre.
+                        </div>
                     </div>
 
                     <button type="submit" class="mrri-btn mrri-btn-primary">Publier la consultation</button>
@@ -97,6 +120,7 @@
                         <thead>
                             <tr>
                                 <th>Titre</th>
+                                <th>Thème</th>
                                 <?php if ($afficherPortee): ?><th>Portée</th><?php endif; ?>
                                 <th>Statut</th>
                                 <th>Fermeture</th>
@@ -109,6 +133,7 @@
                                 <?php $ouverte = consultationEstOuverte($c); ?>
                                 <tr>
                                     <td><strong><?= echapper($c['titre']) ?></strong></td>
+                                    <td><span class="cg-badge theme"><?= libelleTheme($c['theme']) ?></span></td>
                                     <?php if ($afficherPortee): ?>
                                         <td>
                                             <?php if (empty($c['id_structure'])): ?>
@@ -127,6 +152,7 @@
                                     <td><?= (int) $c['nb_contributions'] ?></td>
                                     <td style="white-space:nowrap;">
                                         <a class="cg-lien" href="../public/consultation_detail.php?id=<?= (int) $c['id_consultation'] ?>">Voir</a>
+                                        <a class="cg-lien" href="documents_consultation.php?id=<?= (int) $c['id_consultation'] ?>">Documents (<?= (int) $c['nb_documents'] ?>)</a>
                                         <?php if ($ouverte): ?>
                                             <form action="" method="post" style="display:inline;"
                                                   onsubmit="return confirm('Fermer cette consultation ? Plus aucune contribution ni vote ne sera possible.');">

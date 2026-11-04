@@ -2,13 +2,17 @@
 // Logique de gestion des consultations, partagée par l'agent du ministère
 // (consultations générales) et le point focal (consultations de sa structure).
 
+require_once __DIR__ . '/consultation_helpers.php';
+require_once __DIR__ . '/documents_televersement.php';
+
 if (!function_exists('creer_consultation')) {
     /**
      * Crée une consultation ouverte.
      * $idStructure = null  -> consultation générale (créée par le ministère)
      * Retourne un message d'erreur, ou null si tout s'est bien passé.
+     * En cas de succès, $idConsultation reçoit l'identifiant de la consultation créée.
      */
-    function creer_consultation(PDO $db, string $titre, string $contenu, string $dateFermeture, ?int $idStructure, int $idCreateur): ?string
+    function creer_consultation(PDO $db, string $titre, string $contenu, string $theme, string $dateFermeture, ?int $idStructure, int $idCreateur, ?int &$idConsultation = null): ?string
     {
         $titre = trim($titre);
         $contenu = trim($contenu);
@@ -18,6 +22,9 @@ if (!function_exists('creer_consultation')) {
         }
         if (mb_strlen($contenu) < 10) {
             return "Le contenu doit contenir au moins 10 caractères.";
+        }
+        if (!isset(THEMES_CONSULTATION[$theme])) {
+            return "Choisissez le thème de la consultation.";
         }
 
         // Date de fermeture facultative : format AAAA-MM-JJ, pas dans le passé
@@ -34,18 +41,77 @@ if (!function_exists('creer_consultation')) {
         }
 
         $insert = $db->prepare(
-            "INSERT INTO consultations (id_structure, id_createur, titre, contenu, date_fermeture, statut)
-             VALUES (:id_structure, :id_createur, :titre, :contenu, :date_fermeture, 'ouverte')"
+            "INSERT INTO consultations (id_structure, id_createur, titre, contenu, theme, date_fermeture, statut)
+             VALUES (:id_structure, :id_createur, :titre, :contenu, :theme, :date_fermeture, 'ouverte')"
         );
         $insert->execute([
             ':id_structure' => $idStructure,
             ':id_createur' => $idCreateur,
             ':titre' => $titre,
             ':contenu' => $contenu,
+            ':theme' => $theme,
             ':date_fermeture' => $fermeture,
         ]);
+        $idConsultation = (int) $db->lastInsertId();
 
         return null;
+    }
+}
+
+if (!function_exists('joindre_documents_consultation')) {
+    /**
+     * Joint les fichiers d'un champ <input type="file" name="documents[]" multiple>
+     * à une consultation. Ces documents sont toujours PUBLICS (visibles et
+     * téléchargeables par tous les citoyens). Le titre affiché est le nom du fichier.
+     * Retourne la liste des messages d'erreur (un par fichier refusé).
+     */
+    function joindre_documents_consultation(PDO $db, ?array $champ, int $idConsultation, ?int $idStructure, int $idAuteur): array
+    {
+        $erreurs = [];
+        if (!$champ || !is_array($champ['name'] ?? null)) {
+            return $erreurs;
+        }
+
+        foreach ($champ['name'] as $i => $nomOrigine) {
+            // Ligne vide envoyée quand aucun fichier n'est choisi
+            if ($champ['error'][$i] === UPLOAD_ERR_NO_FILE) {
+                continue;
+            }
+            $fichier = [
+                'name' => $nomOrigine,
+                'tmp_name' => $champ['tmp_name'][$i],
+                'error' => $champ['error'][$i],
+                'size' => $champ['size'][$i],
+            ];
+            $titre = mb_substr(trim(pathinfo($nomOrigine, PATHINFO_FILENAME)), 0, 225);
+            if ($titre === '') {
+                $titre = 'Document';
+            }
+
+            $erreur = televerser_document($db, $fichier, $titre, true, $idStructure, $idConsultation, $idAuteur);
+            if ($erreur !== null) {
+                $erreurs[] = $nomOrigine . ' : ' . rtrim($erreur, '.');
+            }
+        }
+
+        return $erreurs;
+    }
+}
+
+if (!function_exists('flash_consultation_publiee')) {
+    // Message après création : succès, ou avertissement si des fichiers ont été refusés
+    function flash_consultation_publiee(array $erreursDocuments): void
+    {
+        if (empty($erreursDocuments)) {
+            definir_flash("Consultation publiée avec succès.");
+        } else {
+            definir_flash(
+                "Consultation publiée, mais certains documents n'ont pas été ajoutés — "
+                . implode(' ; ', $erreursDocuments)
+                . ". Vous pouvez les ajouter depuis le lien « Documents ».",
+                'warning'
+            );
+        }
     }
 }
 

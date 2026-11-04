@@ -12,6 +12,7 @@ $conditionOuverte = "c.statut = 'ouverte' AND (c.date_fermeture IS NULL OR c.dat
 
 $search = isset($_GET['q']) ? trim($_GET['q']) : "";
 $type = isset($_GET['type']) && in_array($_GET['type'], ['generale', 'structure'], true) ? $_GET['type'] : '';
+$theme = isset($_GET['theme']) && isset(THEMES_CONSULTATION[$_GET['theme']]) ? $_GET['theme'] : '';
 $tri = isset($_GET['tri']) ? $_GET['tri'] : 'recent';
 $parPage = 9;
 $page = isset($_GET['page']) ? max(1, (int) $_GET['page']) : 1;
@@ -20,23 +21,50 @@ $conditions = [$conditionOuverte];
 $parametres = [];
 
 if ($search !== "") {
-    $conditions[] = "(c.titre LIKE :q OR c.contenu LIKE :q OR s.nom_struc LIKE :q OR s.sigle LIKE :q)";
+    // Taper « économie » ou « environnement » retrouve aussi les consultations de ce thème
+    // (comparaison sans accents ni majuscules)
+    $sansAccents = static fn(string $texte): string => mb_strtolower(strtr($texte, ['É' => 'e', 'é' => 'e', 'è' => 'e', 'ê' => 'e']));
+    $recherche = $sansAccents($search);
+    $conditionThemes = '';
+    foreach (THEMES_CONSULTATION as $cleTheme => $libelleTheme) {
+        if (mb_strlen($recherche) >= 3 && str_contains($sansAccents($libelleTheme), $recherche)) {
+            $conditionThemes .= " OR c.theme = :theme_q_$cleTheme";
+            $parametres[":theme_q_$cleTheme"] = $cleTheme;
+        }
+    }
+    $conditions[] = "(c.titre LIKE :q OR c.contenu LIKE :q OR s.nom_struc LIKE :q OR s.sigle LIKE :q$conditionThemes)";
     $parametres[':q'] = "%$search%";
 }
 
-// Nombre de consultations par type (recherche appliquée, type ignoré) pour la colonne de filtres
+$conditionType = $type === 'generale' ? "c.id_structure IS NULL" : ($type === 'structure' ? "c.id_structure IS NOT NULL" : null);
+$conditionTheme = $theme !== '' ? "c.theme = :theme" : null;
+
+// Compteurs de la colonne de filtres : chaque filtre ignore sa propre valeur
+// mais tient compte de la recherche et de l'autre filtre
 $typesStmt = $db->prepare(
     "SELECT SUM(c.id_structure IS NULL), SUM(c.id_structure IS NOT NULL)
      FROM consultations c LEFT JOIN structure s ON c.id_structure = s.id_struc
-     WHERE " . implode(" AND ", $conditions)
+     WHERE " . implode(" AND ", array_filter([...$conditions, $conditionTheme]))
 );
-$typesStmt->execute($parametres);
+$typesStmt->execute($parametres + ($theme !== '' ? [':theme' => $theme] : []));
 [$nbGenerales, $nbStructures] = array_map('intval', $typesStmt->fetch(PDO::FETCH_NUM));
 
-if ($type === 'generale') {
-    $conditions[] = "c.id_structure IS NULL";
-} elseif ($type === 'structure') {
-    $conditions[] = "c.id_structure IS NOT NULL";
+$themesStmt = $db->prepare(
+    "SELECT c.theme, COUNT(*)
+     FROM consultations c LEFT JOIN structure s ON c.id_structure = s.id_struc
+     WHERE " . implode(" AND ", array_filter([...$conditions, $conditionType])) . "
+     GROUP BY c.theme"
+);
+$themesStmt->execute($parametres);
+$nbParTheme = array_map('intval', $themesStmt->fetchAll(PDO::FETCH_KEY_PAIR));
+$nbTousThemes = array_sum($nbParTheme);
+
+if ($conditionType !== null) {
+    $conditions[] = $conditionType;
+}
+if ($conditionTheme !== null) {
+    $conditions[] = $conditionTheme;
+    $parametres[':theme'] = $theme;
 }
 $whereSQL = " WHERE " . implode(" AND ", $conditions);
 // Les consultations sans date de clôture passent en dernier lors du tri par échéance
@@ -53,7 +81,7 @@ $page = min($page, $totalPages);
 $offset = ($page - 1) * $parPage;
 
 $consultationStmt = $db->prepare(
-    "SELECT c.id_consultation, c.titre, c.contenu, c.date_ouverture, c.date_fermeture,
+    "SELECT c.id_consultation, c.titre, c.contenu, c.theme, c.date_ouverture, c.date_fermeture,
             c.id_structure, s.nom_struc, s.sigle
      FROM consultations c
      LEFT JOIN structure s ON c.id_structure = s.id_struc"
@@ -69,6 +97,7 @@ function lienConsultations(array $modifications = []): string {
     $params = [
         'q' => isset($_GET['q']) ? trim((string) $_GET['q']) : '',
         'type' => isset($_GET['type']) ? (string) $_GET['type'] : '',
+        'theme' => isset($_GET['theme']) ? (string) $_GET['theme'] : '',
         'tri' => isset($_GET['tri']) ? (string) $_GET['tri'] : 'recent',
         'page' => isset($_GET['page']) ? max(1, (int) $_GET['page']) : 1,
     ];
@@ -129,6 +158,7 @@ require '../../includes/header.php';
 .cons-type-badge { padding: .22rem .6rem; border-radius: 2px; font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
 .cons-type-badge.generale { background: #E8F0FA; color: var(--acc-bleu-fonce); }
 .cons-type-badge.structure { background: #E3F5EC; color: var(--acc-vert-fonce); }
+.cons-type-badge.theme { background: #FFF4DB; color: #8A5A00; }
 .cons-restant { display: inline-flex; align-items: center; gap: .35rem; color: var(--acc-gris); font-size: .76rem; font-weight: 700; }
 .cons-restant::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--acc-vert); }
 .cons-restant.urgent { color: #B42318; }
@@ -175,8 +205,9 @@ require '../../includes/header.php';
         <form action="" method="get" class="acc-champ" role="search">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
           <label for="q" class="visually-hidden">Rechercher une consultation</label>
-          <input type="text" id="q" name="q" placeholder="Titre, sujet, structure…" value="<?= echapper($search) ?>">
+          <input type="text" id="q" name="q" placeholder="Titre, sujet, thème, structure…" value="<?= echapper($search) ?>">
           <?php if ($type !== ''): ?><input type="hidden" name="type" value="<?= echapper($type) ?>"><?php endif; ?>
+          <?php if ($theme !== ''): ?><input type="hidden" name="theme" value="<?= echapper($theme) ?>"><?php endif; ?>
           <?php if ($tri !== 'recent'): ?><input type="hidden" name="tri" value="<?= echapper($tri) ?>"><?php endif; ?>
           <button type="submit">OK</button>
         </form>
@@ -189,6 +220,20 @@ require '../../includes/header.php';
             <li>
               <a href="<?= echapper(lienConsultations(['type' => $cle, 'page' => 1])) ?>" class="cons-type <?= $type === $cle ? 'actif' : '' ?>" <?= $type === $cle ? 'aria-current="true"' : '' ?>>
                 <?= $libellesTypes[$cle] ?> <span class="nb"><?= $nb ?></span>
+              </a>
+            </li>
+          <?php endforeach; ?>
+        </ul>
+      </nav>
+
+      <nav aria-label="Thèmes des consultations">
+        <h2>Thème</h2>
+        <ul class="cons-liste-types">
+          <?php foreach (['' => 'Tous les thèmes'] + THEMES_CONSULTATION as $cle => $libelle): ?>
+            <?php $nb = $cle === '' ? $nbTousThemes : ($nbParTheme[$cle] ?? 0); ?>
+            <li>
+              <a href="<?= echapper(lienConsultations(['theme' => $cle, 'page' => 1])) ?>" class="cons-type <?= $theme === $cle ? 'actif' : '' ?>" <?= $theme === $cle ? 'aria-current="true"' : '' ?>>
+                <?= $libelle ?> <span class="nb"><?= $nb ?></span>
               </a>
             </li>
           <?php endforeach; ?>
@@ -213,6 +258,10 @@ require '../../includes/header.php';
             <span class="acc-filtre-actif"><?= $libellesTypes[$type] ?>
               <a href="<?= echapper(lienConsultations(['type' => '', 'page' => 1])) ?>" aria-label="Retirer le filtre de type">×</a></span>
           <?php endif; ?>
+          <?php if ($theme !== ''): ?>
+            <span class="acc-filtre-actif">Thème : <?= libelleTheme($theme) ?>
+              <a href="<?= echapper(lienConsultations(['theme' => '', 'page' => 1])) ?>" aria-label="Retirer le filtre de thème">×</a></span>
+          <?php endif; ?>
           <?php if ($search !== ''): ?>
             <span class="acc-filtre-actif">« <?= echapper($search) ?> »
               <a href="<?= echapper(lienConsultations(['q' => '', 'page' => 1])) ?>" aria-label="Retirer la recherche">×</a></span>
@@ -221,6 +270,7 @@ require '../../includes/header.php';
         <form action="" method="get">
           <?php if ($search !== ''): ?><input type="hidden" name="q" value="<?= echapper($search) ?>"><?php endif; ?>
           <?php if ($type !== ''): ?><input type="hidden" name="type" value="<?= echapper($type) ?>"><?php endif; ?>
+          <?php if ($theme !== ''): ?><input type="hidden" name="theme" value="<?= echapper($theme) ?>"><?php endif; ?>
           <label>Trier par
             <select name="tri" onchange="this.form.submit()">
               <option value="recent" <?= $tri !== 'cloture' ? 'selected' : '' ?>>Plus récentes</option>
@@ -233,7 +283,7 @@ require '../../includes/header.php';
       <?php if (empty($consultations)): ?>
         <div class="acc-vide">
           <h2>Aucune consultation ouverte</h2>
-          <p><?= ($search !== '' || $type !== '') ? 'Essayez avec un autre mot-clé ou un autre type de consultation.' : 'Revenez bientôt : de nouvelles consultations seront publiées prochainement.' ?></p>
+          <p><?= ($search !== '' || $type !== '' || $theme !== '') ? 'Essayez avec un autre mot-clé, un autre type ou un autre thème.' : 'Revenez bientôt : de nouvelles consultations seront publiées prochainement.' ?></p>
         </div>
       <?php else: ?>
         <div class="cons-liste">
@@ -263,6 +313,9 @@ require '../../includes/header.php';
                   <span class="cons-type-badge <?= $estGenerale ? 'generale' : 'structure' ?>" title="<?= $estGenerale ? 'Consultation générale' : echapper($consultation['nom_struc']) ?>">
                     <?= $estGenerale ? 'Consultation générale' : echapper($consultation['sigle'] ?: $consultation['nom_struc']) ?>
                   </span>
+                  <?php if (!empty($consultation['theme'])): ?>
+                    <span class="cons-type-badge theme"><?= libelleTheme($consultation['theme']) ?></span>
+                  <?php endif; ?>
                   <?php if ($jours === 0): ?>
                     <span class="cons-restant urgent">Dernier jour</span>
                   <?php elseif ($jours !== null): ?>
