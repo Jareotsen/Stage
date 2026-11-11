@@ -193,13 +193,13 @@ require '../../includes/header.php';
     <h2 class="visually-hidden" id="titre-ministre">Le mot du Ministre</h2>
     <div class="acc-ministre-carte">
       <figure class="acc-ministre-photo">
-        <img src="../../publique/image/minis2.jpeg" alt="Aimé Martial Massamba, Ministre de la Réforme et des Relations avec les Institutions">
+        <img src="../../publique/image/image_ministre.png" alt="Aimé Martial Massamba, Ministre de la Réforme et des Relations avec les Institutions">
       </figure>
       <figure class="acc-citation">
         <blockquote><span class="acc-guillemet ouvrant" aria-hidden="true">“</span>Les réformes sont un processus continu, pas une fin en soi.<span class="acc-guillemet fermant" aria-hidden="true">”</span></blockquote>
         <div class="acc-citation-trait" aria-hidden="true"></div>
         <figcaption>
-          Aimé Martial Massamba, Ministre de la Réforme et des Relations avec les Institutions
+          Aimé Martial Massamba, ministre de la Réforme et des Relations avec les Institutions
           <span>11 octobre 2026</span>
         </figcaption>
       </figure>

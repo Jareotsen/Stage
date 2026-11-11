@@ -81,7 +81,7 @@ require '../../includes/header_dashboard.php';
     <main class="mrri-main">
         <header class="mrri-topbar">
             <div class="mrri-topbar-title">
-                MRRI / <strong>Consultations</strong>
+                CESEC / <strong>Consultations</strong>
             </div>
             <div class="mrri-user">
                 <div class="mrri-user-avatar">CM</div>

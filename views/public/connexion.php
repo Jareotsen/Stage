@@ -1083,7 +1083,7 @@ padding-right: 45px;
                     <i class="bi bi-people"></i>
 
                     <span>
-                        Agents et points focaux
+                        Agents, points focaux & Conseillers membres
                     </span>
 
                 </div>

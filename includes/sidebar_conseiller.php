@@ -28,7 +28,7 @@ $liens = [
     <div class="mrri-sidebar-brand">
         <img src="../../publique/image/sceau.png" alt="Armoiries du Gabon">
         <div>
-            <strong>Ministère de la Réforme<br>et des Institutions</strong>
+            <strong>Plateforme<br>de consultations</strong>
             <small>Espace conseiller membre</small>
         </div>
     </div>

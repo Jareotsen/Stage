@@ -1,3 +1,4 @@
 /vendor/
 /config/mail.local.php
-/maquette_figma
+/maquette_figma/
+/docs/
