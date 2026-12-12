@@ -50,6 +50,7 @@ const AUDIT_ACTIONS = [
     'document.telechargement'   => 'Téléchargement d’un document confidentiel',
     'export.statistiques'       => 'Export des statistiques',
     'export.journal'            => 'Export du journal d’audit',
+    'assistant.question'        => 'Question à l’assistant IA',
 ];
 
 // catégorie => [libellé, classe de couleur du badge]
@@ -63,6 +64,7 @@ const AUDIT_CATEGORIES = [
     'moderation'   => ['Modération', 'or'],
     'document'     => ['Documents', 'gris'],
     'export'       => ['Exports', 'gris'],
+    'assistant'    => ['Assistant IA', 'bleu'],
 ];
 
 const AUDIT_ROLES = [

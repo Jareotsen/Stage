@@ -972,4 +972,17 @@ require '../../includes/header_dashboard.php';
 })();
 </script>
 
+<?php
+// Assistant IA : analyse des statistiques (voir includes/assistant_widget.php)
+$assistantPointAcces = 'assistant_stats.php';
+$assistantTitre = 'Assistant statistiques';
+$assistantSuggestions = [
+    'Résume la participation globale en 5 points',
+    'Quelle consultation mobilise le plus, et quel public ?',
+    'Quels publics participent le moins ?',
+    'Où en est la modération ?',
+];
+require '../../includes/assistant_widget.php';
+?>
+
 <?php require '../../includes/footer_dashboard.php'; ?>
