@@ -94,9 +94,9 @@ if (!verifier_token_csrf($_POST['csrf_token'] ?? null)) {
 
                 $stmt1 = $db->prepare("
                     INSERT INTO utilisateurs 
-                    (username, password, role)
+                    (username, password, role, doit_changer_mdp)
                     VALUES 
-                    (:username, :password, :role)
+                    (:username, :password, :role, 1)
                 ");
 
                 $stmt1->execute([

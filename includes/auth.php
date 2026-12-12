@@ -3,6 +3,13 @@ session_start();
 
 function is_authenticated() {
    if (isset($_SESSION['user_id'])) {
+       // Mot de passe provisoire (donné par le super administrateur) :
+       // seule la page de changement du mot de passe est accessible.
+       if (!empty($_SESSION['doit_changer_mdp'])
+           && basename($_SERVER['SCRIPT_NAME']) !== 'changer_mot_de_passe.php') {
+           header('Location: ../compte/changer_mot_de_passe.php');
+           exit;
+       }
        return true;
    } else {
        // Chemins relatifs à la page appelante, toujours située dans views/<dossier>/

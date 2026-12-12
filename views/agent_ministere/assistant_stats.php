@@ -25,7 +25,7 @@ function repondre_json(array $donnees, int $code = 200): never
 }
 
 // Requête AJAX : pas de redirection vers la connexion, une erreur JSON à la place
-if (empty($_SESSION['user_id']) || ($_SESSION['role'] ?? '') !== 'agent_ministere') {
+if (empty($_SESSION['user_id']) || ($_SESSION['role'] ?? '') !== 'agent_ministere' || !empty($_SESSION['doit_changer_mdp'])) {
     repondre_json(['erreur' => 'Session expirée ou accès non autorisé. Rechargez la page.'], 403);
 }
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

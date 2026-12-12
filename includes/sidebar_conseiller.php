@@ -52,6 +52,12 @@ $liens = [
     <?php require __DIR__ . '/sidebar_aide.php'; ?>
 
     <div class="mrri-sidebar-bottom">
+        <a href="../compte/changer_mot_de_passe.php" class="mrri-sidebar-link mb-2">
+            <span class="icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" fill="currentColor" fill-opacity=".16"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </span>
+            Mon mot de passe
+        </a>
         <a href="../../deconnexion.php" class="mrri-sidebar-logout">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
             Déconnexion

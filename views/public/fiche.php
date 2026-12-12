@@ -9,7 +9,8 @@ if (!isset($_GET['id'])) {
 $id = (int) $_GET['id'];
 
 // Agents du ministère et conseillers membres voient aussi les documents confidentiels
-$estAgent = in_array($_SESSION['role'] ?? '', ['agent_ministere', 'conseiller_membre'], true);
+$estAgent = in_array($_SESSION['role'] ?? '', ['agent_ministere', 'conseiller_membre'], true)
+    && empty($_SESSION['doit_changer_mdp']); // mot de passe provisoire : vue publique seulement
 $sql = $estAgent
     ? "SELECT * FROM documents WHERE id_structure = :id"
     : "SELECT * FROM documents WHERE id_structure = :id AND est_public = 1";

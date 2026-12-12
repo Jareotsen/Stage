@@ -175,7 +175,8 @@ if (!verifier_token_csrf($_POST['csrf_token'] ?? null)) {
         if (mb_strlen($nouveauMotDePasse) < 8) {
             definir_flash("Le nouveau mot de passe doit contenir au moins 8 caractères.", 'erreur');
         } else {
-            $majMotDePasse = $db->prepare("UPDATE utilisateurs SET password = :password WHERE id = :id");
+            // doit_changer_mdp = 1 : l'utilisateur devra choisir son propre mot de passe à la connexion
+            $majMotDePasse = $db->prepare("UPDATE utilisateurs SET password = :password, doit_changer_mdp = 1 WHERE id = :id");
             $majMotDePasse->execute([
                 ':password' => password_hash($nouveauMotDePasse, PASSWORD_DEFAULT),
                 ':id' => $idCible,
@@ -186,7 +187,7 @@ if (!verifier_token_csrf($_POST['csrf_token'] ?? null)) {
             journaliser($db, 'compte.reinitialisation_mdp', $cibleAudit + [
                 'details' => $debloquer->rowCount() > 0 ? ['Compte débloqué' => $debloquer->rowCount() . ' échec(s) de connexion effacé(s)'] : null,
             ]);
-            definir_flash("Mot de passe du compte « {$compteCible['username']} » réinitialisé. Communiquez-le à l'utilisateur par un canal sûr.");
+            definir_flash("Mot de passe du compte « {$compteCible['username']} » réinitialisé. Communiquez-le à l'utilisateur par un canal sûr : il devra le remplacer à sa prochaine connexion.");
         }
         header("Location: gerer_compte.php");
         exit();

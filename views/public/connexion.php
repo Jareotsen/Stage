@@ -73,6 +73,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['user_id'] = $user['id'];
         $_SESSION['username'] = $user['username'];
         $_SESSION['role'] = $user['role'];
+        // Mot de passe provisoire : changement obligatoire avant tout accès à l'espace
+        $_SESSION['doit_changer_mdp'] = (int) ($user['doit_changer_mdp'] ?? 0);
         journaliser($db, 'connexion.reussie');
 
         // Destination selon le rôle : on passe par un écran de chargement avant le tableau de bord
@@ -82,7 +84,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'agent_ministere'   => ['../agent_ministere/dashboard.php', 'espace agent du ministère'],
             'conseiller_membre' => ['../conseiller_membre/dashboard.php', 'espace conseiller membre'],
         ];
-        if (isset($destinations[$user['role']])) {
+        if ($_SESSION['doit_changer_mdp'] === 1) {
+            [$redirection, $espace] = ['../compte/changer_mot_de_passe.php', 'changement du mot de passe'];
+        } elseif (isset($destinations[$user['role']])) {
             [$redirection, $espace] = $destinations[$user['role']];
         } else {
             $erreur = "Rôle utilisateur inconnu.";

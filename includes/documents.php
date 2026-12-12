@@ -38,7 +38,8 @@ function document_accessible(PDO $db, array $document) {
     $id_utilisateur = $_SESSION['user_id'] ?? null;
     $role = $_SESSION['role'] ?? null;
 
-    if ($id_utilisateur === null) {
+    // Mot de passe provisoire pas encore changé : pas d'accès aux documents confidentiels
+    if ($id_utilisateur === null || !empty($_SESSION['doit_changer_mdp'])) {
         return false;
     }
 
