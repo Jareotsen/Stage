@@ -70,7 +70,7 @@ $executerParticipation = static function (array $actionCitoyen) use ($db, $urlPa
             ':email' => $actionCitoyen['email'],
             ':commentaire' => $actionCitoyen['commentaire'],
         ]);
-        $_SESSION['email_citoyen'] = $actionCitoyen['email'];
+        memoriser_email_citoyen($actionCitoyen['email']);
         definir_flash("Merci ! Votre contribution a bien été reçue. Elle sera publiée après modération.");
         header("Location: $urlPage#contributions");
         exit();
@@ -102,7 +102,7 @@ $executerParticipation = static function (array $actionCitoyen) use ($db, $urlPa
             ':email' => $actionCitoyen['email'],
             ':valeur' => $actionCitoyen['valeur'],
         ]);
-        $_SESSION['email_citoyen'] = $actionCitoyen['email'];
+        memoriser_email_citoyen($actionCitoyen['email']);
         definir_flash("Votre vote a bien été enregistré.");
     } catch (PDOException $e) {
         if (($e->errorInfo[1] ?? null) === 1062) {
@@ -124,6 +124,14 @@ if ($consultation && $_SERVER['REQUEST_METHOD'] === 'POST') {
     // CSRF : même patron que sur le reste du site (dépôt ET vote)
     if (!verifier_token_csrf($_POST['csrf_token'] ?? null)) {
         exit('Requête invalide.');
+    }
+
+    // « Oublier mon adresse » : retire l'email mémorisé sur cet appareil
+    if (($_POST['action'] ?? '') === 'oublier_email') {
+        oublier_email_citoyen();
+        definir_flash("Votre adresse email n'est plus mémorisée sur cet appareil.");
+        header("Location: $urlPage#deposer");
+        exit();
     }
 
     // Aucune participation sur une consultation clôturée
@@ -382,11 +390,14 @@ if ($consultation) {
 }
 
 $token = generer_token_csrf();
-$emailMemorise = $_SESSION['email_citoyen'] ?? '';
+// Adresse mémorisée sur cet appareil (cookie signé posé après une participation réussie)
+$emailMemorise = email_citoyen_memorise();
+// Affichage compact « Vous participez avec … · Changer » tant que le citoyen n'a rien saisi d'autre
+$emailConnu = $emailMemorise !== '' && ($emailSaisi === '' || $emailSaisi === $emailMemorise);
 $profilMemorise = [];
-// Préremplissage du profil : email vérifié, ou email déjà utilisé dans cette session si la vérification est désactivée
-$emailProfil = $_SESSION['citizen_verified_email']
-    ?? (VERIFICATION_EMAIL_CITOYEN ? null : ($_SESSION['email_citoyen'] ?? null));
+// Préremplissage du profil : email vérifié, ou email mémorisé. Le cookie n'est posé qu'après
+// une participation réussie (donc après vérification du code quand celle-ci est active).
+$emailProfil = $_SESSION['citizen_verified_email'] ?? ($emailMemorise !== '' ? $emailMemorise : null);
 if (!empty($emailProfil)) {
     $profilStmt = $db->prepare(
         "SELECT genre, tranche_age, secteur_activite
@@ -539,6 +550,18 @@ require '../../includes/header.php';
 .cdp-consentement { display: flex; align-items: flex-start; gap: .6rem; color: var(--acc-gris); font-size: .8rem; line-height: 1.5; }
 .cdp-consentement input { flex: 0 0 auto; width: 17px; height: 17px; margin-top: 2px; accent-color: var(--acc-vert); }
 .cdp-aide { margin: 0; color: var(--acc-gris); font-size: .76rem; line-height: 1.5; }
+/* Adresse email mémorisée : affichage compact, champ dévoilé par « Changer » */
+.cdp-email-memo { border: 1px solid var(--acc-ligne); border-radius: 4px; background: #fff; }
+.cdp-email-memo > summary { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .6rem .8rem; cursor: pointer; list-style: none; }
+.cdp-email-memo > summary::-webkit-details-marker { display: none; }
+.cdp-email-memo-adresse { display: flex; align-items: center; gap: .5rem; min-width: 0; font-size: .88rem; }
+.cdp-email-memo-adresse i { color: var(--acc-vert); }
+.cdp-email-memo-adresse strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.cdp-email-memo-lien { flex-shrink: 0; color: var(--acc-bleu, #1B3FAE); font-size: .8rem; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.cdp-email-memo[open] .cdp-email-memo-lien { visibility: hidden; }
+.cdp-champ .cdp-email-memo > input { display: block; width: calc(100% - 1.6rem); margin: 0 .8rem .8rem; }
+.cdp-lien-discret { padding: 0; border: 0; background: none; color: var(--acc-gris); font-size: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.cdp-lien-discret:hover { color: #B42318; }
 
 /* Carte « Participer » */
 .cdp-participer { overflow: hidden; border: 1px solid var(--acc-ligne); border-radius: 4px; background: #fff; }
@@ -781,11 +804,25 @@ require '../../includes/header.php';
                                         <input type="hidden" name="action" value="voter">
                                         <input type="hidden" name="id_contribution" value="<?= $idContribution ?>">
 
+                                        <?php if ($emailConnu): ?>
+                                            <div class="cdp-champ cdp-plein">
+                                                <span>Votre email</span>
+                                                <details class="cdp-email-memo">
+                                                    <summary>
+                                                        <span class="cdp-email-memo-adresse"><i class="bi bi-person-check" aria-hidden="true"></i> <strong><?= echapper($emailMemorise) ?></strong></span>
+                                                        <span class="cdp-email-memo-lien">Changer</span>
+                                                    </summary>
+                                                    <input type="email" name="email" autocomplete="email" required maxlength="190"
+                                                           aria-label="Votre email" value="<?= echapper($emailMemorise) ?>">
+                                                </details>
+                                            </div>
+                                        <?php else: ?>
                                         <label class="cdp-champ cdp-plein">
                                             <span>Votre email</span>
                                             <input type="email" name="email" autocomplete="email" required maxlength="190"
                                                    value="<?= echapper($emailSaisi !== '' ? $emailSaisi : $emailMemorise) ?>">
                                         </label>
+                                        <?php endif; ?>
                                         <label class="cdp-champ">
                                             <span>Genre</span>
                                             <select name="genre" required>
@@ -858,9 +895,24 @@ require '../../includes/header.php';
 
                     <div class="cdp-champ">
                         <label for="email">Votre email</label>
-                        <input type="email" id="email" name="email" required maxlength="190" autocomplete="email"
-                               value="<?= echapper($emailSaisi !== '' ? $emailSaisi : $emailMemorise) ?>">
-                        <p class="cdp-aide"><?= VERIFICATION_EMAIL_CITOYEN ? 'Un code vous sera envoyé pour vérifier cette adresse. ' : '' ?>Votre email ne sera jamais affiché publiquement.</p>
+                        <?php if ($emailConnu): ?>
+                            <details class="cdp-email-memo">
+                                <summary>
+                                    <span class="cdp-email-memo-adresse"><i class="bi bi-person-check" aria-hidden="true"></i> <strong><?= echapper($emailMemorise) ?></strong></span>
+                                    <span class="cdp-email-memo-lien">Changer</span>
+                                </summary>
+                                <input type="email" id="email" name="email" required maxlength="190" autocomplete="email"
+                                       value="<?= echapper($emailMemorise) ?>">
+                            </details>
+                            <p class="cdp-aide">
+                                Adresse mémorisée sur cet appareil, jamais affichée publiquement.
+                                <button type="submit" form="form-oublier-email" class="cdp-lien-discret">Oublier cette adresse</button>
+                            </p>
+                        <?php else: ?>
+                            <input type="email" id="email" name="email" required maxlength="190" autocomplete="email"
+                                   value="<?= echapper($emailSaisi !== '' ? $emailSaisi : $emailMemorise) ?>">
+                            <p class="cdp-aide"><?= VERIFICATION_EMAIL_CITOYEN ? 'Un code vous sera envoyé pour vérifier cette adresse. ' : '' ?>Votre email ne sera jamais affiché publiquement. Il sera mémorisé sur cet appareil pour vos prochaines participations.</p>
+                        <?php endif; ?>
                     </div>
 
                     <div class="cdp-form-ligne">
@@ -911,6 +963,13 @@ require '../../includes/header.php';
                         <i class="bi bi-send" aria-hidden="true"></i> Envoyer ma contribution
                     </button>
                 </form>
+                <?php if ($emailConnu): ?>
+                    <form action="" method="post" id="form-oublier-email" hidden data-sans-squelette
+                          onsubmit="return confirm('Ne plus mémoriser cette adresse email sur cet appareil ?');">
+                        <input type="hidden" name="csrf_token" value="<?= echapper($token) ?>">
+                        <input type="hidden" name="action" value="oublier_email">
+                    </form>
+                <?php endif; ?>
             <?php endif; ?>
 
             <?php if (VERIFICATION_EMAIL_CITOYEN && !empty($_SESSION['pending_citizen_action'])): ?>

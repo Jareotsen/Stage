@@ -107,3 +107,97 @@ function envoyer_code_citoyen(string $adresse, string $code): void
         throw new RuntimeException('Impossible d’envoyer le code de vérification. Veuillez réessayer.');
     }
 }
+
+/* =========================================================
+   MÉMORISATION DE L'ADRESSE EMAIL DU CITOYEN
+   Après une participation réussie, l'adresse est gardée dans un cookie signé
+   (180 jours) : elle est préremplie aux visites suivantes, le citoyen peut la
+   changer ou demander à l'oublier. La signature empêche de fabriquer un cookie
+   au nom d'une autre adresse (et donc de voir son profil prérempli).
+   ========================================================= */
+
+const COOKIE_EMAIL_CITOYEN = 'mrri_citoyen';
+const DUREE_COOKIE_EMAIL_CITOYEN = 180 * 24 * 3600;
+
+// Clé de signature : variable d'environnement MRRI_CLE_COOKIE, sinon
+// config/cle_cookie.local.php (créé automatiquement, non versionné).
+function cle_cookie_citoyen(): ?string
+{
+    static $cle = false;
+    if ($cle !== false) {
+        return $cle;
+    }
+
+    $env = getenv('MRRI_CLE_COOKIE');
+    if ($env !== false && strlen($env) >= 32) {
+        return $cle = $env;
+    }
+
+    $fichier = dirname(__DIR__) . '/config/cle_cookie.local.php';
+    if (is_file($fichier)) {
+        $valeur = require $fichier;
+        if (is_string($valeur) && strlen($valeur) >= 32) {
+            return $cle = $valeur;
+        }
+    }
+
+    $nouvelle = bin2hex(random_bytes(32));
+    $contenu = "<?php\n// Clé de signature du cookie citoyen. Généré automatiquement : ne pas versionner.\nreturn '" . $nouvelle . "';\n";
+    if (@file_put_contents($fichier, $contenu, LOCK_EX) === false) {
+        error_log('Impossible de créer config/cle_cookie.local.php : adresse citoyenne non mémorisée.');
+        return $cle = null;
+    }
+    return $cle = $nouvelle;
+}
+
+function options_cookie_citoyen(int $expiration): array
+{
+    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || (int) ($_SERVER['SERVER_PORT'] ?? 0) === 443;
+    return [
+        'expires' => $expiration,
+        'path' => '/',
+        'secure' => $https,
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ];
+}
+
+function memoriser_email_citoyen(string $email): void
+{
+    $_SESSION['email_citoyen'] = $email;
+    $cle = cle_cookie_citoyen();
+    if ($cle === null || headers_sent()) {
+        return;
+    }
+    $valeur = rtrim(strtr(base64_encode($email), '+/', '-_'), '=') . '.' . hash_hmac('sha256', $email, $cle);
+    setcookie(COOKIE_EMAIL_CITOYEN, $valeur, options_cookie_citoyen(time() + DUREE_COOKIE_EMAIL_CITOYEN));
+    $_COOKIE[COOKIE_EMAIL_CITOYEN] = $valeur;
+}
+
+// Adresse mémorisée (cookie signé valide, sinon session), ou '' si aucune
+function email_citoyen_memorise(): string
+{
+    $brut = (string) ($_COOKIE[COOKIE_EMAIL_CITOYEN] ?? '');
+    $cle = cle_cookie_citoyen();
+    if ($brut !== '' && $cle !== null && substr_count($brut, '.') === 1) {
+        [$code, $signature] = explode('.', $brut);
+        $email = (string) base64_decode(strtr($code, '-_', '+/'), true);
+        if ($email !== ''
+            && hash_equals(hash_hmac('sha256', $email, $cle), $signature)
+            && mb_strlen($email) <= 190
+            && filter_var($email, FILTER_VALIDATE_EMAIL) !== false) {
+            return $email;
+        }
+    }
+    return (string) ($_SESSION['email_citoyen'] ?? '');
+}
+
+function oublier_email_citoyen(): void
+{
+    unset($_SESSION['email_citoyen'], $_SESSION['citizen_verified_email']);
+    unset($_COOKIE[COOKIE_EMAIL_CITOYEN]);
+    if (!headers_sent()) {
+        setcookie(COOKIE_EMAIL_CITOYEN, '', options_cookie_citoyen(time() - 3600));
+    }
+}
