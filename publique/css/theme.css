@@ -2906,3 +2906,449 @@ textarea:focus-visible {
     color: var(--mrri-danger);
     border-color: var(--mrri-bordure);
 }
+/* =========================================================
+   TRANSITIONS ENTRE LES PAGES
+   Fondu enchaîné géré par le navigateur (View Transitions) ;
+   le menu latéral et l'en-tête restent en place pendant le changement.
+   ========================================================= */
+
+@view-transition {
+    navigation: auto;
+}
+
+.mrri-sidebar { view-transition-name: mrri-sidebar; }
+.mrri-topbar { view-transition-name: mrri-topbar; }
+.mrri-header { view-transition-name: mrri-entete; }
+
+::view-transition-old(root) {
+    animation: mrri-page-sortie .18s ease-in both;
+}
+
+::view-transition-new(root) {
+    animation: mrri-page-entree .34s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+/* Changement Grille / Tableau dans la même page : simple fondu */
+html.mrri-vt-vue::view-transition-old(root) { animation: mrri-page-sortie .16s ease both; }
+html.mrri-vt-vue::view-transition-new(root) { animation: mrri-vue-entree .26s ease both; }
+
+@keyframes mrri-page-sortie {
+    to { opacity: 0; }
+}
+
+@keyframes mrri-page-entree {
+    from { opacity: 0; transform: translateY(10px); }
+}
+
+@keyframes mrri-vue-entree {
+    from { opacity: 0; }
+}
+
+/* Navigateurs sans View Transitions : léger fondu à l'arrivée */
+@supports not (view-transition-name: none) {
+    body { animation: mrri-vue-entree .3s ease both; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) { animation: none !important; }
+    body { animation: none !important; }
+}
+
+/* =========================================================
+   AFFICHAGE GRILLE / TABLEAU DES LISTES (publique/js/vues.js)
+   ========================================================= */
+
+.mrri-vues {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid #DCD6C8;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.mrri-vues button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #6A7489;
+    font-size: .78rem;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease;
+}
+
+.mrri-vues button:hover {
+    background: #F1EDE3;
+    color: #172033;
+}
+
+.mrri-vues button:focus-visible {
+    outline: 2px solid #009A44;
+    outline-offset: 1px;
+}
+
+.mrri-vues button[aria-pressed="true"] {
+    background: #006B30;
+    color: #fff;
+}
+
+.mrri-vues-barre {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 14px;
+}
+
+@media (max-width: 480px) {
+    .mrri-vues button span { display: none; }
+}
+
+/* ---------- Listes d'éléments (cartes) ---------- */
+
+[data-vues][data-vue="grille"]:not(.mrri-vues-table) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--vue-min, 290px)), 1fr));
+    gap: var(--vue-gap, 18px);
+    align-items: stretch;
+}
+
+[data-vues][data-vue="tableau"]:not(.mrri-vues-table) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--vue-gap-tableau, 10px);
+}
+
+[data-vues]:not(.mrri-vues-table) > * {
+    min-width: 0;
+    margin: 0;
+}
+
+/* ---------- Tableaux affichés en cartes ---------- */
+
+.mrri-vues-table[data-vue="grille"] {
+    overflow: visible !important;
+}
+
+.mrri-vues-table[data-vue="grille"] table,
+.mrri-vues-table[data-vue="grille"] tbody {
+    display: block;
+    width: 100%;
+    min-width: 0 !important;
+}
+
+.mrri-vues-table[data-vue="grille"] thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.mrri-vues-table[data-vue="grille"] tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--vue-min, 270px)), 1fr));
+    gap: 14px;
+}
+
+.mrri-vues-table[data-vue="grille"] tr {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 16px 18px;
+    border: 1px solid #E9E4D7;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .04);
+    transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.mrri-vues-table[data-vue="grille"] tr:hover {
+    border-color: #C9D8CE;
+    box-shadow: 0 12px 26px rgba(16, 24, 40, .08);
+    transform: translateY(-2px);
+}
+
+.mrri-vues-table[data-vue="grille"] td {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    text-align: right;
+    white-space: normal !important;
+}
+
+.mrri-vues-table[data-vue="grille"] td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    color: #6A7489;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+/* 1re colonne = titre de la carte */
+.mrri-vues-table[data-vue="grille"] td:first-child {
+    display: block;
+    padding-bottom: 10px !important;
+    border-bottom: 1px solid #F1EDE3 !important;
+    font-size: .95rem;
+    text-align: left;
+}
+
+.mrri-vues-table[data-vue="grille"] td:first-child::before,
+.mrri-vues-table[data-vue="grille"] td.mrri-vues-actions::before,
+.mrri-vues-table[data-vue="grille"] td[colspan]::before {
+    content: none;
+}
+
+/* Colonne d'actions : en pied de carte */
+.mrri-vues-table[data-vue="grille"] td.mrri-vues-actions:not(:first-child) {
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    margin-top: auto;
+    padding-top: 10px !important;
+    border-top: 1px solid #F1EDE3 !important;
+}
+
+.mrri-vues-table[data-vue="grille"] td[colspan] {
+    display: block;
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+.mrri-vues-table[data-vue="grille"] tr:has(> td[colspan]) {
+    grid-column: 1 / -1;
+}
+
+/* ---------- Réglages propres à chaque liste ---------- */
+
+.acc-barre-outils {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1rem;
+}
+
+/* Annuaire des structures (public) */
+.acc-structures-grille { --vue-min: 240px; --vue-gap: 1.5rem; --vue-gap-tableau: .75rem; }
+
+.acc-structures-grille[data-vue="tableau"] .acc-structure {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1rem 1.4rem;
+    border-top-width: 1px;
+    border-left: 4px solid var(--acc-nuit, #0A1A33);
+}
+
+.acc-structures-grille[data-vue="tableau"] .acc-structure:hover {
+    transform: translateY(-2px);
+    border-left-color: var(--acc-vert, #009A44);
+}
+
+.acc-structures-grille[data-vue="tableau"] .acc-structure-tete { flex: 0 0 220px; margin: 0; }
+.acc-structures-grille[data-vue="tableau"] .acc-structure h3 { flex: 1 1 auto; margin: 0; font-size: 1.05rem; }
+.acc-structures-grille[data-vue="tableau"] .acc-structure-adresse { flex: 0 1 250px; margin: 0; }
+.acc-structures-grille[data-vue="tableau"] .acc-fleche { flex-shrink: 0; white-space: nowrap; }
+
+/* Actualités (public) */
+.act-grille { --vue-min: 250px; --vue-gap: 1.75rem; --vue-gap-tableau: 1rem; }
+
+.act-grille[data-vue="tableau"] .acc-actu { flex-direction: row; }
+.act-grille[data-vue="tableau"] .acc-actu-media { flex: 0 0 210px; min-height: 120px; aspect-ratio: auto; }
+.act-grille[data-vue="tableau"] .acc-actu-corps { flex: 1 1 auto; min-width: 0; }
+
+/* Consultations ouvertes (public) */
+.cons-liste { --vue-min: 300px; --vue-gap: 1.25rem; --vue-gap-tableau: 1.25rem; }
+
+.cons-liste[data-vue="grille"] .cons-item { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+
+.cons-liste[data-vue="grille"] .cons-echeance {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: .5rem;
+    padding: .7rem 1.25rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--acc-ligne, #E4E7EC);
+}
+
+.cons-liste[data-vue="grille"] .cons-echeance strong { margin: 0; font-size: 1.3rem; }
+.cons-liste[data-vue="grille"] .cons-corps { padding: 1.2rem 1.3rem; }
+
+/* Mes actualités (point focal) */
+.actu-liste { --vue-min: 280px; --vue-gap: 14px; --vue-gap-tableau: 12px; }
+
+.actu-liste[data-vue="grille"] .actu-row {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 76px 20px 18px;
+}
+
+.actu-liste[data-vue="grille"] .actu-row::before { top: 20px; left: 20px; transform: none; }
+
+/* Modération des contributions (agent) */
+.mod-liste { --vue-min: 340px; --vue-gap: 16px; --vue-gap-tableau: 14px; }
+
+.mod-liste[data-vue="grille"] .mod-carte { display: flex; flex-direction: column; }
+.mod-liste[data-vue="grille"] .mod-actions,
+.mod-liste[data-vue="grille"] .mod-trace { margin-top: auto; padding-top: 12px; }
+
+/* Gestion des comptes (super admin) : styles dans views/super_admin/gerer_compte.php */
+
+@media (max-width: 767.98px) {
+    .acc-structures-grille[data-vue="tableau"] .acc-structure { flex-wrap: wrap; }
+    .acc-structures-grille[data-vue="tableau"] .acc-structure-tete,
+    .acc-structures-grille[data-vue="tableau"] .acc-structure-adresse { flex-basis: 100%; }
+    .act-grille[data-vue="tableau"] .acc-actu-media { flex-basis: 110px; }
+}
+
+/* =========================================================
+   SQUELETTES DE CHARGEMENT (publique/js/squelettes.js)
+   ========================================================= */
+
+.sq-page {
+    position: fixed;
+    bottom: 0;
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: clamp(18px, 3vw, 32px);
+    overflow: hidden;
+    animation: sq-apparition .18s ease both;
+}
+
+.sq-bloc {
+    display: block;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #ECE8DE 0%, #F6F3EC 40%, #ECE8DE 80%);
+    background-size: 220% 100%;
+    animation: sq-reflet 1.3s ease-in-out infinite;
+}
+
+.sq-entete { display: flex; flex-direction: column; gap: 10px; }
+.sq-fil { width: 180px; height: 11px; }
+.sq-titre { width: min(420px, 75%); height: 26px; border-radius: 10px; }
+.sq-texte { width: min(560px, 90%); height: 13px; }
+
+.sq-cartes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 16px;
+}
+
+.sq-carte,
+.sq-panneau {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px 20px;
+    border: 1px solid #EEEAE0;
+    border-radius: 16px;
+    background: #fff;
+}
+
+.sq-rond { width: 42px; height: 42px; border-radius: 50%; }
+.sq-ligne { width: 100%; height: 12px; }
+.sq-court { width: 55%; }
+.sq-sous-titre { width: 200px; height: 16px; margin-bottom: 4px; }
+
+.sq-rangee {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) 70px;
+    align-items: center;
+    gap: 18px;
+    padding: 12px 0;
+    border-top: 1px solid #F3F0E8;
+}
+
+.sq-pastille { height: 22px; border-radius: 999px; }
+
+/* Délai décalé : les blocs « s'allument » les uns après les autres */
+.sq-cartes .sq-carte:nth-child(2) .sq-bloc,
+.sq-rangee:nth-child(3) .sq-bloc { animation-delay: .12s; }
+.sq-cartes .sq-carte:nth-child(3) .sq-bloc,
+.sq-rangee:nth-child(4) .sq-bloc { animation-delay: .24s; }
+.sq-cartes .sq-carte:nth-child(4) .sq-bloc,
+.sq-rangee:nth-child(5) .sq-bloc { animation-delay: .36s; }
+
+/* Image en cours de chargement */
+.sq-js .sq-media {
+    background: linear-gradient(90deg, #E6E2D8 0%, #F3F0E8 40%, #E6E2D8 80%) !important;
+    background-size: 220% 100% !important;
+    animation: sq-reflet 1.3s ease-in-out infinite;
+}
+
+.sq-js .sq-media-img { opacity: 0; }
+.sq-js img { transition: opacity .3s ease; }
+
+@keyframes sq-reflet {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+}
+
+@keyframes sq-apparition {
+    from { opacity: 0; }
+}
+
+@media (max-width: 575.98px) {
+    .sq-cartes .sq-carte:nth-child(n + 3) { display: none; }
+    .sq-rangee { grid-template-columns: minmax(0, 1fr) 60px; }
+    .sq-rangee .sq-court { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sq-bloc, .sq-js .sq-media, .sq-page { animation: none; }
+}
+
+/* =========================================================
+   RECHERCHES SANS RECHARGEMENT (publique/js/zones.js)
+   ========================================================= */
+
+[data-zone] {
+    transition: opacity .2s ease;
+}
+
+/* Zone en cours de mise à jour : estompée et non cliquable */
+.zone-chargement {
+    opacity: .45;
+    pointer-events: none;
+}
+
+/* Fine barre de progression en haut de la fenêtre */
+html.zone-en-cours body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2000;
+    width: 40%;
+    height: 3px;
+    background: linear-gradient(90deg, #009A44, #D4AF37, #1B3FAE);
+    animation: zone-progression 1s ease-in-out infinite;
+}
+
+@keyframes zone-progression {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(250%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.zone-en-cours body::after { animation: none; width: 100%; }
+}

@@ -15,6 +15,7 @@ $dateMiseAJour = date('d/m/Y');
     <title>Mentions légales | Plateforme de consultation MRRI</title>
 
     <style>
+        @view-transition { navigation: auto; }
         :root {
             --bleu: #17365d;
             --bleu-clair: #eaf1f8;

@@ -1,0 +1,1451 @@
+{
+  "description": "Participants  pour tester la plateforme (10 par consultation). Adresses en @example.com, domaine réservé qui n'appartient à personne. L'avis correspond au vote (pour/contre) e",
+  "genere_le": "2026-12-10 13:34:18",
+  "total": 70,
+  "resume_par_consultation": {
+    "4": {
+      "pour": 7,
+      "contre": 3,
+      "homme": 5,
+      "femme": 5
+    },
+    "5": {
+      "pour": 7,
+      "contre": 3,
+      "homme": 5,
+      "femme": 5
+    },
+    "6": {
+      "pour": 7,
+      "contre": 3,
+      "homme": 5,
+      "femme": 5
+    },
+    "7": {
+      "pour": 6,
+      "contre": 4,
+      "homme": 5,
+      "femme": 5
+    },
+    "11": {
+      "pour": 6,
+      "contre": 4,
+      "homme": 5,
+      "femme": 5
+    },
+    "15": {
+      "pour": 7,
+      "contre": 3,
+      "homme": 5,
+      "femme": 5
+    },
+    "16": {
+      "pour": 6,
+      "contre": 4,
+      "homme": 5,
+      "femme": 5
+    }
+  },
+  "participants": [
+    {
+      "consultation": {
+        "id": 4,
+        "titre": "remise à niveau"
+      },
+      "email": "arnaud.mba@example.com",
+      "genre": "homme",
+      "tranche_age": "25_34",
+      "secteur_activite": "secteur_prive",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Le formulaire de contribution est simple à remplir, même depuis un téléphone. Bon travail.",
+        "statut": "validee",
+        "date": "2026-10-12 10:05:29"
+      },
+      "vote": {
+        "sur_la_contribution_de": "clarisse.nze@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 4,
+        "titre": "remise à niveau"
+      },
+      "email": "clarisse.nze@example.com",
+      "genre": "femme",
+      "tranche_age": "18_24",
+      "secteur_activite": "etudiant",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "J'ai pu déposer mon avis en moins de deux minutes. Il faudrait juste agrandir le texte sur mobile.",
+        "statut": "validee",
+        "date": "2026-10-12 10:49:10"
+      },
+      "vote": {
+        "sur_la_contribution_de": "herve.ondo@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 4,
+        "titre": "remise à niveau"
+      },
+      "email": "herve.ondo@example.com",
+      "genre": "homme",
+      "tranche_age": "35_44",
+      "secteur_activite": "secteur_public",
+      "avis": "contre",
+      "contribution": {
+        "contenu": "La page met du temps à charger avec une connexion 3G. Pensez aux usagers de l'intérieur du pays.",
+        "statut": "validee",
+        "date": "2026-10-12 11:45:14"
+      },
+      "vote": {
+        "sur_la_contribution_de": "murielle.obame@example.com",
+        "valeur": "contre"
+      }
+    },
+    {
+      "consultation": {
+        "id": 4,
+        "titre": "remise à niveau"
+      },
+      "email": "murielle.obame@example.com",
+      "genre": "femme",
+      "tranche_age": "45_54",
+      "secteur_activite": "independant",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Interface claire. Un tutoriel vidéo aiderait les personnes peu habituées au numérique.",
+        "statut": "validee",
+        "date": "2026-10-12 12:42:09"
+      },
+      "vote": {
+        "sur_la_contribution_de": "jordan.essono@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 4,
+        "titre": "remise à niveau"
+      },
+      "email": "jordan.essono@example.com",
+      "genre": "homme",
+      "tranche_age": "18_24",
+      "secteur_activite": "etudiant",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Très bonne initiative, j'aimerais recevoir une notification quand ma contribution est publiée.",
+        "statut": "validee",
+        "date": "2026-10-12 13:30:26"
+      },
+      "vote": {
+        "sur_la_contribution_de": "nadege.mintsa@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 4,
+        "titre": "remise à niveau"
+      },
+      "email": "nadege.mintsa@example.com",
+      "genre": "femme",
+      "tranche_age": "25_34",
+      "secteur_activite": "secteur_prive",
+      "avis": "contre",
+      "contribution": {
+        "contenu": "Le délai d'ouverture de cette consultation est beaucoup trop court pour un vrai test.",
+        "statut": "validee",
+        "date": "2026-10-12 14:21:11"
+      },
+      "vote": {
+        "sur_la_contribution_de": "steeve.ella@example.com",
+        "valeur": "contre"
+      }
+    },
+    {
+      "consultation": {
+        "id": 4,
+        "titre": "remise à niveau"
+      },
+      "email": "steeve.ella@example.com",
+      "genre": "homme",
+      "tranche_age": "55_plus",
+      "secteur_activite": "autre",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "À mon âge je craignais de ne pas y arriver, mais tout est bien expliqué. Merci.",
+        "statut": "validee",
+        "date": "2026-10-12 15:23:24"
+      },
+      "vote": {
+        "sur_la_contribution_de": "prisca.allogho@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 4,
+        "titre": "remise à niveau"
+      },
+      "email": "prisca.allogho@example.com",
+      "genre": "femme",
+      "tranche_age": "35_44",
+      "secteur_activite": "sans_emploi",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Il serait utile de pouvoir contribuer aussi en langues nationales (fang, punu, nzebi).",
+        "statut": "validee",
+        "date": "2026-10-12 16:11:54"
+      },
+      "vote": {
+        "sur_la_contribution_de": "arnaud.mba@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 4,
+        "titre": "remise à niveau"
+      },
+      "email": "ghislain.nguema@example.com",
+      "genre": "homme",
+      "tranche_age": "45_54",
+      "secteur_activite": "secteur_public",
+      "avis": "contre",
+      "contribution": {
+        "contenu": "Je suggère d'ajouter un accusé de réception par email après chaque dépôt de contribution.",
+        "statut": "en_attente",
+        "date": "2026-10-12 16:57:41"
+      },
+      "vote": {
+        "sur_la_contribution_de": "clarisse.nze@example.com",
+        "valeur": "contre"
+      }
+    },
+    {
+      "consultation": {
+        "id": 4,
+        "titre": "remise à niveau"
+      },
+      "email": "linda.bekale@example.com",
+      "genre": "femme",
+      "tranche_age": "18_24",
+      "secteur_activite": "sans_emploi",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "test test test aaaaaa",
+        "statut": "rejetee",
+        "date": "2026-10-12 18:05:10"
+      },
+      "vote": {
+        "sur_la_contribution_de": "herve.ondo@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 5,
+        "titre": "Modernisation des outils de participation citoyenne"
+      },
+      "email": "rodrigue.mouele@example.com",
+      "genre": "homme",
+      "tranche_age": "35_44",
+      "secteur_activite": "secteur_public",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Une application mobile officielle permettrait de toucher les jeunes qui n'utilisent plus d'ordinateur.",
+        "statut": "validee",
+        "date": "2026-10-12 20:55:19"
+      },
+      "vote": {
+        "sur_la_contribution_de": "sylvie.moussavou@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 5,
+        "titre": "Modernisation des outils de participation citoyenne"
+      },
+      "email": "sylvie.moussavou@example.com",
+      "genre": "femme",
+      "tranche_age": "45_54",
+      "secteur_activite": "secteur_prive",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Les comptes rendus des consultations doivent être publiés pour que les citoyens voient l'effet de leur participation.",
+        "statut": "validee",
+        "date": "2026-10-13 08:35:06"
+      },
+      "vote": {
+        "sur_la_contribution_de": "brice.ndong@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 5,
+        "titre": "Modernisation des outils de participation citoyenne"
+      },
+      "email": "brice.ndong@example.com",
+      "genre": "homme",
+      "tranche_age": "25_34",
+      "secteur_activite": "independant",
+      "avis": "contre",
+      "contribution": {
+        "contenu": "Le numérique ne doit pas remplacer les réunions publiques dans les provinces où Internet reste rare.",
+        "statut": "validee",
+        "date": "2026-10-14 01:00:08"
+      },
+      "vote": {
+        "sur_la_contribution_de": "annie.boussougou@example.com",
+        "valeur": "contre"
+      }
+    },
+    {
+      "consultation": {
+        "id": 5,
+        "titre": "Modernisation des outils de participation citoyenne"
+      },
+      "email": "annie.boussougou@example.com",
+      "genre": "femme",
+      "tranche_age": "55_plus",
+      "secteur_activite": "autre",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Prévoir des points d'accès dans les mairies avec un agent pour aider les personnes âgées.",
+        "statut": "validee",
+        "date": "2026-10-14 13:41:56"
+      },
+      "vote": {
+        "sur_la_contribution_de": "cedric.mabika@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 5,
+        "titre": "Modernisation des outils de participation citoyenne"
+      },
+      "email": "cedric.mabika@example.com",
+      "genre": "homme",
+      "tranche_age": "18_24",
+      "secteur_activite": "etudiant",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Un tableau de bord public sur les suites données aux propositions renforcerait la confiance.",
+        "statut": "validee",
+        "date": "2026-10-15 03:19:26"
+      },
+      "vote": {
+        "sur_la_contribution_de": "estelle.koumba@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 5,
+        "titre": "Modernisation des outils de participation citoyenne"
+      },
+      "email": "estelle.koumba@example.com",
+      "genre": "femme",
+      "tranche_age": "25_34",
+      "secteur_activite": "secteur_public",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Il faut simplifier le vocabulaire administratif utilisé dans les documents mis en consultation.",
+        "statut": "validee",
+        "date": "2026-10-15 17:21:50"
+      },
+      "vote": {
+        "sur_la_contribution_de": "fabrice.nzamba@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 5,
+        "titre": "Modernisation des outils de participation citoyenne"
+      },
+      "email": "fabrice.nzamba@example.com",
+      "genre": "homme",
+      "tranche_age": "45_54",
+      "secteur_activite": "secteur_prive",
+      "avis": "contre",
+      "contribution": {
+        "contenu": "La protection des données personnelles des contributeurs doit être garantie par la loi avant tout élargissement.",
+        "statut": "validee",
+        "date": "2026-10-16 07:33:35"
+      },
+      "vote": {
+        "sur_la_contribution_de": "gisele.ibinga@example.com",
+        "valeur": "contre"
+      }
+    },
+    {
+      "consultation": {
+        "id": 5,
+        "titre": "Modernisation des outils de participation citoyenne"
+      },
+      "email": "gisele.ibinga@example.com",
+      "genre": "femme",
+      "tranche_age": "35_44",
+      "secteur_activite": "independant",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Ouvrir les consultations aussi par SMS pour ceux qui n'ont pas de smartphone.",
+        "statut": "validee",
+        "date": "2026-10-16 19:41:39"
+      },
+      "vote": {
+        "sur_la_contribution_de": "rodrigue.mouele@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 5,
+        "titre": "Modernisation des outils de participation citoyenne"
+      },
+      "email": "patrick.mavoungou@example.com",
+      "genre": "homme",
+      "tranche_age": "55_plus",
+      "secteur_activite": "secteur_public",
+      "avis": "contre",
+      "contribution": {
+        "contenu": "Les institutions devraient répondre publiquement aux contributions les plus soutenues.",
+        "statut": "en_attente",
+        "date": "2026-10-17 13:01:19"
+      },
+      "vote": {
+        "sur_la_contribution_de": "sylvie.moussavou@example.com",
+        "valeur": "contre"
+      }
+    },
+    {
+      "consultation": {
+        "id": 5,
+        "titre": "Modernisation des outils de participation citoyenne"
+      },
+      "email": "ornella.mboumba@example.com",
+      "genre": "femme",
+      "tranche_age": "18_24",
+      "secteur_activite": "etudiant",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Rien à voir mais quelqu'un sait quand sortent les résultats du bac ?",
+        "statut": "rejetee",
+        "date": "2026-10-18 01:56:06"
+      },
+      "vote": {
+        "sur_la_contribution_de": "brice.ndong@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 6,
+        "titre": "Engagement civique et primo-insertion des jeunes adultes"
+      },
+      "email": "kevin.obiang@example.com",
+      "genre": "homme",
+      "tranche_age": "18_24",
+      "secteur_activite": "etudiant",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Un guichet unique pour la carte d'identité, le passeport et l'inscription électorale à 18 ans serait idéal.",
+        "statut": "validee",
+        "date": "2026-10-13 22:00:49"
+      },
+      "vote": {
+        "sur_la_contribution_de": "melissa.nzoghe@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 6,
+        "titre": "Engagement civique et primo-insertion des jeunes adultes"
+      },
+      "email": "melissa.nzoghe@example.com",
+      "genre": "femme",
+      "tranche_age": "18_24",
+      "secteur_activite": "sans_emploi",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Les jeunes sans emploi ont besoin d'un accompagnement pour leur première inscription à la CNSS.",
+        "statut": "validee",
+        "date": "2026-10-15 20:54:20"
+      },
+      "vote": {
+        "sur_la_contribution_de": "yannick.ekomie@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 6,
+        "titre": "Engagement civique et primo-insertion des jeunes adultes"
+      },
+      "email": "yannick.ekomie@example.com",
+      "genre": "homme",
+      "tranche_age": "25_34",
+      "secteur_activite": "secteur_prive",
+      "avis": "contre",
+      "contribution": {
+        "contenu": "Trop de pièces justificatives sont demandées pour un premier extrait d'acte de naissance.",
+        "statut": "validee",
+        "date": "2026-10-18 10:39:58"
+      },
+      "vote": {
+        "sur_la_contribution_de": "grace.engonga@example.com",
+        "valeur": "contre"
+      }
+    },
+    {
+      "consultation": {
+        "id": 6,
+        "titre": "Engagement civique et primo-insertion des jeunes adultes"
+      },
+      "email": "grace.engonga@example.com",
+      "genre": "femme",
+      "tranche_age": "moins_18",
+      "secteur_activite": "etudiant",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Il faudrait des séances d'information sur la citoyenneté dans les lycées avant la majorité.",
+        "statut": "validee",
+        "date": "2026-10-20 08:27:22"
+      },
+      "vote": {
+        "sur_la_contribution_de": "darius.mengue@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 6,
+        "titre": "Engagement civique et primo-insertion des jeunes adultes"
+      },
+      "email": "darius.mengue@example.com",
+      "genre": "homme",
+      "tranche_age": "18_24",
+      "secteur_activite": "etudiant",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Je propose un service en ligne pour suivre l'avancement de ses démarches administratives.",
+        "statut": "validee",
+        "date": "2026-10-22 03:44:33"
+      },
+      "vote": {
+        "sur_la_contribution_de": "lisette.assoumou@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 6,
+        "titre": "Engagement civique et primo-insertion des jeunes adultes"
+      },
+      "email": "lisette.assoumou@example.com",
+      "genre": "femme",
+      "tranche_age": "25_34",
+      "secteur_activite": "independant",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Les jeunes entrepreneurs devraient pouvoir créer leur entreprise en ligne en une journée.",
+        "statut": "validee",
+        "date": "2026-10-24 05:48:44"
+      },
+      "vote": {
+        "sur_la_contribution_de": "ulrich.ovono@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 6,
+        "titre": "Engagement civique et primo-insertion des jeunes adultes"
+      },
+      "email": "ulrich.ovono@example.com",
+      "genre": "homme",
+      "tranche_age": "18_24",
+      "secteur_activite": "sans_emploi",
+      "avis": "contre",
+      "contribution": {
+        "contenu": "Les frais de timbre sont un frein pour les jeunes qui n'ont pas encore de revenus.",
+        "statut": "validee",
+        "date": "2026-10-26 11:08:53"
+      },
+      "vote": {
+        "sur_la_contribution_de": "chantal.ntoutoume@example.com",
+        "valeur": "contre"
+      }
+    },
+    {
+      "consultation": {
+        "id": 6,
+        "titre": "Engagement civique et primo-insertion des jeunes adultes"
+      },
+      "email": "chantal.ntoutoume@example.com",
+      "genre": "femme",
+      "tranche_age": "35_44",
+      "secteur_activite": "secteur_public",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Former les agents d'accueil des administrations à mieux orienter les jeunes usagers.",
+        "statut": "validee",
+        "date": "2026-10-28 23:25:03"
+      },
+      "vote": {
+        "sur_la_contribution_de": "kevin.obiang@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 6,
+        "titre": "Engagement civique et primo-insertion des jeunes adultes"
+      },
+      "email": "merveille.edou@example.com",
+      "genre": "homme",
+      "tranche_age": "moins_18",
+      "secteur_activite": "etudiant",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Un kit numérique remis à 18 ans avec tous les documents utiles serait très pratique.",
+        "statut": "en_attente",
+        "date": "2026-10-30 10:18:55"
+      },
+      "vote": {
+        "sur_la_contribution_de": "melissa.nzoghe@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 6,
+        "titre": "Engagement civique et primo-insertion des jeunes adultes"
+      },
+      "email": "audrey.eyeghe@example.com",
+      "genre": "femme",
+      "tranche_age": "25_34",
+      "secteur_activite": "sans_emploi",
+      "avis": "contre",
+      "contribution": {
+        "contenu": "Vous êtes tous des incapables, ça ne changera jamais rien.",
+        "statut": "rejetee",
+        "date": "2026-11-02 02:47:59"
+      },
+      "vote": {
+        "sur_la_contribution_de": "yannick.ekomie@example.com",
+        "valeur": "contre"
+      }
+    },
+    {
+      "consultation": {
+        "id": 7,
+        "titre": "Passage à la HD sur la TNT et temps d'antenne publicitaires"
+      },
+      "email": "thierry.oyono@example.com",
+      "genre": "homme",
+      "tranche_age": "45_54",
+      "secteur_activite": "secteur_prive",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Le passage à la HD est une bonne chose, mais il faut subventionner les décodeurs pour les ménages modestes.",
+        "statut": "validee",
+        "date": "2026-10-14 05:38:31"
+      },
+      "vote": {
+        "sur_la_contribution_de": "pascaline.moubamba@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 7,
+        "titre": "Passage à la HD sur la TNT et temps d'antenne publicitaires"
+      },
+      "email": "pascaline.moubamba@example.com",
+      "genre": "femme",
+      "tranche_age": "35_44",
+      "secteur_activite": "independant",
+      "avis": "contre",
+      "contribution": {
+        "contenu": "Les coupures publicitaires pendant les journaux télévisés devraient être interdites.",
+        "statut": "validee",
+        "date": "2026-10-15 10:55:01"
+      },
+      "vote": {
+        "sur_la_contribution_de": "landry.biyogo@example.com",
+        "valeur": "contre"
+      }
+    },
+    {
+      "consultation": {
+        "id": 7,
+        "titre": "Passage à la HD sur la TNT et temps d'antenne publicitaires"
+      },
+      "email": "landry.biyogo@example.com",
+      "genre": "homme",
+      "tranche_age": "25_34",
+      "secteur_activite": "secteur_prive",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Limiter la publicité à 12 minutes par heure comme dans d'autres pays me paraît raisonnable.",
+        "statut": "validee",
+        "date": "2026-10-16 10:44:27"
+      },
+      "vote": {
+        "sur_la_contribution_de": "rosine.nkoghe@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 7,
+        "titre": "Passage à la HD sur la TNT et temps d'antenne publicitaires"
+      },
+      "email": "rosine.nkoghe@example.com",
+      "genre": "femme",
+      "tranche_age": "55_plus",
+      "secteur_activite": "autre",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Les programmes éducatifs pour enfants ne doivent comporter aucune publicité.",
+        "statut": "validee",
+        "date": "2026-10-17 14:06:57"
+      },
+      "vote": {
+        "sur_la_contribution_de": "serge.mezui@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 7,
+        "titre": "Passage à la HD sur la TNT et temps d'antenne publicitaires"
+      },
+      "email": "serge.mezui@example.com",
+      "genre": "homme",
+      "tranche_age": "55_plus",
+      "secteur_activite": "secteur_public",
+      "avis": "contre",
+      "contribution": {
+        "contenu": "La couverture TNT n'atteint toujours pas plusieurs villages de l'Ogooué-Ivindo, priorité à la couverture.",
+        "statut": "validee",
+        "date": "2026-10-18 10:58:59"
+      },
+      "vote": {
+        "sur_la_contribution_de": "ines.mbadinga@example.com",
+        "valeur": "contre"
+      }
+    },
+    {
+      "consultation": {
+        "id": 7,
+        "titre": "Passage à la HD sur la TNT et temps d'antenne publicitaires"
+      },
+      "email": "ines.mbadinga@example.com",
+      "genre": "femme",
+      "tranche_age": "18_24",
+      "secteur_activite": "etudiant",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Il faudrait aussi encourager la diffusion de contenus produits localement en HD.",
+        "statut": "validee",
+        "date": "2026-10-19 12:29:11"
+      },
+      "vote": {
+        "sur_la_contribution_de": "romuald.nziengui@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 7,
+        "titre": "Passage à la HD sur la TNT et temps d'antenne publicitaires"
+      },
+      "email": "romuald.nziengui@example.com",
+      "genre": "homme",
+      "tranche_age": "35_44",
+      "secteur_activite": "independant",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Un calendrier clair de migration vers la HD doit être communiqué aux téléspectateurs.",
+        "statut": "validee",
+        "date": "2026-10-20 17:37:50"
+      },
+      "vote": {
+        "sur_la_contribution_de": "viviane.mihindou@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 7,
+        "titre": "Passage à la HD sur la TNT et temps d'antenne publicitaires"
+      },
+      "email": "viviane.mihindou@example.com",
+      "genre": "femme",
+      "tranche_age": "45_54",
+      "secteur_activite": "secteur_public",
+      "avis": "contre",
+      "contribution": {
+        "contenu": "Le volume sonore des publicités est souvent plus fort que celui des programmes, il faut le réguler.",
+        "statut": "validee",
+        "date": "2026-10-21 20:53:49"
+      },
+      "vote": {
+        "sur_la_contribution_de": "thierry.oyono@example.com",
+        "valeur": "contre"
+      }
+    },
+    {
+      "consultation": {
+        "id": 7,
+        "titre": "Passage à la HD sur la TNT et temps d'antenne publicitaires"
+      },
+      "email": "christian.lekogo@example.com",
+      "genre": "homme",
+      "tranche_age": "25_34",
+      "secteur_activite": "secteur_prive",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Les chaînes privées ont besoin d'un délai d'adaptation pour s'équiper en matériel HD.",
+        "statut": "en_attente",
+        "date": "2026-10-22 16:03:07"
+      },
+      "vote": {
+        "sur_la_contribution_de": "pascaline.moubamba@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 7,
+        "titre": "Passage à la HD sur la TNT et temps d'antenne publicitaires"
+      },
+      "email": "paola.ditengou@example.com",
+      "genre": "femme",
+      "tranche_age": "18_24",
+      "secteur_activite": "sans_emploi",
+      "avis": "contre",
+      "contribution": {
+        "contenu": "Achetez mes produits cosmétiques, livraison gratuite à Libreville, contactez-moi !",
+        "statut": "rejetee",
+        "date": "2026-10-23 18:32:43"
+      },
+      "vote": {
+        "sur_la_contribution_de": "landry.biyogo@example.com",
+        "valeur": "contre"
+      }
+    },
+    {
+      "consultation": {
+        "id": 11,
+        "titre": "Qualité de service lors des interruptions d'eau et d'électricité"
+      },
+      "email": "alain.mbina@example.com",
+      "genre": "homme",
+      "tranche_age": "45_54",
+      "secteur_activite": "secteur_public",
+      "avis": "contre",
+      "contribution": {
+        "contenu": "Les coupures doivent être annoncées au moins 48 heures à l'avance par SMS aux abonnés.",
+        "statut": "validee",
+        "date": "2026-11-05 23:20:10"
+      },
+      "vote": {
+        "sur_la_contribution_de": "marlene.ngoma@example.com",
+        "valeur": "contre"
+      }
+    },
+    {
+      "consultation": {
+        "id": 11,
+        "titre": "Qualité de service lors des interruptions d'eau et d'électricité"
+      },
+      "email": "marlene.ngoma@example.com",
+      "genre": "femme",
+      "tranche_age": "35_44",
+      "secteur_activite": "independant",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Mon commerce perd des marchandises à chaque coupure, une indemnisation devrait être prévue.",
+        "statut": "validee",
+        "date": "2026-11-07 11:00:02"
+      },
+      "vote": {
+        "sur_la_contribution_de": "gael.ndjimbi@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 11,
+        "titre": "Qualité de service lors des interruptions d'eau et d'électricité"
+      },
+      "email": "gael.ndjimbi@example.com",
+      "genre": "homme",
+      "tranche_age": "25_34",
+      "secteur_activite": "secteur_prive",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Publier en ligne une carte des interruptions en cours avec l'heure prévue de rétablissement.",
+        "statut": "validee",
+        "date": "2026-11-08 20:39:52"
+      },
+      "vote": {
+        "sur_la_contribution_de": "josiane.makaya@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 11,
+        "titre": "Qualité de service lors des interruptions d'eau et d'électricité"
+      },
+      "email": "josiane.makaya@example.com",
+      "genre": "femme",
+      "tranche_age": "55_plus",
+      "secteur_activite": "autre",
+      "avis": "contre",
+      "contribution": {
+        "contenu": "Dans mon quartier de Nzeng-Ayong, l'eau ne coule que la nuit depuis des mois.",
+        "statut": "validee",
+        "date": "2026-11-10 16:30:49"
+      },
+      "vote": {
+        "sur_la_contribution_de": "franck.tchibinda@example.com",
+        "valeur": "contre"
+      }
+    },
+    {
+      "consultation": {
+        "id": 11,
+        "titre": "Qualité de service lors des interruptions d'eau et d'électricité"
+      },
+      "email": "franck.tchibinda@example.com",
+      "genre": "homme",
+      "tranche_age": "35_44",
+      "secteur_activite": "secteur_prive",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Il faut un numéro vert gratuit et joignable 24h/24 pour signaler les pannes.",
+        "statut": "validee",
+        "date": "2026-11-12 01:11:14"
+      },
+      "vote": {
+        "sur_la_contribution_de": "huguette.pambou@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 11,
+        "titre": "Qualité de service lors des interruptions d'eau et d'électricité"
+      },
+      "email": "huguette.pambou@example.com",
+      "genre": "femme",
+      "tranche_age": "45_54",
+      "secteur_activite": "secteur_public",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Les factures estimées pendant les périodes de coupure ne sont pas acceptables.",
+        "statut": "validee",
+        "date": "2026-11-13 15:04:37"
+      },
+      "vote": {
+        "sur_la_contribution_de": "lionel.mouketou@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 11,
+        "titre": "Qualité de service lors des interruptions d'eau et d'électricité"
+      },
+      "email": "lionel.mouketou@example.com",
+      "genre": "homme",
+      "tranche_age": "18_24",
+      "secteur_activite": "etudiant",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Les coupures en période d'examens pénalisent les étudiants, prévoir un programme adapté.",
+        "statut": "validee",
+        "date": "2026-11-15 08:31:11"
+      },
+      "vote": {
+        "sur_la_contribution_de": "bernadette.ivanga@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 11,
+        "titre": "Qualité de service lors des interruptions d'eau et d'électricité"
+      },
+      "email": "bernadette.ivanga@example.com",
+      "genre": "femme",
+      "tranche_age": "55_plus",
+      "secteur_activite": "independant",
+      "avis": "contre",
+      "contribution": {
+        "contenu": "Les délais d'intervention après une panne dépassent souvent trois jours, c'est trop long.",
+        "statut": "validee",
+        "date": "2026-11-16 18:48:03"
+      },
+      "vote": {
+        "sur_la_contribution_de": "alain.mbina@example.com",
+        "valeur": "contre"
+      }
+    },
+    {
+      "consultation": {
+        "id": 11,
+        "titre": "Qualité de service lors des interruptions d'eau et d'électricité"
+      },
+      "email": "olivier.mayombo@example.com",
+      "genre": "homme",
+      "tranche_age": "25_34",
+      "secteur_activite": "sans_emploi",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Instaurer des pénalités pour l'opérateur au-delà d'une durée maximale de coupure.",
+        "statut": "en_attente",
+        "date": "2026-11-18 09:30:10"
+      },
+      "vote": {
+        "sur_la_contribution_de": "marlene.ngoma@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 11,
+        "titre": "Qualité de service lors des interruptions d'eau et d'électricité"
+      },
+      "email": "sandrine.bouanga@example.com",
+      "genre": "femme",
+      "tranche_age": "35_44",
+      "secteur_activite": "secteur_prive",
+      "avis": "contre",
+      "contribution": {
+        "contenu": "Je ne sais pas, je suis juste passée voir le site.",
+        "statut": "rejetee",
+        "date": "2026-11-19 23:05:10"
+      },
+      "vote": {
+        "sur_la_contribution_de": "gael.ndjimbi@example.com",
+        "valeur": "contre"
+      }
+    },
+    {
+      "consultation": {
+        "id": 15,
+        "titre": "Lutte contre les fausses informations : quel rôle pour la HAC ?"
+      },
+      "email": "max.akure@example.com",
+      "genre": "homme",
+      "tranche_age": "25_34",
+      "secteur_activite": "secteur_prive",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "La HAC devrait publier chaque semaine une liste des fausses informations démenties.",
+        "statut": "validee",
+        "date": "2026-12-10 13:03:51"
+      },
+      "vote": {
+        "sur_la_contribution_de": "carine.bivigou@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 15,
+        "titre": "Lutte contre les fausses informations : quel rôle pour la HAC ?"
+      },
+      "email": "carine.bivigou@example.com",
+      "genre": "femme",
+      "tranche_age": "35_44",
+      "secteur_activite": "secteur_public",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Former les élèves à vérifier une information dès le collège est la meilleure prévention.",
+        "statut": "validee",
+        "date": "2026-12-10 13:06:00"
+      },
+      "vote": {
+        "sur_la_contribution_de": "didier.mamfoumbi@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 15,
+        "titre": "Lutte contre les fausses informations : quel rôle pour la HAC ?"
+      },
+      "email": "didier.mamfoumbi@example.com",
+      "genre": "homme",
+      "tranche_age": "45_54",
+      "secteur_activite": "independant",
+      "avis": "contre",
+      "contribution": {
+        "contenu": "Attention à ne pas utiliser la lutte contre les fausses informations pour restreindre la liberté de la presse.",
+        "statut": "validee",
+        "date": "2026-12-10 13:07:58"
+      },
+      "vote": {
+        "sur_la_contribution_de": "laetitia.nguimbi@example.com",
+        "valeur": "contre"
+      }
+    },
+    {
+      "consultation": {
+        "id": 15,
+        "titre": "Lutte contre les fausses informations : quel rôle pour la HAC ?"
+      },
+      "email": "laetitia.nguimbi@example.com",
+      "genre": "femme",
+      "tranche_age": "18_24",
+      "secteur_activite": "etudiant",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Les réseaux sociaux sont la première source de rumeurs, il faut un partenariat avec les plateformes.",
+        "statut": "validee",
+        "date": "2026-12-10 13:09:48"
+      },
+      "vote": {
+        "sur_la_contribution_de": "germain.mounguengui@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 15,
+        "titre": "Lutte contre les fausses informations : quel rôle pour la HAC ?"
+      },
+      "email": "germain.mounguengui@example.com",
+      "genre": "homme",
+      "tranche_age": "55_plus",
+      "secteur_activite": "autre",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Les radios communautaires peuvent aider à corriger les rumeurs dans les zones rurales.",
+        "statut": "validee",
+        "date": "2026-12-10 13:11:19"
+      },
+      "vote": {
+        "sur_la_contribution_de": "flore.kombila@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 15,
+        "titre": "Lutte contre les fausses informations : quel rôle pour la HAC ?"
+      },
+      "email": "flore.kombila@example.com",
+      "genre": "femme",
+      "tranche_age": "25_34",
+      "secteur_activite": "secteur_prive",
+      "avis": "contre",
+      "contribution": {
+        "contenu": "Les sanctions doivent viser les auteurs volontaires, pas les citoyens qui partagent de bonne foi.",
+        "statut": "validee",
+        "date": "2026-12-10 13:13:29"
+      },
+      "vote": {
+        "sur_la_contribution_de": "eric.moussounda@example.com",
+        "valeur": "contre"
+      }
+    },
+    {
+      "consultation": {
+        "id": 15,
+        "titre": "Lutte contre les fausses informations : quel rôle pour la HAC ?"
+      },
+      "email": "eric.moussounda@example.com",
+      "genre": "homme",
+      "tranche_age": "35_44",
+      "secteur_activite": "secteur_public",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Créer une cellule de vérification indépendante associant journalistes et universitaires.",
+        "statut": "validee",
+        "date": "2026-12-10 13:15:28"
+      },
+      "vote": {
+        "sur_la_contribution_de": "natacha.iboundji@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 15,
+        "titre": "Lutte contre les fausses informations : quel rôle pour la HAC ?"
+      },
+      "email": "natacha.iboundji@example.com",
+      "genre": "femme",
+      "tranche_age": "45_54",
+      "secteur_activite": "independant",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Un numéro WhatsApp officiel pour vérifier une information douteuse serait très utile.",
+        "statut": "validee",
+        "date": "2026-12-10 13:17:13"
+      },
+      "vote": {
+        "sur_la_contribution_de": "max.akure@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 15,
+        "titre": "Lutte contre les fausses informations : quel rôle pour la HAC ?"
+      },
+      "email": "junior.leyoko@example.com",
+      "genre": "homme",
+      "tranche_age": "18_24",
+      "secteur_activite": "sans_emploi",
+      "avis": "contre",
+      "contribution": {
+        "contenu": "Les médias publics doivent aussi être plus transparents pour regagner la confiance.",
+        "statut": "en_attente",
+        "date": "2026-12-10 13:19:00"
+      },
+      "vote": {
+        "sur_la_contribution_de": "carine.bivigou@example.com",
+        "valeur": "contre"
+      }
+    },
+    {
+      "consultation": {
+        "id": 15,
+        "titre": "Lutte contre les fausses informations : quel rôle pour la HAC ?"
+      },
+      "email": "raissa.mbourou@example.com",
+      "genre": "femme",
+      "tranche_age": "25_34",
+      "secteur_activite": "sans_emploi",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Cliquez sur ce lien pour gagner un smartphone gratuitement !!!",
+        "statut": "rejetee",
+        "date": "2026-12-10 13:20:56"
+      },
+      "vote": {
+        "sur_la_contribution_de": "didier.mamfoumbi@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 16,
+        "titre": "Qualité du service d'eau et d'électricité dans votre quartier"
+      },
+      "email": "aime.nzigou@example.com",
+      "genre": "homme",
+      "tranche_age": "35_44",
+      "secteur_activite": "secteur_public",
+      "avis": "contre",
+      "contribution": {
+        "contenu": "À Owendo, quartier Alenakiri, les coupures d'électricité durent souvent plus de six heures.",
+        "statut": "validee",
+        "date": "2026-12-10 13:08:41"
+      },
+      "vote": {
+        "sur_la_contribution_de": "yolande.mabiala@example.com",
+        "valeur": "contre"
+      }
+    },
+    {
+      "consultation": {
+        "id": 16,
+        "titre": "Qualité du service d'eau et d'électricité dans votre quartier"
+      },
+      "email": "yolande.mabiala@example.com",
+      "genre": "femme",
+      "tranche_age": "45_54",
+      "secteur_activite": "independant",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "À Franceville, l'eau est trouble pendant la saison des pluies, il faut renforcer le traitement.",
+        "statut": "validee",
+        "date": "2026-12-10 13:10:16"
+      },
+      "vote": {
+        "sur_la_contribution_de": "stephane.boukandou@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 16,
+        "titre": "Qualité du service d'eau et d'électricité dans votre quartier"
+      },
+      "email": "stephane.boukandou@example.com",
+      "genre": "homme",
+      "tranche_age": "25_34",
+      "secteur_activite": "secteur_prive",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "À Akanda, la facturation arrive avec deux mois de retard et des montants incompréhensibles.",
+        "statut": "validee",
+        "date": "2026-12-10 13:12:09"
+      },
+      "vote": {
+        "sur_la_contribution_de": "odette.mapangou@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 16,
+        "titre": "Qualité du service d'eau et d'électricité dans votre quartier"
+      },
+      "email": "odette.mapangou@example.com",
+      "genre": "femme",
+      "tranche_age": "55_plus",
+      "secteur_activite": "autre",
+      "avis": "contre",
+      "contribution": {
+        "contenu": "À Lambaréné, nous n'avons plus d'eau courante l'après-midi depuis le début de l'année.",
+        "statut": "validee",
+        "date": "2026-12-10 13:13:56"
+      },
+      "vote": {
+        "sur_la_contribution_de": "wilfried.ndombi@example.com",
+        "valeur": "contre"
+      }
+    },
+    {
+      "consultation": {
+        "id": 16,
+        "titre": "Qualité du service d'eau et d'électricité dans votre quartier"
+      },
+      "email": "wilfried.ndombi@example.com",
+      "genre": "homme",
+      "tranche_age": "18_24",
+      "secteur_activite": "etudiant",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "Au PK8 à Libreville, les techniciens interviennent rapidement mais ne préviennent pas avant.",
+        "statut": "validee",
+        "date": "2026-12-10 13:15:07"
+      },
+      "vote": {
+        "sur_la_contribution_de": "mireille.dibady@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 16,
+        "titre": "Qualité du service d'eau et d'électricité dans votre quartier"
+      },
+      "email": "mireille.dibady@example.com",
+      "genre": "femme",
+      "tranche_age": "35_44",
+      "secteur_activite": "secteur_prive",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "À Port-Gentil, les baisses de tension endommagent les appareils électroménagers.",
+        "statut": "validee",
+        "date": "2026-12-10 13:16:59"
+      },
+      "vote": {
+        "sur_la_contribution_de": "jean-paul.massala@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 16,
+        "titre": "Qualité du service d'eau et d'électricité dans votre quartier"
+      },
+      "email": "jean-paul.massala@example.com",
+      "genre": "homme",
+      "tranche_age": "55_plus",
+      "secteur_activite": "independant",
+      "avis": "contre",
+      "contribution": {
+        "contenu": "À Mouila, le compteur prépayé ne fonctionne pas correctement depuis son installation.",
+        "statut": "validee",
+        "date": "2026-12-10 13:18:16"
+      },
+      "vote": {
+        "sur_la_contribution_de": "ruth.kassa@example.com",
+        "valeur": "contre"
+      }
+    },
+    {
+      "consultation": {
+        "id": 16,
+        "titre": "Qualité du service d'eau et d'électricité dans votre quartier"
+      },
+      "email": "ruth.kassa@example.com",
+      "genre": "femme",
+      "tranche_age": "25_34",
+      "secteur_activite": "sans_emploi",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "À Oyem, il faudrait installer des bornes fontaines dans les quartiers non raccordés.",
+        "statut": "validee",
+        "date": "2026-12-10 13:20:13"
+      },
+      "vote": {
+        "sur_la_contribution_de": "aime.nzigou@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 16,
+        "titre": "Qualité du service d'eau et d'électricité dans votre quartier"
+      },
+      "email": "bertrand.moukagni@example.com",
+      "genre": "homme",
+      "tranche_age": "45_54",
+      "secteur_activite": "secteur_public",
+      "avis": "pour",
+      "contribution": {
+        "contenu": "À Tchibanga, le service client devrait ouvrir une agence de proximité.",
+        "statut": "en_attente",
+        "date": "2026-12-10 13:21:46"
+      },
+      "vote": {
+        "sur_la_contribution_de": "yolande.mabiala@example.com",
+        "valeur": "pour"
+      }
+    },
+    {
+      "consultation": {
+        "id": 16,
+        "titre": "Qualité du service d'eau et d'électricité dans votre quartier"
+      },
+      "email": "clemence.yembi@example.com",
+      "genre": "femme",
+      "tranche_age": "18_24",
+      "secteur_activite": "etudiant",
+      "avis": "contre",
+      "contribution": {
+        "contenu": "ok",
+        "statut": "rejetee",
+        "date": "2026-12-10 13:23:32"
+      },
+      "vote": {
+        "sur_la_contribution_de": "stephane.boukandou@example.com",
+        "valeur": "contre"
+      }
+    }
+  ]
+}

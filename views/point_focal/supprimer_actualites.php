@@ -3,6 +3,7 @@ require_once '../../config/database.php';
 require_once '../../includes/auth.php';
 require_once '../../includes/flash.php';
 require_once '../../includes/csrf.php';
+require_once '../../includes/audit.php';
 is_authenticated();
 
 if ($_SESSION['role'] !== 'point_focal') {
@@ -29,8 +30,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // 2. Vérifier que l'actualité appartient bien à la structure du point focal
     $verifStmt = $db->prepare("
-        SELECT id_actu 
-        FROM actualites 
+        SELECT id_actu, titre
+        FROM actualites
         WHERE id_actu = :id_actu 
           AND id_structure = :id_structure
     ");
@@ -68,6 +69,10 @@ $photos = $photosStmt->fetchAll(PDO::FETCH_COLUMN);
 
         // 3.3 Valider la transaction
         $db->commit();
+        journaliser($db, 'actualite.suppression', [
+            'cible_type' => 'actualite', 'cible_id' => $id_actualite, 'cible_libelle' => $actuTrouvee['titre'],
+            'details' => ['Structure' => $structures['nom_struc'], 'Photos supprimées' => count($photos)],
+        ]);
         foreach ($photos as $nomFichier) {
     $chemin = '../../uploads/photos/' . basename((string) $nomFichier);
     if (file_exists($chemin)) {

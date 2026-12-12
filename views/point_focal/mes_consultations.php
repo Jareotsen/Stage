@@ -95,6 +95,8 @@ if ($structure) {
 
 $token = generer_token_csrf();
 $titreFormulaire = 'Nouvelle consultation';
+// « Voir » ouvre le dossier privé du point focal, pas la page publique
+$lienDetail = 'consultation.php?id=';
 $afficherPortee = false;
 $formulaireActif = (bool) $structure;
 

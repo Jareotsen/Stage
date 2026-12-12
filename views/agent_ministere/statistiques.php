@@ -42,47 +42,6 @@ $lignes = $db->query(
 )->fetchAll(PDO::FETCH_ASSOC);
 
 /* =========================================================
-   EXPORT CSV (avant toute sortie HTML)
-   ========================================================= */
-if (($_GET['export'] ?? '') === 'csv') {
-
-    // Neutralise l'injection de formules (Excel exécute une cellule qui commence par = + - @)
-    $csvSur = static function ($valeur): string {
-        $texte = (string) ($valeur ?? '');
-        return ($texte !== '' && strpbrk($texte[0], "=+-@\t\r") !== false) ? "'" . $texte : $texte;
-    };
-
-    // Rien ne doit précéder le BOM, sinon Excel ne détecte plus l'UTF-8 (accents illisibles)
-    while (ob_get_level() > 0) {
-        ob_end_clean();
-    }
-
-    header('Content-Type: text/csv; charset=UTF-8');
-    header('Content-Disposition: attachment; filename="statistiques_consultations_' . date('Ymd') . '.csv"');
-
-    $sortie = fopen('php://output', 'w');
-    fwrite($sortie, "\xEF\xBB\xBF"); // BOM UTF-8 : accents corrects dans Excel
-
-    $entete = ['Titre', 'Portée', 'Statut', 'Ouverture', 'Fermeture', 'Contributions',
-               'Validées', 'En attente', 'Rejetées', 'Contributeurs uniques', 'Votes pour', 'Votes contre'];
-    fputcsv($sortie, $entete, ';', '"', '\\');
-
-    foreach ($lignes as $l) {
-        fputcsv($sortie, [
-            $csvSur($l['titre']),
-            empty($l['id_structure']) ? 'Générale' : $csvSur($l['nom_struc']),
-            consultationEstOuverte($l) ? 'Ouverte' : 'Clôturée',
-            formaterDateFr($l['date_ouverture']),
-            formaterDateFr($l['date_fermeture']),
-            $l['nb_total'], $l['nb_validees'], $l['nb_attente'], $l['nb_rejetees'],
-            $l['nb_contributeurs'], $l['nb_pour'], $l['nb_contre'],
-        ], ';', '"', '\\');
-    }
-    fclose($sortie);
-    exit();
-}
-
-/* =========================================================
    INDICATEURS GLOBAUX
    ========================================================= */
 $nbConsultations = count($lignes);
@@ -238,6 +197,238 @@ $rendreGraphiqueBarres = static function (string $titre, array $labels, array $v
     return $html . '</ul>';
 };
 
+/* =========================================================
+   EXPORT EXCEL (.xlsx) — avant toute sortie HTML
+   Classeur mis en forme : Synthèse, Consultations, Profil des
+   participants et Activité. ('csv' reste accepté pour les anciens liens.)
+   ========================================================= */
+if (in_array($_GET['export'] ?? '', ['xlsx', 'csv'], true)) {
+    require_once '../../includes/classeur_xlsx.php';
+
+    $institution = 'Ministère de la Réforme et des Relations avec les Institutions';
+    $genereLe = 'Généré le ' . date('d/m/Y') . ' à ' . date('H\hi');
+    $piedDePage = '&L&8' . $institution . '&C&8&A&R&8Page &P / &N';
+
+    // Palette (reprend les couleurs de la plateforme)
+    $bleu = '3A3FB0';
+    $bleuFonce = '1F2366';
+    $gris = '6B7280';
+    $zebre = 'F4F5FB';
+
+    $stTitre = ['gras' => true, 'taille' => 16, 'couleur' => $bleuFonce, 'valign' => 'center'];
+    $stSousTitre = ['italique' => true, 'taille' => 9, 'couleur' => $gris];
+    $stSection = ['gras' => true, 'taille' => 11, 'couleur' => $bleu, 'bordure' => 'bas', 'couleur_bordure' => $bleu];
+    $stEntete = ['gras' => true, 'couleur' => 'FFFFFF', 'fond' => $bleu, 'bordure' => 'fine', 'couleur_bordure' => $bleu,
+                 'align' => 'center', 'valign' => 'center', 'wrap' => true];
+    $stTotal = ['gras' => true, 'fond' => 'E3E5F5', 'bordure' => 'haut', 'couleur_bordure' => $bleu];
+    $cellule = static function (array $extra, bool $zebree) use ($zebre): array {
+        return $extra + ['bordure' => 'fine'] + ($zebree ? ['fond' => $zebre] : []);
+    };
+    $date = static function (?string $sql): ?DateTimeImmutable {
+        return empty($sql) ? null : (new DateTimeImmutable(substr($sql, 0, 10)));
+    };
+
+    // En-tête commun à chaque feuille : titre, institution, date de génération, ligne vide
+    $entete = static function (FeuilleXlsx $f, string $titre, string $derniereColonne) use ($stTitre, $stSousTitre, $institution, $genereLe): void {
+        $f->ligne([$titre], $stTitre, 28);
+        $f->ligne([$institution], $stSousTitre, 14);
+        $f->ligne(['Plateforme de consultation publique · ' . $genereLe], $stSousTitre, 14);
+        $f->ligne([], [], 8);
+        foreach ([1, 2, 3] as $n) {
+            $f->fusionner("A{$n}:{$derniereColonne}{$n}");
+        }
+    };
+    // Note de bas de feuille, fusionnée sur la largeur du tableau et renvoyée à la ligne
+    $note = static function (FeuilleXlsx $f, string $texte, string $derniereColonne) use ($stSousTitre): void {
+        $n = $f->ligne([['v' => $texte, 's' => $stSousTitre + ['wrap' => true, 'valign' => 'top']]], [], 26);
+        $f->fusionner("A{$n}:{$derniereColonne}{$n}");
+    };
+
+    $classeur = new ClasseurXlsx('MRRI', 'Statistiques des consultations');
+
+    /* ---------- Feuille 1 : Synthèse ---------- */
+    $f = $classeur->feuille('Synthèse');
+    $f->largeurs([46, 14, 14])->miseEnPage(false, '', $piedDePage);
+    $entete($f, 'Statistiques des consultations', 'C');
+
+    // Bloc indicateur / valeur (/ part en % du total). Sans part, la valeur occupe B:C.
+    $bloc = static function (FeuilleXlsx $f, string $titre, array $lignesBloc, bool $avecPart)
+        use ($stSection, $stEntete, $stTotal, $cellule): void {
+        $f->ligne([$titre, '', ''], $stSection, 20);
+        $n = $f->ligne(['Indicateur', 'Valeur', $avecPart ? 'Part' : ''], $stEntete, 20);
+        if (!$avecPart) {
+            $f->fusionner("B{$n}:C{$n}");
+        }
+        $premiere = $f->prochaineLigne();
+        $derniere = $premiere + count($lignesBloc) - 1;
+        foreach ($lignesBloc as $i => $ligneBloc) {
+            [$libelle, $valeur] = $ligneBloc;
+            $retrait = $ligneBloc[2] ?? null; // retrait > 1 : sous-indicateur (ex. « dont ouvertes »)
+            $n = $f->prochaineLigne();
+            $z = $i % 2 === 1;
+            $f->ligne([
+                ['v' => $libelle, 's' => $cellule(['retrait' => $retrait ?? 1] + ($retrait ? ['italique' => true] : []), $z)],
+                ['v' => $valeur, 's' => $cellule(['format' => '#,##0', 'align' => $avecPart ? 'right' : 'center'], $z)],
+                $avecPart
+                    ? ['f' => "IF(SUM(B\${$premiere}:B\${$derniere})=0,\"–\",B{$n}/SUM(B\${$premiere}:B\${$derniere}))",
+                       's' => $cellule(['format' => '0.0%', 'align' => 'right'], $z)]
+                    : ['v' => null, 's' => $cellule([], $z)],
+            ], [], 18);
+            if (!$avecPart) {
+                $f->fusionner("B{$n}:C{$n}");
+            }
+        }
+        if ($avecPart) {
+            $f->ligne([
+                ['v' => 'Total', 's' => $stTotal + ['retrait' => 1]],
+                ['f' => "SUM(B{$premiere}:B{$derniere})", 's' => $stTotal + ['format' => '#,##0', 'align' => 'right']],
+                ['f' => "IF(B{$f->prochaineLigne()}=0,\"\",1)", 's' => $stTotal + ['format' => '0.0%', 'align' => 'right']],
+            ], [], 18);
+        }
+        $f->ligne([], [], 10);
+    };
+
+    $bloc($f, 'Indicateurs clés', [
+        ['Consultations', $nbConsultations],
+        ['dont ouvertes', $nbOuvertes, 3],
+        ['Contributions reçues', $totalContributions],
+        ['Votes exprimés', $totalVotes],
+        ['Participants uniques (contributeurs + votants)', $nbParticipants],
+    ], false);
+    $bloc($f, 'Modération des contributions', [
+        ['Validées', $totauxModeration['validees']],
+        ['En attente', $totauxModeration['attente']],
+        ['Rejetées', $totauxModeration['rejetees']],
+    ], true);
+    $bloc($f, 'Avis des votants', [
+        ['Pour', $totalPour],
+        ['Contre', $totalContre],
+    ], true);
+
+    /* ---------- Feuille 2 : Détail par consultation ---------- */
+    $f = $classeur->feuille('Consultations');
+    $f->largeurs([46, 26, 12, 13, 13, 14, 11, 11, 11, 14, 11, 11, 11])
+      ->miseEnPage(true, '', $piedDePage);
+    $entete($f, 'Détail par consultation', 'M');
+
+    $ligneEntete = $f->ligne(['Consultation', 'Portée', 'Statut', 'Ouverture', 'Fermeture', 'Contributions',
+        'Validées', 'En attente', 'Rejetées', 'Contributeurs uniques', 'Votes pour', 'Votes contre', '% pour'],
+        $stEntete, 32);
+    $f->figer('B' . ($ligneEntete + 1))->repeterLignesImpression($ligneEntete, $ligneEntete);
+
+    if (empty($lignes)) {
+        $f->ligne([['v' => 'Aucune consultation pour le moment.', 's' => $stSousTitre]]);
+    } else {
+        $premiere = $ligneEntete + 1;
+        foreach ($lignes as $i => $l) {
+            $n = $f->prochaineLigne();
+            $z = $i % 2 === 1;
+            $ouverte = consultationEstOuverte($l);
+            $nombre = static fn($v) => ['v' => (int) $v, 's' => $cellule(['format' => '#,##0', 'align' => 'right'], $z)];
+            $f->ligne([
+                ['v' => $l['titre'], 's' => $cellule(['gras' => true, 'wrap' => true, 'retrait' => 1], $z)],
+                ['v' => empty($l['id_structure']) ? 'Générale' : $l['nom_struc'], 's' => $cellule(['wrap' => true], $z)],
+                ['v' => $ouverte ? 'Ouverte' : 'Clôturée',
+                 's' => $cellule(['gras' => true, 'align' => 'center', 'couleur' => $ouverte ? '1E7B45' : $gris], $z)],
+                ['v' => $date($l['date_ouverture']), 's' => $cellule(['format' => 'dd/mm/yyyy', 'align' => 'center'], $z)],
+                ['v' => $date($l['date_fermeture']), 's' => $cellule(['format' => 'dd/mm/yyyy', 'align' => 'center'], $z)],
+                $nombre($l['nb_total']), $nombre($l['nb_validees']), $nombre($l['nb_attente']), $nombre($l['nb_rejetees']),
+                $nombre($l['nb_contributeurs']), $nombre($l['nb_pour']), $nombre($l['nb_contre']),
+                ['f' => "IF(K{$n}+L{$n}=0,\"–\",K{$n}/(K{$n}+L{$n}))",
+                 's' => $cellule(['format' => '0%', 'align' => 'right'], $z)],
+            ], [], 30);
+        }
+        $derniere = $f->prochaineLigne() - 1;
+        $f->filtrer("A{$ligneEntete}:M{$derniere}");
+
+        // Totaux : SOUS.TOTAL ne compte que les lignes visibles quand un filtre est actif
+        $n = $f->prochaineLigne();
+        $totaux = [['v' => 'Total (lignes visibles)', 's' => $stTotal + ['retrait' => 1]]];
+        foreach (['B', 'C', 'D', 'E'] as $_) {
+            $totaux[] = ['v' => null, 's' => $stTotal];
+        }
+        foreach (['F', 'G', 'H', 'I', 'J', 'K', 'L'] as $col) {
+            $totaux[] = ['f' => "SUBTOTAL(109,{$col}{$premiere}:{$col}{$derniere})",
+                         's' => $stTotal + ['format' => '#,##0', 'align' => 'right']];
+        }
+        $totaux[] = ['f' => "IF(K{$n}+L{$n}=0,\"–\",K{$n}/(K{$n}+L{$n}))", 's' => $stTotal + ['format' => '0%', 'align' => 'right']];
+        $f->ligne($totaux, [], 22);
+        $f->ligne([], [], 8);
+        $note($f, 'Contributeurs uniques : adresses email distinctes par consultation. % pour = votes pour / votes exprimés. Les totaux suivent les filtres appliqués.', 'M');
+    }
+
+    /* ---------- Feuille 3 : Profil des participants ---------- */
+    $f = $classeur->feuille('Profil des participants');
+    $f->largeurs([32, 14, 12])->miseEnPage(false, '', $piedDePage);
+    $entete($f, 'Profil des participants', 'C');
+
+    foreach ([
+        'genre' => 'Répartition par genre',
+        'age' => 'Répartition par tranche d’âge',
+        'secteur' => 'Répartition par secteur d’activité',
+    ] as $cle => $titre) {
+        $valeurs = $donneesDemographiques[$cle];
+        if ($cle === 'secteur') {
+            arsort($valeurs);
+        }
+        $f->ligne([$titre, '', ''], $stSection, 20);
+        $f->ligne(['Catégorie', 'Effectif', 'Part'], $stEntete, 20);
+        $premiere = $f->prochaineLigne();
+        $derniere = $premiere + count($valeurs) - 1;
+        $i = 0;
+        foreach ($valeurs as $code => $valeur) {
+            $n = $f->prochaineLigne();
+            $z = $i++ % 2 === 1;
+            $f->ligne([
+                ['v' => $labelsDemographiques[$cle][$code], 's' => $cellule(['retrait' => 1], $z)],
+                ['v' => $valeur, 's' => $cellule(['format' => '#,##0', 'align' => 'right'], $z)],
+                ['f' => "IF(SUM(B\${$premiere}:B\${$derniere})=0,\"–\",B{$n}/SUM(B\${$premiere}:B\${$derniere}))",
+                 's' => $cellule(['format' => '0.0%', 'align' => 'right'], $z)],
+            ], [], 18);
+        }
+        $f->ligne([
+            ['v' => 'Total', 's' => $stTotal + ['retrait' => 1]],
+            ['f' => "SUM(B{$premiere}:B{$derniere})", 's' => $stTotal + ['format' => '#,##0', 'align' => 'right']],
+            ['f' => "IF(B{$f->prochaineLigne()}=0,\"–\",1)", 's' => $stTotal + ['format' => '0.0%', 'align' => 'right']],
+        ], [], 18);
+        $f->ligne([], [], 10);
+    }
+    $note($f, 'Participants ayant accepté l’utilisation statistique de leur profil. Données agrégées, aucune information individuelle.', 'C');
+
+    /* ---------- Feuille 4 : Activité dans le temps ---------- */
+    $f = $classeur->feuille('Activité');
+    $f->largeurs([16, 15, 12, 18, 14])->miseEnPage(false, '', $piedDePage);
+    $entete($f, 'Participation dans le temps', 'E');
+    $ligneEntete = $f->ligne([!empty($activite) && $parSemaine ? 'Semaine du' : 'Date', 'Contributions', 'Votes',
+        'Cumul contributions', 'Cumul votes'], $stEntete, 32);
+    $f->figer('A' . ($ligneEntete + 1))->repeterLignesImpression($ligneEntete, $ligneEntete);
+
+    $actifs = array_values(array_filter($activite, static fn($p) => $p['contributions'] + $p['votes'] > 0));
+    if (!$actifs) {
+        $f->ligne([['v' => 'Aucune contribution ni aucun vote pour le moment.', 's' => $stSousTitre]]);
+    } else {
+        foreach ($actifs as $i => $p) {
+            $z = $i % 2 === 1;
+            $f->ligne([
+                ['v' => $date($p['date']), 's' => $cellule(['format' => 'dd/mm/yyyy', 'align' => 'center'], $z)],
+                ['v' => $p['contributions'], 's' => $cellule(['format' => '#,##0', 'align' => 'right'], $z)],
+                ['v' => $p['votes'], 's' => $cellule(['format' => '#,##0', 'align' => 'right'], $z)],
+                ['v' => $p['cumul_contributions'], 's' => $cellule(['format' => '#,##0', 'align' => 'right', 'couleur' => $gris], $z)],
+                ['v' => $p['cumul_votes'], 's' => $cellule(['format' => '#,##0', 'align' => 'right', 'couleur' => $gris], $z)],
+            ], [], 18);
+        }
+        $f->filtrer('A' . $ligneEntete . ':E' . ($f->prochaineLigne() - 1));
+    }
+
+    require_once '../../includes/audit.php';
+    journaliser($db, 'export.statistiques', [
+        'cible_libelle' => 'Statistiques des consultations',
+        'details' => ['Format' => 'Excel (.xlsx)', 'Consultations exportées' => count($lignes)],
+    ]);
+    $classeur->envoyer('statistiques_consultations_' . date('Ymd') . '.xlsx');
+    exit();
+}
+
 require '../../includes/header_dashboard.php';
 ?>
 
@@ -269,7 +460,7 @@ require '../../includes/header_dashboard.php';
                     <h1 class="mrri-page-title">Statistiques des consultations</h1>
                     <p class="mrri-page-description">Participation et résultats, consultation par consultation.</p>
                 </div>
-                <a href="statistiques.php?export=csv" class="mrri-btn mrri-btn-primary">Exporter en CSV</a>
+                <a href="statistiques.php?export=xlsx" class="mrri-btn mrri-btn-primary"><i class="bi bi-file-earmark-excel" aria-hidden="true"></i> Exporter en Excel</a>
             </div>
 
             <div class="st-kpis">

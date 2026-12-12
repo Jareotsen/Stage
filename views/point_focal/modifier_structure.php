@@ -4,6 +4,7 @@ require_once '../../config/database.php';
 require_once '../../includes/flash.php';
 require_once '../../includes/csrf.php';
 require_once '../../includes/verif_doc.php';
+require_once '../../includes/audit.php';
 is_authenticated();
 
 if ($_SESSION['role'] !== 'point_focal') {
@@ -70,6 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit();
     }
 
+    $structureAvant = $structures; // valeurs en base, pour le journal d'audit
     $nom_struc = trim($_POST['nom_struc'] ?? '');
     $sigle = trim($_POST['sigle'] ?? '');
     $identiteModifiee = $nom_struc !== $nomInitial || $sigle !== $sigleInitial;
@@ -214,6 +216,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
      $photosRejetees = [];
+     $photosAjoutees = 0;
     if (isset($_FILES['photos']) && is_array($_FILES['photos']['name'])) {
         $nombrePhotos = count($_FILES['photos']['name']);
         // Les nouvelles photos se placent après celles déjà en ligne
@@ -233,12 +236,55 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if (move_uploaded_file($_FILES['photos']['tmp_name'][$i], $uploadFile)) {
                     $insertLogoStmt = $db->prepare("INSERT INTO structure_photos (photos_url, id_structure, Position) VALUES (:nom_fichier, :id_structure, :position)");
                     $insertLogoStmt->execute([':nom_fichier' => $nomFichierServeur, ':id_structure' => $structures['id_struc'], ':position' => $positionSuivante++]);
+                    $photosAjoutees++;
                 }
             } elseif ($_FILES['photos']['error'][$i] !== UPLOAD_ERR_NO_FILE) {
                 $photosRejetees[] = $_FILES['photos']['name'][$i] . " (trop lourd ou erreur d'envoi)";
             }
         }
     }
+
+    // Journal d'audit : uniquement les champs réellement modifiés (extraits pour les textes longs)
+    $champsAudites = [
+        'Nom' => 'nom_struc', 'Sigle' => 'sigle', 'Adresse' => 'adresse',
+        'Dirigeant(e)' => 'directeur_general', 'Fonction du dirigeant' => 'fonction_dirigeant',
+        'En fonction depuis' => 'dirigeant_depuis', 'Rôle et missions' => 'mission',
+        'Historique' => 'historique', 'Composition' => 'composition',
+        'Date de création' => 'date_creation', 'Texte fondateur' => 'texte_fondateur',
+        'Email' => 'email', 'Téléphone' => 'telephone', 'Site web' => 'site_web',
+        'Latitude' => 'latitude', 'Longitude' => 'longitude',
+    ];
+    $valeursApres = [
+        'nom_struc' => $nom_struc, 'sigle' => $sigle, 'adresse' => $adresse,
+        'directeur_general' => $directeur_general, 'fonction_dirigeant' => $fonction_dirigeant,
+        'dirigeant_depuis' => $dirigeant_depuis, 'mission' => $mission, 'historique' => $historique,
+        'composition' => $composition, 'date_creation' => $date_creation, 'texte_fondateur' => $texte_fondateur,
+        'email' => $email, 'telephone' => $telephone, 'site_web' => $site_web,
+        'latitude' => $latitude, 'longitude' => $longitude,
+    ];
+    $avantAudit = [];
+    $apresAudit = [];
+    foreach ($champsAudites as $libelle => $colonne) {
+        $avantAudit[$libelle] = $structureAvant[$colonne] ?? null;
+        $apresAudit[$libelle] = $valeursApres[$colonne];
+    }
+    // Coordonnées : 0.4500000 en base et 0.45 saisi désignent le même point
+    $normaliserCoordonnee = static fn($v) => $v === null || $v === '' ? $v : (string) (float) $v;
+    foreach (['Latitude', 'Longitude'] as $libelle) {
+        $avantAudit[$libelle] = $normaliserCoordonnee($avantAudit[$libelle]);
+        $apresAudit[$libelle] = $normaliserCoordonnee($apresAudit[$libelle]);
+    }
+    $modifications = audit_differences($avantAudit, $apresAudit, ['Rôle et missions', 'Historique', 'Composition']);
+    if ($anciennePhotoDirigeant !== $photoDirigeant) {
+        $modifications['Photo du dirigeant'] = $photoDirigeant === null ? 'supprimée' : 'remplacée';
+    }
+    if ($photosAjoutees > 0) {
+        $modifications['Photos ajoutées'] = $photosAjoutees;
+    }
+    journaliser($db, 'structure.modification', [
+        'cible_type' => 'structure', 'cible_id' => $structureAvant['id_struc'], 'cible_libelle' => $nom_struc,
+        'details' => $modifications ?: ['Changement' => 'Enregistrement sans modification'],
+    ]);
 
      $messageFlash = "Structure mise à jour avec succès.";
     if ($identiteModifiee) {

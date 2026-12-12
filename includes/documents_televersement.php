@@ -7,6 +7,7 @@
 
 require_once __DIR__ . '/verif_doc.php';
 require_once __DIR__ . '/documents.php';
+require_once __DIR__ . '/audit.php';
 
 const DOSSIER_DOCUMENTS = __DIR__ . '/../uploads/documents/';
 
@@ -83,6 +84,15 @@ function televerser_document(PDO $db, $fichier, $titre, $estPublic, $idStructure
             ':id_consultation' => $idConsultation,
             ':id_auteur' => $idAuteur,
         ]);
+        journaliser($db, 'document.ajout', [
+            'cible_type' => 'document', 'cible_id' => $db->lastInsertId(), 'cible_libelle' => $titre,
+            'details' => array_filter([
+                'Visibilité' => $estPublic ? 'Public' : 'Confidentiel',
+                'Consultation n°' => $idConsultation,
+                'Structure n°' => $idStructure,
+                'Fichier d’origine' => mb_substr((string) $fichier['name'], 0, 120),
+            ], static fn($v) => $v !== null && $v !== ''),
+        ]);
     } catch (PDOException $e) {
         // Pas de fichier orphelin si l'insertion échoue
         if (is_file($cheminFichier)) {
@@ -102,6 +112,11 @@ function televerser_document(PDO $db, $fichier, $titre, $estPublic, $idStructure
 function supprimer_document(PDO $db, array $document) {
     $suppression = $db->prepare("DELETE FROM documents WHERE id_document = :id");
     $suppression->execute([':id' => $document['id_document']]);
+    journaliser($db, 'document.suppression', [
+        'cible_type' => 'document', 'cible_id' => $document['id_document'],
+        'cible_libelle' => $document['nom_affichage'] ?? null,
+        'details' => ['Visibilité' => (int) ($document['est_public'] ?? 0) === 1 ? 'Public' : 'Confidentiel'],
+    ]);
 
     $chemin = document_chemin($document);
     if ($chemin !== null) {

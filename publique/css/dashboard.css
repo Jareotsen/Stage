@@ -107,6 +107,13 @@ textarea:focus-visible {
     border-radius: 0;
     box-shadow: 8px 0 30px rgba(0, 74, 34, .12);
     overflow-x: hidden;
+    /* Défilement conservé (petits écrans) mais barre de défilement masquée */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.mrri-sidebar::-webkit-scrollbar {
+    display: none;
 }
 
 /* Bande tricolore en haut, prolongée par celle de la barre supérieure */
@@ -517,6 +524,16 @@ textarea:focus-visible {
 a.mrri-stat-card,
 a.mrri-stat-card:hover {
     color: inherit;
+    text-decoration: none;
+}
+
+a.mrri-stat-card:hover {
+    border-color: var(--cx-ligne);
+}
+
+a.mrri-stat-card:focus-visible {
+    outline: 3px solid rgba(0, 154, 68, .35);
+    outline-offset: 2px;
 }
 
 /* =========================================================
@@ -1160,7 +1177,9 @@ a.mrri-panel .mrri-page-description {
 .mrri-form-label,
 .mrri-sidebar ~ main .form-label,
 .mrri-main .form-label,
-.mrri-main .cg-champ label {
+.mrri-main .cg-champ label,
+.mrri-modal .form-label,
+.mrri-modal .cg-champ label {
     margin-bottom: 6px;
     color: #344054;
     font-size: .84rem;
@@ -1174,7 +1193,12 @@ a.mrri-panel .mrri-page-description {
 .mrri-sidebar ~ main .form-select,
 .mrri-main .cg-champ input,
 .mrri-main .cg-champ textarea,
-.mrri-main .cg-champ select {
+.mrri-main .cg-champ select,
+.mrri-modal .form-control,
+.mrri-modal .form-select,
+.mrri-modal .cg-champ input,
+.mrri-modal .cg-champ textarea,
+.mrri-modal .cg-champ select {
     min-height: 44px;
     padding: 10px 14px;
     background-color: var(--cx-carte);
@@ -1185,13 +1209,15 @@ a.mrri-panel .mrri-page-description {
     transition: border-color var(--mrri-transition), box-shadow var(--mrri-transition);
 }
 
-.mrri-main .cg-champ input[type="file"] {
+.mrri-main .cg-champ input[type="file"],
+.mrri-modal input[type="file"] {
     padding: 8px;
     background: var(--cx-tuile);
     border-style: dashed;
 }
 
-.mrri-main .cg-champ input[type="file"]::file-selector-button {
+.mrri-main .cg-champ input[type="file"]::file-selector-button,
+.mrri-modal input[type="file"]::file-selector-button {
     margin-right: 12px;
     padding: 6px 14px;
     border: 0;
@@ -1211,13 +1237,17 @@ a.mrri-panel .mrri-page-description {
 }
 
 .mrri-sidebar ~ main .form-select,
-.mrri-main .cg-champ select {
+.mrri-main .cg-champ select,
+.mrri-modal .form-select,
+.mrri-modal .cg-champ select {
     padding-right: 2.25rem;
 }
 
 .mrri-form-control:hover,
 .mrri-sidebar ~ main .form-control:hover,
-.mrri-sidebar ~ main .form-select:hover {
+.mrri-sidebar ~ main .form-select:hover,
+.mrri-modal .form-control:hover,
+.mrri-modal .form-select:hover {
     border-color: #C2CAD4;
 }
 
@@ -1226,7 +1256,12 @@ a.mrri-panel .mrri-page-description {
 .mrri-sidebar ~ main .form-select:focus,
 .mrri-main .cg-champ input:focus,
 .mrri-main .cg-champ textarea:focus,
-.mrri-main .cg-champ select:focus {
+.mrri-main .cg-champ select:focus,
+.mrri-modal .form-control:focus,
+.mrri-modal .form-select:focus,
+.mrri-modal .cg-champ input:focus,
+.mrri-modal .cg-champ textarea:focus,
+.mrri-modal .cg-champ select:focus {
     outline: 0;
     background-color: var(--cx-carte);
     border-color: var(--cx-vert);
@@ -1234,7 +1269,9 @@ a.mrri-panel .mrri-page-description {
 }
 
 .mrri-sidebar ~ main .form-text,
-.mrri-main .cg-aide {
+.mrri-main .cg-aide,
+.mrri-modal .form-text,
+.mrri-modal .cg-aide {
     color: var(--cx-gris);
     font-size: .78rem;
 }
@@ -1748,3 +1785,262 @@ a.mrri-panel .mrri-page-description {
         display: none;
     }
 }
+
+/* =========================================================
+   JOURNAL D'AUDIT (super administrateur)
+   ========================================================= */
+
+.aud-panneau-filtres {
+    margin-bottom: 24px;
+}
+
+.aud-filtres {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 14px 16px;
+    align-items: end;
+}
+
+.aud-filtre-large {
+    grid-column: span 2;
+}
+
+.aud-filtre-bouton .mrri-btn {
+    width: 100%;
+    justify-content: center;
+}
+
+.aud-reinit {
+    color: var(--cx-gris);
+    font-size: .82rem;
+}
+
+.aud-alerte {
+    color: var(--danger);
+}
+
+.aud-table td {
+    vertical-align: top;
+}
+
+.aud-date {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.aud-date span,
+.aud-muet {
+    color: var(--cx-gris);
+    font-size: .76rem;
+}
+
+.aud-utilisateur {
+    color: var(--cx-texte);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.aud-utilisateur:hover {
+    color: var(--cx-bleu-roi);
+    text-decoration: underline;
+}
+
+.aud-action {
+    margin-top: 4px;
+    font-weight: 600;
+}
+
+.aud-details ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: .78rem;
+    color: #3F4757;
+    max-width: 380px;
+    overflow-wrap: anywhere;
+}
+
+.aud-details li + li {
+    margin-top: 2px;
+}
+
+.aud-ip {
+    white-space: nowrap;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: .76rem;
+    color: var(--cx-gris);
+}
+
+/* Couleur de chaque type d'action */
+.st-badge.aud-cat-bleu { background: #E8EDFA; color: var(--cx-bleu-roi); }
+.st-badge.aud-cat-vert { background: var(--cx-vert-pale); color: var(--cx-vert-fonce); }
+.st-badge.aud-cat-or   { background: var(--cx-or-pale); color: var(--cx-or-fonce); }
+.st-badge.aud-cat-gris { background: #EEF1F2; color: var(--cx-gris); }
+.st-badge.aud-badge-echec { background: var(--danger-clair); color: var(--danger); }
+
+/* Ligne en échec : liseré rouge pour la repérer d'un coup d'œil */
+.aud-table tr.aud-echec td:first-child {
+    box-shadow: inset 3px 0 0 var(--danger);
+}
+
+.aud-pagination,
+.aud-pagination-info {
+    color: var(--cx-gris);
+    font-size: .82rem;
+}
+
+.aud-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 6px 22px 20px;
+}
+
+@media (max-width: 480px) {
+    .aud-filtre-large {
+        grid-column: auto;
+    }
+}
+
+/* =========================================================
+   FENÊTRE MODALE DES FORMULAIRES (<dialog class="mrri-modal">)
+   Ouverte par un bouton [data-mrri-modal="id"], fermée par la croix,
+   « Annuler », la touche Échap ou un clic sur le fond
+   ========================================================= */
+
+.mrri-modal {
+    width: min(560px, calc(100vw - 32px));
+    max-height: calc(100vh - 48px);
+    padding: 0;
+    border: 0;
+    border-radius: 18px;
+    background: var(--cx-carte);
+    color: var(--cx-texte);
+    box-shadow: 0 24px 60px rgba(16, 24, 40, .22);
+    overflow: hidden;
+}
+
+.mrri-modal[open] {
+    display: flex;
+    flex-direction: column;
+    animation: mrri-modal-entree .2s ease-out;
+}
+
+.mrri-modal::backdrop {
+    background: rgba(16, 24, 40, .38);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.mrri-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 24px 14px;
+}
+
+.mrri-modal-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--cx-texte);
+}
+
+.mrri-modal-subtitle {
+    margin: 4px 0 0;
+    font-size: .86rem;
+    color: var(--cx-gris);
+}
+
+.mrri-modal-close {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin: -4px -6px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--cx-gris);
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.mrri-modal-close:hover,
+.mrri-modal-close:focus-visible {
+    background: var(--cx-ligne-douce);
+    color: var(--cx-texte);
+}
+
+.mrri-modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0 24px;
+    padding: 18px;
+    border: 1px solid var(--cx-ligne);
+    border-radius: 12px;
+    overflow-y: auto;
+}
+
+/* Défilement conservé mais barre masquée (fenêtre et zone des champs) */
+.mrri-modal,
+.mrri-modal-body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.mrri-modal::-webkit-scrollbar,
+.mrri-modal-body::-webkit-scrollbar {
+    display: none;
+}
+
+.mrri-modal-body > form > :last-child {
+    margin-bottom: 0;
+}
+
+.mrri-modal-footer {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 12px;
+    padding: 22px 24px 24px;
+}
+
+.mrri-modal-footer .mrri-btn {
+    justify-content: center;
+    padding: 12px 18px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: .92rem;
+}
+
+.mrri-modal-footer .mrri-btn-outline {
+    border-color: var(--cx-champ);
+}
+
+/* Empêche la page de défiler derrière la fenêtre ouverte */
+body.mrri-modal-ouverte {
+    overflow: hidden;
+}
+
+@keyframes mrri-modal-entree {
+    from { opacity: 0; transform: translateY(12px) scale(.98); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mrri-modal[open] { animation: none; }
+}
+
+@media (max-width: 480px) {
+    .mrri-modal-header { padding: 18px 18px 12px; }
+    .mrri-modal-body { margin: 0 18px; padding: 14px; }
+    .mrri-modal-footer { padding: 18px; grid-template-columns: 1fr 1fr; }
+}
+
+/* Titre cliquable dans un tableau (ex. « Mes dernières consultations ») */
+.cx-lien-titre { color: inherit; text-decoration: none; }
+.cx-lien-titre:hover { color: var(--cx-vert-fonce); text-decoration: underline; text-underline-offset: 3px; }

@@ -4,6 +4,7 @@
 
 require_once __DIR__ . '/consultation_helpers.php';
 require_once __DIR__ . '/documents_televersement.php';
+require_once __DIR__ . '/audit.php';
 
 if (!function_exists('creer_consultation')) {
     /**
@@ -53,6 +54,21 @@ if (!function_exists('creer_consultation')) {
             ':date_fermeture' => $fermeture,
         ]);
         $idConsultation = (int) $db->lastInsertId();
+
+        $portee = 'Générale (ministère)';
+        if ($idStructure !== null) {
+            $nomStmt = $db->prepare("SELECT nom_struc FROM structure WHERE id_struc = :id");
+            $nomStmt->execute([':id' => $idStructure]);
+            $portee = $nomStmt->fetchColumn() ?: 'Structure n° ' . $idStructure;
+        }
+        journaliser($db, 'consultation.creation', [
+            'cible_type' => 'consultation', 'cible_id' => $idConsultation, 'cible_libelle' => $titre,
+            'details' => [
+                'Portée' => $portee,
+                'Thème' => THEMES_CONSULTATION[$theme] ?? $theme,
+                'Fermeture prévue' => $fermeture ? date('d/m/Y', strtotime($fermeture)) : 'Non définie',
+            ],
+        ]);
 
         return null;
     }
@@ -136,7 +152,17 @@ if (!function_exists('fermer_consultation')) {
 
         $maj = $db->prepare($sql);
         $maj->execute($params);
+        $fermee = $maj->rowCount() === 1;
 
-        return $maj->rowCount() === 1;
+        if ($fermee) {
+            $titreStmt = $db->prepare("SELECT titre FROM consultations WHERE id_consultation = :id");
+            $titreStmt->execute([':id' => $idConsultation]);
+            journaliser($db, 'consultation.cloture', [
+                'cible_type' => 'consultation', 'cible_id' => $idConsultation,
+                'cible_libelle' => $titreStmt->fetchColumn() ?: null,
+            ]);
+        }
+
+        return $fermee;
     }
 }

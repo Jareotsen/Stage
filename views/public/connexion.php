@@ -2,8 +2,11 @@
 session_start();
 require '../../config/database.php';
 require_once '../../includes/csrf.php';
+require_once '../../includes/audit.php';
 
 $erreur = null;
+$redirection = null;
+$espace = null;
 
 // Limitation des essais : au-delà, la connexion est refusée pendant la fenêtre ci-dessous
 const ESSAIS_MAX_PAR_COMPTE = 5;
@@ -36,7 +39,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!verifier_token_csrf($_POST['csrf_token'] ?? null)) {
         $erreur = "La session a expiré. Rechargez la page et réessayez.";
     } elseif ($essaisCompte >= ESSAIS_MAX_PAR_COMPTE || $essaisIp >= ESSAIS_MAX_PAR_IP) {
-        $erreur = "Trop de tentatives. Réessayez dans " . FENETRE_ESSAIS_MINUTES . " minutes.";
+        $erreur = "Trop de tentatives : ce compte est bloqué pendant " . FENETRE_ESSAIS_MINUTES
+            . " minutes, même avec le bon mot de passe. Réessayez plus tard ou demandez à l'administrateur de réinitialiser votre mot de passe.";
+        journaliser($db, 'connexion.bloquee', [
+            'resultat' => 'echec', 'username' => $username,
+            'details' => ['Échecs récents pour ce compte' => $essaisCompte, 'Échecs récents depuis cette adresse' => $essaisIp],
+        ]);
     } else {
         $stmt = $db->prepare("SELECT * FROM utilisateurs WHERE username = :username");
         $stmt->execute([':username' => $username]);
@@ -45,9 +53,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Même temps de calcul que le compte existe ou non (n'indique pas les identifiants valides)
         $hashCompare = $user['password'] ?? '$2y$10$7cEBK6V.JpcgU1lTG.w2z.dn88ihnJEYs4442ApIxtctKhUTnELhu';
         if (!password_verify($password, $hashCompare) || !$user) {
+            $motifEchec = $user ? 'Mot de passe incorrect' : 'Identifiant inconnu';
             $user = null;
             $db->prepare("INSERT INTO tentatives_connexion (ip, username) VALUES (:ip, :username)")
                ->execute([':ip' => $ip, ':username' => $username]);
+            // Le mot de passe saisi n'est jamais journalisé
+            journaliser($db, 'connexion.echec', [
+                'resultat' => 'echec', 'username' => $username,
+                'details' => ['Motif' => $motifEchec],
+            ]);
         }
     }
 
@@ -59,31 +73,88 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['user_id'] = $user['id'];
         $_SESSION['username'] = $user['username'];
         $_SESSION['role'] = $user['role'];
+        journaliser($db, 'connexion.reussie');
 
-        switch ($user['role']) {
-            case 'super_admin':
-                header('Location: ../super_admin/dashboard.php');
-                exit;
-
-            case 'point_focal':
-                header('Location: ../point_focal/dashboard.php');
-                exit;
-
-            case 'agent_ministere':
-                header('Location: ../agent_ministere/dashboard.php');
-                exit;
-
-            case 'conseiller_membre':
-                header('Location: ../conseiller_membre/dashboard.php');
-                exit;
-
-            default:
-                $erreur = "Rôle utilisateur inconnu.";
+        // Destination selon le rôle : on passe par un écran de chargement avant le tableau de bord
+        $destinations = [
+            'super_admin'       => ['../super_admin/dashboard.php', 'espace d\'administration'],
+            'point_focal'       => ['../point_focal/dashboard.php', 'espace point focal'],
+            'agent_ministere'   => ['../agent_ministere/dashboard.php', 'espace agent du ministère'],
+            'conseiller_membre' => ['../conseiller_membre/dashboard.php', 'espace conseiller membre'],
+        ];
+        if (isset($destinations[$user['role']])) {
+            [$redirection, $espace] = $destinations[$user['role']];
+        } else {
+            $erreur = "Rôle utilisateur inconnu.";
         }
     } elseif ($erreur === null) {
         $erreur = "Nom d'utilisateur ou mot de passe incorrect.";
     }
 }
+
+// Connexion réussie : écran de chargement, puis redirection vers le tableau de bord du rôle
+if ($redirection !== null):
+    $nomAffiche = htmlspecialchars($_SESSION['username'] ?? '', ENT_QUOTES, 'UTF-8');
+?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Secours sans JavaScript -->
+<noscript><meta http-equiv="refresh" content="0;url=<?= htmlspecialchars($redirection, ENT_QUOTES, 'UTF-8') ?>"></noscript>
+<title>Chargement — Espace professionnel MRRI</title>
+<link href="../../publique/vendor/fonts/fonts.css" rel="stylesheet">
+<style>
+    @view-transition { navigation: auto; }
+    :root { --vert: #009A44; --vert-fonce: #006B30; --vert-nuit: #00401D; --or: #D4AF37; --bleu: #1B3FAE; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+        display: flex; align-items: center; justify-content: center;
+        font-family: "Public Sans", Arial, sans-serif; color: #fff;
+        background: linear-gradient(160deg, var(--vert-fonce) 0%, var(--vert-nuit) 100%);
+        overflow: hidden;
+    }
+    body::before {
+        content: ""; position: fixed; top: 0; left: 0; right: 0; height: 4px;
+        background: linear-gradient(90deg, var(--vert) 0 33.33%, var(--or) 33.33% 66.66%, var(--bleu) 66.66% 100%);
+    }
+    .chargement { text-align: center; padding: 2rem; animation: apparition .4s ease-out both; }
+    .chargement-spinner {
+        width: 64px; height: 64px; margin: 0 auto 1.6rem;
+        border: 4px solid rgba(255, 255, 255, .18); border-top-color: var(--or);
+        border-radius: 50%; animation: rotation .9s linear infinite;
+    }
+    .chargement h1 { margin: 0 0 .4rem; font-size: 1.35rem; font-weight: 700; }
+    .chargement p { margin: 0; font-size: .95rem; color: rgba(255, 255, 255, .75); }
+    .chargement-barre { width: 220px; height: 4px; margin: 1.6rem auto 0; border-radius: 4px; background: rgba(255, 255, 255, .15); overflow: hidden; }
+    .chargement-barre span { display: block; height: 100%; width: 0; background: var(--or); border-radius: 4px; animation: progression 1.4s ease-in-out forwards; }
+    @keyframes rotation { to { transform: rotate(360deg); } }
+    @keyframes progression { to { width: 100%; } }
+    @keyframes apparition { from { opacity: 0; transform: translateY(8px); } }
+    @media (prefers-reduced-motion: reduce) {
+        .chargement, .chargement-spinner, .chargement-barre span { animation-duration: .01s; animation-iteration-count: 1; }
+    }
+</style>
+</head>
+<body>
+<div class="chargement" role="status" aria-live="polite">
+    <div class="chargement-spinner" aria-hidden="true"></div>
+    <h1>Bienvenue<?= $nomAffiche !== '' ? ', ' . $nomAffiche : '' ?></h1>
+    <p>Chargement de votre <?= htmlspecialchars($espace, ENT_QUOTES, 'UTF-8') ?>…</p>
+    <div class="chargement-barre" aria-hidden="true"><span></span></div>
+</div>
+<script>
+    setTimeout(function () {
+        window.location.replace(<?= json_encode($redirection) ?>);
+    }, 1400);
+</script>
+</body>
+</html>
+<?php
+    exit;
+endif;
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -99,6 +170,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <link href="../../publique/vendor/fonts/fonts.css" rel="stylesheet">
 
 <style>
+    /* Transition douce avec les autres pages */
+    @view-transition { navigation: auto; }
+
     :root{    --bleu-roi: #1B3FAE;
         --bleu-fonce: #102A73;
     
@@ -822,6 +896,25 @@ padding-right: 45px;
 }
 
 
+.login-button.is-loading {
+    pointer-events: none;
+    opacity: .85;
+}
+
+.login-spinner {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    margin-right: .5rem;
+    vertical-align: -2px;
+    border: 2px solid rgba(255, 255, 255, .35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: login-rotation .8s linear infinite;
+}
+
+@keyframes login-rotation { to { transform: rotate(360deg); } }
+
 .login-button:hover {
     background: #e2c04e;
 
@@ -1132,7 +1225,7 @@ padding-right: 45px;
                 </div>
             <?php endif; ?>
             <!-- Formulaire -->
-            <form action="connexion.php" method="post">
+            <form action="connexion.php" method="post" id="loginForm">
                 <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(generer_token_csrf(), ENT_QUOTES, 'UTF-8') ?>">
                 <!-- Username -->
                 <div class="login-field">
@@ -1187,7 +1280,8 @@ padding-right: 45px;
                 <!-- Bouton -->
                 <button
                     type="submit"
-                    class="login-button">
+                    class="login-button"
+                    id="loginButton">
                     <i class="bi bi-box-arrow-in-right me-2"></i>
                     Se connecter
             </button>
@@ -1212,6 +1306,14 @@ padding-right: 45px;
 
         toggle.querySelector("i").className = type === "password" ? "bi bi-eye" : "bi bi-eye-slash";
         toggle.setAttribute("aria-label", type === "password" ? "Afficher le mot de passe" : "Masquer le mot de passe");
+    });
+
+    // État de chargement pendant l'envoi des identifiants
+    document.getElementById("loginForm").addEventListener("submit", function () {
+        const bouton = document.getElementById("loginButton");
+        bouton.classList.add("is-loading");
+        bouton.setAttribute("aria-busy", "true");
+        bouton.innerHTML = '<span class="login-spinner" aria-hidden="true"></span>Connexion en cours…';
     });
 </script></body>
 </html>

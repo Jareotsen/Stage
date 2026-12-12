@@ -2,6 +2,7 @@
 session_start();
 require_once '../config/database.php';
 require_once '../includes/documents.php';
+require_once '../includes/audit.php';
 
 // Réponse unique pour tous les refus : on ne révèle pas si le document existe
 function document_introuvable() {
@@ -48,6 +49,15 @@ $nom_ascii = preg_replace('/[^A-Za-z0-9._ -]/', '_', $nom_telechargement);
 // Aperçu (affichage dans la page document.php) : seulement pour les PDF.
 // Sinon, téléchargement forcé.
 $apercu = isset($_GET['apercu']) && $extension === 'pdf';
+
+// Accès à un document confidentiel : tracé (les documents publics ne le sont pas, trop nombreux)
+if (!$est_public) {
+    journaliser($db, 'document.telechargement', [
+        'cible_type' => 'document', 'cible_id' => $document['id_document'],
+        'cible_libelle' => $document['nom_affichage'] ?? null,
+        'details' => ['Mode' => $apercu ? 'Aperçu dans le navigateur' : 'Téléchargement'],
+    ]);
+}
 
 // étape 6 : envoyer le fichier
 

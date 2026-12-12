@@ -143,7 +143,7 @@ require '../../includes/header.php';
 <main class="acc-section">
   <div class="container cat-mise-en-page">
 
-    <aside class="cat-filtres" aria-label="Filtres du catalogue">
+    <aside class="cat-filtres" aria-label="Filtres du catalogue" data-zone="filtres">
       <div>
         <h2>Rechercher</h2>
         <form action="" method="get" class="acc-champ" role="search">
@@ -194,7 +194,7 @@ require '../../includes/header.php';
       </div>
     </aside>
 
-    <div class="cat-resultats">
+    <div class="cat-resultats" data-zone="resultats">
       <div class="acc-barre">
         <div>
           <strong><?= $totalStructures ?></strong> structure<?= $totalStructures > 1 ? 's' : '' ?>
@@ -207,16 +207,18 @@ require '../../includes/header.php';
               <a href="<?= h(lienCatalogue(['q' => '', 'page' => 1])) ?>" aria-label="Retirer la recherche">×</a></span>
           <?php endif; ?>
         </div>
+        <div class="acc-barre-outils" id="catalogue-vues">
         <form action="" method="get">
           <?php if ($search !== ''): ?><input type="hidden" name="q" value="<?= h($search) ?>"><?php endif; ?>
           <?php if ($catFiltre): ?><input type="hidden" name="cat" value="<?= (int) $catFiltre ?>"><?php endif; ?>
           <label>Trier par
-            <select name="tri" onchange="this.form.submit()">
+            <select name="tri" onchange="this.form.requestSubmit ? this.form.requestSubmit() : this.form.submit()">
               <option value="nom_asc" <?= $tri === 'nom_asc' ? 'selected' : '' ?>>Nom (A à Z)</option>
               <option value="nom_desc" <?= $tri === 'nom_desc' ? 'selected' : '' ?>>Nom (Z à A)</option>
             </select>
           </label>
         </form>
+        </div>
       </div>
 
       <?php if (empty($structures)): ?>
@@ -225,7 +227,7 @@ require '../../includes/header.php';
           <p>Essayez avec un autre mot-clé ou choisissez une autre catégorie.</p>
         </div>
       <?php else: ?>
-        <div class="acc-structures-grille">
+        <div class="acc-structures-grille" data-vues="catalogue" data-vue="grille" data-vues-place="#catalogue-vues">
           <?php foreach ($structures as $s): ?>
             <a href="fiche.php?id=<?= (int) $s['id_struc'] ?>" class="acc-structure">
               <div class="acc-structure-tete">

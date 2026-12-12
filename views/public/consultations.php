@@ -199,7 +199,7 @@ require '../../includes/header.php';
 <main class="acc-section">
   <div class="container cons-mise-en-page">
 
-    <aside class="cons-filtres" aria-label="Filtres des consultations">
+    <aside class="cons-filtres" aria-label="Filtres des consultations" data-zone="filtres">
       <div>
         <h2>Rechercher</h2>
         <form action="" method="get" class="acc-champ" role="search">
@@ -250,7 +250,7 @@ require '../../includes/header.php';
       </div>
     </aside>
 
-    <div>
+    <div data-zone="resultats">
       <div class="acc-barre">
         <div>
           <strong><?= $totalConsultations ?></strong> consultation<?= $totalConsultations > 1 ? 's' : '' ?> ouverte<?= $totalConsultations > 1 ? 's' : '' ?>
@@ -267,17 +267,19 @@ require '../../includes/header.php';
               <a href="<?= echapper(lienConsultations(['q' => '', 'page' => 1])) ?>" aria-label="Retirer la recherche">×</a></span>
           <?php endif; ?>
         </div>
+        <div class="acc-barre-outils" id="consultations-vues">
         <form action="" method="get">
           <?php if ($search !== ''): ?><input type="hidden" name="q" value="<?= echapper($search) ?>"><?php endif; ?>
           <?php if ($type !== ''): ?><input type="hidden" name="type" value="<?= echapper($type) ?>"><?php endif; ?>
           <?php if ($theme !== ''): ?><input type="hidden" name="theme" value="<?= echapper($theme) ?>"><?php endif; ?>
           <label>Trier par
-            <select name="tri" onchange="this.form.submit()">
+            <select name="tri" onchange="this.form.requestSubmit ? this.form.requestSubmit() : this.form.submit()">
               <option value="recent" <?= $tri !== 'cloture' ? 'selected' : '' ?>>Plus récentes</option>
               <option value="cloture" <?= $tri === 'cloture' ? 'selected' : '' ?>>Clôture la plus proche</option>
             </select>
           </label>
         </form>
+        </div>
       </div>
 
       <?php if (empty($consultations)): ?>
@@ -286,7 +288,7 @@ require '../../includes/header.php';
           <p><?= ($search !== '' || $type !== '' || $theme !== '') ? 'Essayez avec un autre mot-clé, un autre type ou un autre thème.' : 'Revenez bientôt : de nouvelles consultations seront publiées prochainement.' ?></p>
         </div>
       <?php else: ?>
-        <div class="cons-liste">
+        <div class="cons-liste" data-vues="consultations-publiques" data-vue="tableau" data-vues-place="#consultations-vues">
           <?php foreach ($consultations as $consultation): ?>
             <?php
               $estGenerale = empty($consultation['id_structure']);

@@ -90,7 +90,7 @@ require '../../includes/header_dashboard.php';
 
             <?php else: ?>
 
-                <div class="actu-liste">
+                <div class="actu-liste" data-vues="actualites-point-focal" data-vue="tableau">
 
                     <?php foreach ($mon_actu as $actualite): ?>
 

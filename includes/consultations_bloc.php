@@ -1,6 +1,6 @@
 <?php
 /*
- * Bloc d'affichage partagé (formulaire de création + liste + bouton Fermer).
+ * Bloc d'affichage partagé (liste + bouton Fermer ; formulaire de création dans une fenêtre modale).
  * Variables attendues, définies par la page qui l'inclut :
  *   $consultations   tableau des consultations à lister
  *   $token           jeton CSRF
@@ -9,6 +9,7 @@
  *   $titreFormulaire texte du titre du formulaire
  *   $afficherPortee  true pour afficher la colonne "Portée" (agent)
  *   $formulaireActif false pour masquer le formulaire (ex. point focal sans structure)
+ *   $lienDetail      (facultatif) début du lien « Voir », complété par l'id ; par défaut la page publique
  */
 
 /**
@@ -41,81 +42,92 @@
     .cg-lien { color: #1B3FAE; font-weight: 600; font-size: .8rem; margin-right: 10px; }
 </style>
 
+<?php if ($formulaireActif): ?>
+<dialog class="mrri-modal" id="modal-nouvelle-consultation" aria-labelledby="modal-nouvelle-consultation-titre"<?= !empty($erreur) ? ' data-ouvrir' : '' ?>>
+    <div class="mrri-modal-header">
+        <div>
+            <h2 class="mrri-modal-title" id="modal-nouvelle-consultation-titre"><?= echapper($titreFormulaire) ?></h2>
+            <p class="mrri-modal-subtitle">Renseignez les informations de la consultation à publier.</p>
+        </div>
+        <button type="button" class="mrri-modal-close" data-mrri-modal-close aria-label="Fermer">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+    </div>
+    <div class="mrri-modal-body">
+        <?php if (!empty($erreur)): ?>
+            <div class="mrri-alert mrri-alert-danger"><?= echapper($erreur) ?></div>
+        <?php endif; ?>
+
+        <form action="" method="post" enctype="multipart/form-data" id="form-nouvelle-consultation">
+            <input type="hidden" name="csrf_token" value="<?= echapper($token) ?>">
+            <input type="hidden" name="action" value="creer">
+
+            <div class="cg-champ">
+                <label for="titre">Titre</label>
+                <input type="text" id="titre" name="titre" required maxlength="255"
+                       value="<?= echapper($saisie['titre']) ?>">
+            </div>
+
+            <div class="cg-champ">
+                <label for="contenu">Contenu</label>
+                <textarea id="contenu" name="contenu" rows="6" required minlength="10"><?= echapper($saisie['contenu']) ?></textarea>
+                <div class="cg-aide">Présentez le sujet et ce que vous attendez des citoyens.</div>
+            </div>
+
+            <div class="cg-champ">
+                <label for="theme">Thème</label>
+                <select id="theme" name="theme" required>
+                    <option value="">— Choisir un thème —</option>
+                    <?php foreach (THEMES_CONSULTATION as $cleTheme => $libelleTheme): ?>
+                        <option value="<?= $cleTheme ?>" <?= $saisie['theme'] === $cleTheme ? 'selected' : '' ?>><?= $libelleTheme ?></option>
+                    <?php endforeach; ?>
+                </select>
+                <div class="cg-aide">Les citoyens peuvent filtrer les consultations par thème.</div>
+            </div>
+
+            <div class="cg-champ">
+                <label for="date_fermeture">Date de fermeture (facultative)</label>
+                <input type="date" id="date_fermeture" name="date_fermeture"
+                       min="<?= date('Y-m-d') ?>" value="<?= echapper($saisie['date_fermeture']) ?>">
+                <div class="cg-aide">Sans date, la consultation reste ouverte jusqu'à sa clôture manuelle.</div>
+            </div>
+
+            <div class="cg-champ">
+                <label for="documents">Documents à joindre (facultatif)</label>
+                <input type="file" id="documents" name="documents[]" multiple
+                       accept=".pdf,.doc,.docx,.txt">
+                <div class="cg-aide">
+                    <i class="bi bi-globe2" aria-hidden="true"></i>
+                    Visibles et téléchargeables par tous les citoyens. PDF, Word ou texte ·
+                    10 Mo par fichier, 20 Mo au total. Le nom du fichier sert de titre.
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="mrri-modal-footer">
+        <button type="button" class="mrri-btn mrri-btn-outline" data-mrri-modal-close>Annuler</button>
+        <button type="submit" class="mrri-btn mrri-btn-primary" form="form-nouvelle-consultation">Publier la consultation</button>
+    </div>
+</dialog>
+<?php endif; ?>
+
 <div class="row g-4">
 
-    <?php if ($formulaireActif): ?>
-    <div class="col-lg-4">
-        <div class="mrri-panel">
-            <div class="mrri-panel-header">
-                <h2 class="mrri-panel-title"><?= echapper($titreFormulaire) ?></h2>
-            </div>
-            <div class="mrri-panel-body">
-
-                <?php if (!empty($erreur)): ?>
-                    <div class="mrri-alert mrri-alert-danger"><?= echapper($erreur) ?></div>
-                <?php endif; ?>
-
-                <form action="" method="post" enctype="multipart/form-data">
-                    <input type="hidden" name="csrf_token" value="<?= echapper($token) ?>">
-                    <input type="hidden" name="action" value="creer">
-
-                    <div class="cg-champ">
-                        <label for="titre">Titre</label>
-                        <input type="text" id="titre" name="titre" required maxlength="255"
-                               value="<?= echapper($saisie['titre']) ?>">
-                    </div>
-
-                    <div class="cg-champ">
-                        <label for="contenu">Contenu</label>
-                        <textarea id="contenu" name="contenu" rows="6" required minlength="10"><?= echapper($saisie['contenu']) ?></textarea>
-                        <div class="cg-aide">Présentez le sujet et ce que vous attendez des citoyens.</div>
-                    </div>
-
-                    <div class="cg-champ">
-                        <label for="theme">Thème</label>
-                        <select id="theme" name="theme" required>
-                            <option value="">— Choisir un thème —</option>
-                            <?php foreach (THEMES_CONSULTATION as $cleTheme => $libelleTheme): ?>
-                                <option value="<?= $cleTheme ?>" <?= $saisie['theme'] === $cleTheme ? 'selected' : '' ?>><?= $libelleTheme ?></option>
-                            <?php endforeach; ?>
-                        </select>
-                        <div class="cg-aide">Les citoyens peuvent filtrer les consultations par thème.</div>
-                    </div>
-
-                    <div class="cg-champ">
-                        <label for="date_fermeture">Date de fermeture (facultative)</label>
-                        <input type="date" id="date_fermeture" name="date_fermeture"
-                               min="<?= date('Y-m-d') ?>" value="<?= echapper($saisie['date_fermeture']) ?>">
-                        <div class="cg-aide">Sans date, la consultation reste ouverte jusqu'à sa clôture manuelle.</div>
-                    </div>
-
-                    <div class="cg-champ">
-                        <label for="documents">Documents à joindre (facultatif)</label>
-                        <input type="file" id="documents" name="documents[]" multiple
-                               accept=".pdf,.doc,.docx,.txt">
-                        <div class="cg-aide">
-                            <i class="bi bi-globe2" aria-hidden="true"></i>
-                            Visibles et téléchargeables par tous les citoyens. PDF, Word ou texte ·
-                            10 Mo par fichier, 20 Mo au total. Le nom du fichier sert de titre.
-                        </div>
-                    </div>
-
-                    <button type="submit" class="mrri-btn mrri-btn-primary">Publier la consultation</button>
-                </form>
-            </div>
-        </div>
-    </div>
-    <?php endif; ?>
-
-    <div class="<?= $formulaireActif ? 'col-lg-8' : 'col-12' ?>">
+    <div class="col-12">
         <div class="mrri-panel">
             <div class="mrri-panel-header">
                 <h2 class="mrri-panel-title">Consultations (<?= count($consultations) ?>)</h2>
+                <?php if ($formulaireActif): ?>
+                    <button type="button" class="mrri-btn mrri-btn-primary" data-mrri-modal="modal-nouvelle-consultation">
+                        <i class="bi bi-plus-lg" aria-hidden="true"></i> <?= echapper($titreFormulaire) ?>
+                    </button>
+                <?php endif; ?>
             </div>
             <div class="mrri-panel-body" style="overflow-x:auto;">
                 <?php if (empty($consultations)): ?>
                     <p class="mrri-page-description">Aucune consultation pour le moment.</p>
                 <?php else: ?>
+                    <div class="mrri-vues-liste" data-vues="consultations-gestion" data-vue="tableau">
                     <table class="cg-table">
                         <thead>
                             <tr>
@@ -151,7 +163,7 @@
                                     <td><?= !empty($c['date_fermeture']) ? formaterDateFr($c['date_fermeture']) : '—' ?></td>
                                     <td><?= (int) $c['nb_contributions'] ?></td>
                                     <td style="white-space:nowrap;">
-                                        <a class="cg-lien" href="../public/consultation_detail.php?id=<?= (int) $c['id_consultation'] ?>">Voir</a>
+                                        <a class="cg-lien" href="<?= echapper(($lienDetail ?? '../public/consultation_detail.php?id=') . (int) $c['id_consultation']) ?>">Voir</a>
                                         <a class="cg-lien" href="documents_consultation.php?id=<?= (int) $c['id_consultation'] ?>">Documents (<?= (int) $c['nb_documents'] ?>)</a>
                                         <?php if ($ouverte): ?>
                                             <form action="" method="post" style="display:inline;"
@@ -167,6 +179,7 @@
                             <?php endforeach; ?>
                         </tbody>
                     </table>
+                    </div>
                 <?php endif; ?>
             </div>
         </div>

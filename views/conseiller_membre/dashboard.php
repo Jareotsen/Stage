@@ -129,7 +129,7 @@ require '../../includes/header_dashboard.php';
                 </div>
             </div>
 
-            <div class="mrri-panel">
+            <div class="mrri-panel" data-zone="resultats">
                 <div class="mrri-panel-header">
                     <h2 class="mrri-panel-title">Consultations (<?= count($consultations) ?>)</h2>
                 </div>
@@ -168,6 +168,7 @@ require '../../includes/header_dashboard.php';
                     <?php if (empty($consultations)): ?>
                         <p class="mrri-page-description">Aucune consultation ne correspond à ces critères.</p>
                     <?php else: ?>
+                        <div class="mrri-vues-liste" data-vues="consultations-conseiller" data-vue="tableau">
                         <table class="cm-table">
                             <thead>
                                 <tr>
@@ -200,6 +201,7 @@ require '../../includes/header_dashboard.php';
                                 <?php endforeach; ?>
                             </tbody>
                         </table>
+                        </div>
                     <?php endif; ?>
                 </div>
             </div>

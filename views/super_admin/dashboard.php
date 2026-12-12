@@ -3,6 +3,7 @@ require_once '../../includes/auth.php';
 require_once '../../config/database.php';
 require_once '../../includes/flash.php';
 require_once '../../includes/csrf.php';
+require_once '../../includes/audit.php';
 is_authenticated();
 $token = generer_token_csrf();
 if ($_SESSION['role'] !== 'super_admin') {
@@ -123,6 +124,20 @@ if (!verifier_token_csrf($_POST['csrf_token'] ?? null)) {
                 }
 
                 $db->commit();
+
+                $libelleStructure = null;
+                foreach ($structures as $s) {
+                    if ((int) $s['id_struc'] === (int) $structure) {
+                        $libelleStructure = $s['nom_struc'];
+                    }
+                }
+                journaliser($db, 'compte.creation', [
+                    'cible_type' => 'utilisateur', 'cible_id' => $nouvelId, 'cible_libelle' => $username,
+                    'details' => array_filter([
+                        'Rôle' => AUDIT_ROLES[$role] ?? $role,
+                        'Structure rattachée' => $role === 'point_focal' ? $libelleStructure : null,
+                    ]),
+                ]);
                 definir_flash("Compte créé avec succès.");
 
                 header("Location: dashboard.php");
@@ -192,86 +207,37 @@ require '../../includes/header_dashboard.php';
                     <h1 class="mrri-page-title">Tableau de bord — Super administrateur</h1>
                     <p class="mrri-page-description">Gestion des comptes et des catégories de la plateforme</p>
                 </div>
+                <button type="button" class="mrri-btn mrri-btn-primary" data-mrri-modal="modal-creer-compte">
+                    <i class="bi bi-person-plus" aria-hidden="true"></i> Créer un compte
+                </button>
             </div>
 
             <div class="mrri-stat-grid">
-                <div class="mrri-stat-card stat-or">
+                <a href="gerer_compte.php" class="mrri-stat-card stat-or" aria-label="Comptes utilisateurs : <?= $nbUtilisateurs ?>. Gérer les comptes">
                     <div class="mrri-stat-icon">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4" fill="currentColor" fill-opacity=".16"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                     </div>
                     <div class="mrri-stat-label">Comptes utilisateurs</div>
                     <div class="mrri-stat-value"><?= $nbUtilisateurs ?></div>
-                </div>
-                <div class="mrri-stat-card stat-bleu">
+                </a>
+                <a href="gerer_categories.php" class="mrri-stat-card stat-bleu" aria-label="Structures : <?= $nbStructures ?>. Voir les structures et leurs catégories">
                     <div class="mrri-stat-icon">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 20.5 7h-17z" fill="currentColor" fill-opacity=".16"/><path d="M3 21.5h18"/><path d="M4.5 18h15"/><path d="M6 18v-7.5"/><path d="M10 18v-7.5"/><path d="M14 18v-7.5"/><path d="M18 18v-7.5"/></svg>
                     </div>
                     <div class="mrri-stat-label">Structures</div>
                     <div class="mrri-stat-value"><?= $nbStructures ?></div>
-                </div>
-                <div class="mrri-stat-card stat-vert">
+                </a>
+                <a href="gerer_categories.php" class="mrri-stat-card stat-vert" aria-label="Catégories : <?= $nbCategories ?>. Gérer les catégories">
                     <div class="mrri-stat-icon">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" fill="currentColor" fill-opacity=".16"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
                     </div>
                     <div class="mrri-stat-label">Catégories</div>
                     <div class="mrri-stat-value"><?= $nbCategories ?></div>
-                </div>
+                </a>
             </div>
 
             <div class="row g-4">
-                <div class="col-lg-6">
-                    <div class="mrri-panel">
-                        <div class="mrri-panel-header">
-                            <h2 class="mrri-panel-title">Créer un compte</h2>
-                        </div>
-                        <div class="mrri-panel-body">
-
-                            <?php if ($erreur): ?>
-                                <div class="mrri-alert mrri-alert-danger"><?= htmlspecialchars($erreur) ?></div>
-                            <?php endif; ?>
-
-                            <form action="" method="post">
-                                <?php $roleSaisi = $_POST['role'] ?? 'point_focal'; ?>
-                                <div class="mb-3">
-                                    <label class="mrri-form-label" for="username">Identifiant</label>
-                                    <input type="text" id="username" name="username" class="mrri-form-control"
-                                           required minlength="3" maxlength="20" pattern="[A-Za-z0-9._\-]{3,20}"
-                                           autocomplete="off" value="<?= htmlspecialchars($_POST['username'] ?? '') ?>">
-                                    <div class="form-text">3 à 20 caractères : lettres, chiffres, point, tiret, tiret bas.</div>
-                                </div>
-                                <div class="mb-3">
-                                    <label class="mrri-form-label" for="password">Mot de passe</label>
-                                    <input type="password" id="password" name="password" class="mrri-form-control"
-                                           required minlength="8" autocomplete="new-password">
-                                    <div class="form-text">8 caractères minimum.</div>
-                                </div>
-                                <div class="mb-3">
-                                    <label class="mrri-form-label" for="role">Rôle</label>
-                                    <select name="role" id="role" class="mrri-form-control">
-                                        <option value="point_focal" <?= $roleSaisi === 'point_focal' ? 'selected' : '' ?>>Point Focal</option>
-                                        <option value="agent_ministere" <?= $roleSaisi === 'agent_ministere' ? 'selected' : '' ?>>Agent Ministère</option>
-                                        <option value="conseiller_membre" <?= $roleSaisi === 'conseiller_membre' ? 'selected' : '' ?>>Conseiller Membre</option>
-                                    </select>
-                                </div>
-                                <div class="mb-3" id="champ_structure" <?= $roleSaisi !== 'point_focal' ? 'style="display:none"' : '' ?>>
-                                    <label class="mrri-form-label" for="structure">Structure rattachée</label>
-                                    <select name="structure" id="structure" class="mrri-form-control">
-                                        <?php foreach ($structures as $s): ?>
-                                            <option value="<?= (int) $s['id_struc'] ?>" <?= !empty($s['id_responsable']) ? 'disabled' : '' ?>>
-                                                <?= htmlspecialchars($s['nom_struc']) ?><?= !empty($s['id_responsable']) ? ' — déjà un point focal' : '' ?>
-                                            </option>
-                                        <?php endforeach; ?>
-                                    </select>
-                                </div>
-                                                  <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(generer_token_csrf()) ?>">
-
-                                <button type="submit" class="mrri-btn mrri-btn-primary">Créer le compte</button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-6 d-flex flex-column gap-4">
+                <div class="col-12">
                     <div class="mrri-panel">
                         <div class="mrri-panel-header">
                             <h2 class="mrri-panel-title">Actions rapides</h2>
@@ -293,8 +259,10 @@ require '../../includes/header_dashboard.php';
                             </div>
                         </div>
                     </div>
+                </div>
 
-                    <div class="mrri-panel">
+                <div class="col-lg-6">
+                    <div class="mrri-panel h-100">
                         <div class="mrri-panel-header">
                             <h2 class="mrri-panel-title">Comptes par rôle</h2>
                         </div>
@@ -311,8 +279,10 @@ require '../../includes/header_dashboard.php';
                             </ul>
                         </div>
                     </div>
+                </div>
 
-                    <div class="mrri-panel">
+                <div class="col-lg-6">
+                    <div class="mrri-panel h-100">
                         <div class="mrri-panel-header">
                             <h2 class="mrri-panel-title">Structures dotées d'un point focal</h2>
                             <span class="cx-pastille-pct"><?= $couverturePf ?> %</span>
@@ -323,7 +293,7 @@ require '../../includes/header_dashboard.php';
                             </div>
                             <p class="cx-note">
                                 <?= $nbStrucAvecPf ?> structure(s) sur <?= $nbStructures ?> ont un point focal.
-                                <?= $nbStructures - $nbStrucAvecPf ?> attendent encore un responsable : créez son compte à gauche.
+                                <?= $nbStructures - $nbStrucAvecPf ?> attendent encore un responsable : créez son compte avec le bouton « Créer un compte ».
                             </p>
                         </div>
                     </div>
@@ -333,6 +303,63 @@ require '../../includes/header_dashboard.php';
         </section>
     </main>
 </div>
+
+<dialog class="mrri-modal" id="modal-creer-compte" aria-labelledby="modal-creer-compte-titre"<?= $erreur ? ' data-ouvrir' : '' ?>>
+    <div class="mrri-modal-header">
+        <div>
+            <h2 class="mrri-modal-title" id="modal-creer-compte-titre">Créer un compte</h2>
+            <p class="mrri-modal-subtitle">Ajoutez un point focal, un agent du ministère ou un conseiller membre.</p>
+        </div>
+        <button type="button" class="mrri-modal-close" data-mrri-modal-close aria-label="Fermer">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+    </div>
+    <div class="mrri-modal-body">
+        <?php if ($erreur): ?>
+            <div class="mrri-alert mrri-alert-danger"><?= htmlspecialchars($erreur) ?></div>
+        <?php endif; ?>
+
+        <form action="" method="post" id="form-creer-compte">
+            <?php $roleSaisi = $_POST['role'] ?? 'point_focal'; ?>
+            <div class="mb-3">
+                <label class="mrri-form-label" for="username">Identifiant</label>
+                <input type="text" id="username" name="username" class="mrri-form-control"
+                       required minlength="3" maxlength="20" pattern="[A-Za-z0-9._\-]{3,20}"
+                       autocomplete="off" value="<?= htmlspecialchars($_POST['username'] ?? '') ?>">
+                <div class="form-text">3 à 20 caractères : lettres, chiffres, point, tiret, tiret bas.</div>
+            </div>
+            <div class="mb-3">
+                <label class="mrri-form-label" for="password">Mot de passe</label>
+                <input type="password" id="password" name="password" class="mrri-form-control"
+                       required minlength="8" autocomplete="new-password">
+                <div class="form-text">8 caractères minimum.</div>
+            </div>
+            <div class="mb-3">
+                <label class="mrri-form-label" for="role">Rôle</label>
+                <select name="role" id="role" class="mrri-form-control">
+                    <option value="point_focal" <?= $roleSaisi === 'point_focal' ? 'selected' : '' ?>>Point Focal</option>
+                    <option value="agent_ministere" <?= $roleSaisi === 'agent_ministere' ? 'selected' : '' ?>>Agent Ministère</option>
+                    <option value="conseiller_membre" <?= $roleSaisi === 'conseiller_membre' ? 'selected' : '' ?>>Conseiller Membre</option>
+                </select>
+            </div>
+            <div class="mb-3" id="champ_structure" <?= $roleSaisi !== 'point_focal' ? 'style="display:none"' : '' ?>>
+                <label class="mrri-form-label" for="structure">Structure rattachée</label>
+                <select name="structure" id="structure" class="mrri-form-control">
+                    <?php foreach ($structures as $s): ?>
+                        <option value="<?= (int) $s['id_struc'] ?>" <?= !empty($s['id_responsable']) ? 'disabled' : '' ?>>
+                            <?= htmlspecialchars($s['nom_struc']) ?><?= !empty($s['id_responsable']) ? ' — déjà un point focal' : '' ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(generer_token_csrf()) ?>">
+        </form>
+    </div>
+    <div class="mrri-modal-footer">
+        <button type="button" class="mrri-btn mrri-btn-outline" data-mrri-modal-close>Annuler</button>
+        <button type="submit" class="mrri-btn mrri-btn-primary" form="form-creer-compte">Créer le compte</button>
+    </div>
+</dialog>
 
 <script>
     let champStructure = document.getElementById('champ_structure');

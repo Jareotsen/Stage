@@ -145,7 +145,7 @@ require '../../includes/header.php';
     <h1>Actualités</h1>
     <p>Informations, annonces et publications officielles des structures sous tutelle du Ministère.</p>
 
-    <form class="act-recherche" action="actualite.php" method="get" role="search">
+    <form class="act-recherche" action="actualite.php" method="get" role="search" data-zone="recherche">
       <div class="acc-champ">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
         <label for="actualite-q" class="visually-hidden">Rechercher une actualité</label>
@@ -158,7 +158,7 @@ require '../../includes/header.php';
 </header>
 
 <main class="acc-section">
-  <div class="container">
+  <div class="container" data-zone="resultats">
 
     <?php if ($aLaUne): ?>
       <section class="act-une" aria-label="Actualité à la une">
@@ -192,7 +192,7 @@ require '../../includes/header.php';
         <form action="actualite.php" method="get" class="act-barre-source">
           <?php if ($recherche !== ''): ?><input type="hidden" name="q" value="<?= h($recherche) ?>"><?php endif; ?>
           <label>Source
-            <select name="s" onchange="this.form.submit()">
+            <select name="s" onchange="this.form.requestSubmit ? this.form.requestSubmit() : this.form.submit()">
               <option value="">Toutes les structures</option>
               <?php foreach ($sources as $source): ?>
                 <option value="<?= (int) $source['id_struc'] ?>" <?= $sourceFiltre === (int) $source['id_struc'] ? 'selected' : '' ?>><?= h($source['nom_struc']) ?></option>
@@ -216,7 +216,7 @@ require '../../includes/header.php';
       </div>
     <?php else: ?>
       <?php if ($actualites): ?>
-        <section class="act-grille" aria-label="Liste des actualités">
+        <section class="act-grille" aria-label="Liste des actualités" data-vues="actualites-publiques" data-vue="grille">
           <?php foreach ($actualites as $actualite): ?>
             <a href="actualite_detail.php?id=<?= (int) $actualite['id_actu'] ?>" class="acc-actu">
               <div class="acc-actu-media"><img src="<?= imageActualite($actualite) ?>" alt="" loading="lazy"></div>

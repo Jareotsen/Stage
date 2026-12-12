@@ -79,6 +79,8 @@ $consultations = $db->query(
 $token = generer_token_csrf();
 $titreFormulaire = 'Nouvelle consultation générale';
 $afficherPortee = true;
+// « Voir » ouvre le dossier de la consultation dans l'espace agent, pas la page publique
+$lienDetail = 'consultation.php?id=';
 $formulaireActif = true;
 
 require '../../includes/header_dashboard.php';

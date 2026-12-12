@@ -123,7 +123,7 @@ require '../../includes/header_dashboard.php';
                                                 <?= ['', 'janv', 'févr', 'mars', 'avr', 'mai', 'juin', 'juil', 'août', 'sept', 'oct', 'nov', 'déc'][(int) date('n', $t)] ?>
                                             </span>
                                             <span>
-                                                <strong><?= htmlspecialchars($e['titre']) ?></strong>
+                                                <a href="consultation.php?id=<?= (int) $e['id_consultation'] ?>" class="cx-lien-titre"><strong><?= htmlspecialchars($e['titre']) ?></strong></a>
                                                 <small><?= htmlspecialchars($e['sigle'] ?? 'Consultation générale') ?></small>
                                             </span>
                                         </li>
@@ -139,7 +139,7 @@ require '../../includes/header_dashboard.php';
                         </div>
                         <div class="mrri-panel-body">
                             <div class="cx-tuiles cx-tuiles-3">
-                                <a href="gerer_consultation.php" class="cx-tuile">
+                                <a href="gerer_consultation.php#modal-nouvelle-consultation" class="cx-tuile">
                                     <span class="cx-tuile-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z" fill="currentColor" fill-opacity=".16"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg></span>
                                     Nouvelle consultation
                                 </a>

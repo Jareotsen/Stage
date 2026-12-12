@@ -4,6 +4,7 @@ require_once '../../config/database.php';
 require_once '../../includes/flash.php';
 require_once '../../includes/csrf.php';
 require_once '../../includes/dates.php';
+require_once '../../includes/audit.php';
 is_authenticated();
 
 // Seul l'agent du ministère (rôle modérateur) accède à cette page
@@ -43,6 +44,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ]);
 
         if ($maj->rowCount() === 1) {
+            // Consultation concernée et extrait de la contribution (l'email du citoyen n'est pas copié)
+            $infoStmt = $db->prepare(
+                "SELECT co.titre, c.contenu FROM contributions c
+                 JOIN consultations co ON co.id_consultation = c.id_consultation
+                 WHERE c.id_contribution = :id"
+            );
+            $infoStmt->execute([':id' => $idContribution]);
+            $info = $infoStmt->fetch(PDO::FETCH_ASSOC) ?: [];
+            $extrait = trim(preg_replace('/\s+/u', ' ', (string) ($info['contenu'] ?? '')));
+            journaliser($db, $action === 'valider' ? 'moderation.validation' : 'moderation.rejet', [
+                'cible_type' => 'contribution', 'cible_id' => $idContribution,
+                'cible_libelle' => $info['titre'] ?? null,
+                'details' => ['Extrait' => mb_strlen($extrait) > 120 ? mb_substr($extrait, 0, 120) . '…' : $extrait],
+            ]);
             definir_flash($action === 'valider'
                 ? "Contribution validée : elle est maintenant visible du public."
                 : "Contribution rejetée.");
@@ -155,6 +170,8 @@ require '../../includes/header_dashboard.php';
                 </div>
             <?php endif; ?>
 
+            <?php if (!empty($contributions)): ?>
+            <div class="mod-liste" data-vues="moderation" data-vue="tableau">
             <?php foreach ($contributions as $c): ?>
                 <article class="mod-carte">
                     <div class="mod-meta">
@@ -182,6 +199,8 @@ require '../../includes/header_dashboard.php';
                     <?php endif; ?>
                 </article>
             <?php endforeach; ?>
+            </div>
+            <?php endif; ?>
 
         </section>
     </main>

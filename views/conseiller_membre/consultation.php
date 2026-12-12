@@ -202,6 +202,9 @@ require '../../includes/header_dashboard.php';
                     <div class="mrri-panel mb-4" id="documents">
                         <div class="mrri-panel-header">
                             <h2 class="mrri-panel-title">Documents de la consultation (<?= count($documents) ?>)</h2>
+                            <button type="button" class="mrri-btn mrri-btn-primary" data-mrri-modal="modal-partager-note">
+                                <i class="bi bi-plus-lg" aria-hidden="true"></i> Partager une note
+                            </button>
                         </div>
                         <div class="mrri-panel-body">
                             <?php if (empty($documents)): ?>
@@ -224,36 +227,46 @@ require '../../includes/header_dashboard.php';
                             <?php endif; ?>
                         </div>
                     </div>
-
-                    <div class="mrri-panel">
-                        <div class="mrri-panel-header">
-                            <h2 class="mrri-panel-title">Partager une note confidentielle</h2>
-                        </div>
-                        <div class="mrri-panel-body">
-                            <?php if (!empty($erreur)): ?>
-                                <div class="mrri-alert mrri-alert-danger"><?= echapper($erreur) ?></div>
-                            <?php endif; ?>
-                            <form action="" method="post" enctype="multipart/form-data">
-                                <input type="hidden" name="csrf_token" value="<?= echapper($token) ?>">
-                                <div class="mb-3">
-                                    <label for="nom_affichage" class="form-label">Titre</label>
-                                    <input type="text" id="nom_affichage" name="nom_affichage" class="form-control" maxlength="225" required
-                                           placeholder="Ex. : Synthèse pour la séance plénière" value="<?= echapper($titreSaisi) ?>">
-                                </div>
-                                <div class="mb-3">
-                                    <label for="document" class="form-label">Fichier</label>
-                                    <input type="file" id="document" name="document" class="form-control" accept=".pdf,.doc,.docx,.txt" required>
-                                    <div class="cm-aide">Visible uniquement par les conseillers membres et les agents du ministère.</div>
-                                </div>
-                                <button type="submit" class="mrri-btn mrri-btn-primary">Partager</button>
-                            </form>
-                        </div>
-                    </div>
                 </div>
             </div>
 
         </section>
     </main>
 </div>
+
+<dialog class="mrri-modal" id="modal-partager-note" aria-labelledby="modal-partager-note-titre"<?= (!empty($erreur)) ? ' data-ouvrir' : '' ?>>
+    <div class="mrri-modal-header">
+        <div>
+            <h2 class="mrri-modal-title" id="modal-partager-note-titre">Partager une note confidentielle</h2>
+            <p class="mrri-modal-subtitle">Visible uniquement par les conseillers membres et les agents du ministère.</p>
+        </div>
+        <button type="button" class="mrri-modal-close" data-mrri-modal-close aria-label="Fermer">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+    </div>
+    <div class="mrri-modal-body">
+        <?php if (!empty($erreur)): ?>
+            <div class="mrri-alert mrri-alert-danger"><?= echapper($erreur) ?></div>
+        <?php endif; ?>
+
+        <form id="form-partager-note" action="" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="csrf_token" value="<?= echapper($token) ?>">
+            <div class="mb-3">
+                <label for="nom_affichage" class="form-label">Titre</label>
+                <input type="text" id="nom_affichage" name="nom_affichage" class="form-control" maxlength="225" required
+                       placeholder="Ex. : Synthèse pour la séance plénière" value="<?= echapper($titreSaisi) ?>">
+            </div>
+            <div class="mb-3">
+                <label for="document" class="form-label">Fichier</label>
+                <input type="file" id="document" name="document" class="form-control" accept=".pdf,.doc,.docx,.txt" required>
+                <div class="cm-aide">Visible uniquement par les conseillers membres et les agents du ministère.</div>
+            </div>
+        </form>
+    </div>
+    <div class="mrri-modal-footer">
+        <button type="button" class="mrri-btn mrri-btn-outline" data-mrri-modal-close>Annuler</button>
+        <button type="submit" class="mrri-btn mrri-btn-primary" form="form-partager-note">Partager</button>
+    </div>
+</dialog>
 
 <?php require '../../includes/footer_dashboard.php'; ?>

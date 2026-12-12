@@ -4,6 +4,7 @@ require_once '../../includes/auth.php';
 require_once '../../includes/csrf.php';
 require_once '../../includes/verif_doc.php';
 require_once '../../includes/flash.php';
+require_once '../../includes/audit.php';
 is_authenticated();
 
 if ($_SESSION['role'] !== 'point_focal') {
@@ -66,6 +67,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $erreur === null) {
             
         }
     }
+
+    journaliser($db, 'actualite.creation', [
+        'cible_type' => 'actualite', 'cible_id' => $id_actualite, 'cible_libelle' => $titre,
+        'details' => array_filter([
+            'Structure' => $structures['nom_struc'],
+            'Photos refusées' => $photosRejetees ? count($photosRejetees) : null,
+        ]),
+    ]);
 
     $messageFlash = "Actualité publiée avec succès.";
     if (!empty($photosRejetees)) {

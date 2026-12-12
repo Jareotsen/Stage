@@ -73,8 +73,8 @@ if ($structure) {
 $accesRapides = [
     ['modifier_structure.php', 'Modifier la fiche', '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" fill="currentColor" fill-opacity=".16"/>'],
     ['ajouter_actualite.php', 'Publier une actualité', '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M10 6h8v4h-8z" fill="currentColor" fill-opacity=".16"/><path d="M18 14h-8"/>'],
-    ['upload.php', 'Ajouter un document', '<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5Z" fill="currentColor" fill-opacity=".16"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/>'],
-    ['mes_consultations.php', 'Nouvelle consultation', '<path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z" fill="currentColor" fill-opacity=".16"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>'],
+    ['mes_documents.php#modal-ajouter-document', 'Ajouter un document', '<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5Z" fill="currentColor" fill-opacity=".16"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/>'],
+    ['mes_consultations.php#modal-nouvelle-consultation', 'Nouvelle consultation', '<path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z" fill="currentColor" fill-opacity=".16"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>'],
     ['mes_actualites.php', 'Mes actualités', '<path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/>'],
     ['../public/fiche.php?id=' . (int) ($structure['id_struc'] ?? 0), 'Voir ma fiche publique', '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" fill="currentColor" fill-opacity=".16"/><circle cx="12" cy="12" r="3"/>'],
 ];
@@ -116,34 +116,34 @@ require '../../includes/header_dashboard.php';
             </div>
 
             <div class="mrri-stat-grid">
-                <div class="mrri-stat-card stat-vert">
+                <a href="mes_actualites.php" class="mrri-stat-card stat-vert" aria-label="Actualités publiées : <?= $nbActualites ?>. Voir mes actualités">
                     <div class="mrri-stat-icon">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8z" fill="currentColor" fill-opacity=".16"/></svg>
                     </div>
                     <div class="mrri-stat-label">Actualités publiées</div>
                     <div class="mrri-stat-value"><?= $nbActualites ?></div>
-                </div>
-                <div class="mrri-stat-card stat-bleu">
+                </a>
+                <a href="mes_documents.php" class="mrri-stat-card stat-bleu" aria-label="Documents partagés : <?= $nbDocuments ?>. Voir mes documents">
                     <div class="mrri-stat-icon">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2Z" fill="currentColor" fill-opacity=".16"/><path d="M20 7h-3a2 2 0 0 1-2-2V2"/><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8"/></svg>
                     </div>
                     <div class="mrri-stat-label">Documents partagés</div>
                     <div class="mrri-stat-value"><?= $nbDocuments ?></div>
-                </div>
-                <div class="mrri-stat-card stat-or">
+                </a>
+                <a href="mes_consultations.php" class="mrri-stat-card stat-or" aria-label="Consultations ouvertes : <?= $nbConsultOuvertes ?>. Voir mes consultations">
                     <div class="mrri-stat-icon">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z" fill="currentColor" fill-opacity=".16"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg>
                     </div>
                     <div class="mrri-stat-label">Consultations ouvertes</div>
                     <div class="mrri-stat-value"><?= $nbConsultOuvertes ?></div>
-                </div>
-                <div class="mrri-stat-card stat-nuit">
+                </a>
+                <a href="mes_consultations.php" class="mrri-stat-card stat-nuit" aria-label="Contributions reçues : <?= $nbContributions ?>. Voir les consultations et leurs contributions">
                     <div class="mrri-stat-icon">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="currentColor" fill-opacity=".16"/><path d="M8 9h8"/><path d="M8 13h5"/></svg>
                     </div>
                     <div class="mrri-stat-label">Contributions reçues</div>
                     <div class="mrri-stat-value"><?= $nbContributions ?></div>
-                </div>
+                </a>
             </div>
 
             <div class="row g-4">
@@ -188,7 +188,7 @@ require '../../includes/header_dashboard.php';
                                         <?php foreach ($dernieresConsultations as $c): ?>
                                             <?php $ouverte = consultationEstOuverte($c); ?>
                                             <tr>
-                                                <td><strong><?= htmlspecialchars($c['titre']) ?></strong></td>
+                                                <td><a href="consultation.php?id=<?= (int) $c['id_consultation'] ?>" class="cx-lien-titre"><strong><?= htmlspecialchars($c['titre']) ?></strong></a></td>
                                                 <td><span class="cg-badge theme"><?= libelleTheme($c['theme']) ?></span></td>
                                                 <td><span class="cg-badge <?= $ouverte ? 'ouverte' : 'fermee' ?>"><?= $ouverte ? 'Ouverte' : 'Fermée' ?></span></td>
                                                 <td><?= (int) $c['nb_contributions'] ?></td>

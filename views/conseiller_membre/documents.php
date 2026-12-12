@@ -165,55 +165,13 @@ require '../../includes/header_dashboard.php';
             </div>
 
             <div class="row g-4">
-                <div class="col-lg-4">
-                    <div class="mrri-panel">
-                        <div class="mrri-panel-header">
-                            <h2 class="mrri-panel-title">Partager un document</h2>
-                        </div>
-                        <div class="mrri-panel-body">
-                            <?php if (!empty($erreur)): ?>
-                                <div class="mrri-alert mrri-alert-danger"><?= echapper($erreur) ?></div>
-                            <?php endif; ?>
-
-                            <form action="" method="post" enctype="multipart/form-data">
-                                <input type="hidden" name="csrf_token" value="<?= echapper($token) ?>">
-                                <input type="hidden" name="action" value="televerser">
-
-                                <div class="mb-3">
-                                    <label for="nom_affichage" class="form-label">Titre du document</label>
-                                    <input type="text" id="nom_affichage" name="nom_affichage" class="form-control" maxlength="225" required
-                                           placeholder="Ex. : Ordre du jour de la séance" value="<?= echapper($saisie['nom_affichage']) ?>">
-                                </div>
-
-                                <div class="mb-3">
-                                    <label for="id_consultation" class="form-label">Consultation concernée (facultatif)</label>
-                                    <select id="id_consultation" name="id_consultation" class="form-select">
-                                        <option value="">— Aucune —</option>
-                                        <?php foreach ($toutesConsultations as $idC => $titreC): ?>
-                                            <option value="<?= (int) $idC ?>" <?= $saisie['id_consultation'] === (string) $idC ? 'selected' : '' ?>>
-                                                <?= echapper(mb_strimwidth($titreC, 0, 70, '…')) ?>
-                                            </option>
-                                        <?php endforeach; ?>
-                                    </select>
-                                </div>
-
-                                <div class="mb-3">
-                                    <label for="document" class="form-label">Fichier</label>
-                                    <input type="file" id="document" name="document" class="form-control" accept=".pdf,.doc,.docx,.txt" required>
-                                    <div class="cm-aide">PDF, Word ou texte. Document <strong>confidentiel</strong> : visible uniquement
-                                        par les conseillers membres et les agents du ministère.</div>
-                                </div>
-
-                                <button type="submit" class="mrri-btn mrri-btn-primary">Partager</button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-8">
-                    <div class="mrri-panel">
+                <div class="col-12">
+                    <div class="mrri-panel" data-zone="resultats">
                         <div class="mrri-panel-header">
                             <h2 class="mrri-panel-title">Bibliothèque (<?= count($documents) ?>)</h2>
+                            <button type="button" class="mrri-btn mrri-btn-primary" data-mrri-modal="modal-partager-document">
+                                <i class="bi bi-upload" aria-hidden="true"></i> Partager un document
+                            </button>
                         </div>
                         <div class="mrri-panel-body" style="overflow-x:auto;">
 
@@ -247,6 +205,7 @@ require '../../includes/header_dashboard.php';
                             <?php if (empty($documents)): ?>
                                 <p class="mrri-page-description">Aucun document ne correspond à ces critères.</p>
                             <?php else: ?>
+                                <div class="mrri-vues-liste" data-vues="documents-conseiller" data-vue="tableau">
                                 <table class="cm-table">
                                     <thead>
                                         <tr><th>Document</th><th>Visibilité</th><th>Rattachement</th><th>Ajouté</th><th>Actions</th></tr>
@@ -288,6 +247,7 @@ require '../../includes/header_dashboard.php';
                                         <?php endforeach; ?>
                                     </tbody>
                                 </table>
+                                </div>
                             <?php endif; ?>
                         </div>
                     </div>
@@ -297,5 +257,57 @@ require '../../includes/header_dashboard.php';
         </section>
     </main>
 </div>
+
+<dialog class="mrri-modal" id="modal-partager-document" aria-labelledby="modal-partager-document-titre"<?= (!empty($erreur)) ? ' data-ouvrir' : '' ?>>
+    <div class="mrri-modal-header">
+        <div>
+            <h2 class="mrri-modal-title" id="modal-partager-document-titre">Partager un document</h2>
+            <p class="mrri-modal-subtitle">Document confidentiel, réservé aux conseillers membres et aux agents du ministère.</p>
+        </div>
+        <button type="button" class="mrri-modal-close" data-mrri-modal-close aria-label="Fermer">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+    </div>
+    <div class="mrri-modal-body">
+        <?php if (!empty($erreur)): ?>
+            <div class="mrri-alert mrri-alert-danger"><?= echapper($erreur) ?></div>
+        <?php endif; ?>
+
+        <form id="form-partager-document" action="" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="csrf_token" value="<?= echapper($token) ?>">
+            <input type="hidden" name="action" value="televerser">
+
+            <div class="mb-3">
+                <label for="nom_affichage" class="form-label">Titre du document</label>
+                <input type="text" id="nom_affichage" name="nom_affichage" class="form-control" maxlength="225" required
+                       placeholder="Ex. : Ordre du jour de la séance" value="<?= echapper($saisie['nom_affichage']) ?>">
+            </div>
+
+            <div class="mb-3">
+                <label for="id_consultation" class="form-label">Consultation concernée (facultatif)</label>
+                <select id="id_consultation" name="id_consultation" class="form-select">
+                    <option value="">— Aucune —</option>
+                    <?php foreach ($toutesConsultations as $idC => $titreC): ?>
+                        <option value="<?= (int) $idC ?>" <?= $saisie['id_consultation'] === (string) $idC ? 'selected' : '' ?>>
+                            <?= echapper(mb_strimwidth($titreC, 0, 70, '…')) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="document" class="form-label">Fichier</label>
+                <input type="file" id="document" name="document" class="form-control" accept=".pdf,.doc,.docx,.txt" required>
+                <div class="cm-aide">PDF, Word ou texte. Document <strong>confidentiel</strong> : visible uniquement
+                    par les conseillers membres et les agents du ministère.</div>
+            </div>
+
+        </form>
+    </div>
+    <div class="mrri-modal-footer">
+        <button type="button" class="mrri-btn mrri-btn-outline" data-mrri-modal-close>Annuler</button>
+        <button type="submit" class="mrri-btn mrri-btn-primary" form="form-partager-document">Partager</button>
+    </div>
+</dialog>
 
 <?php require '../../includes/footer_dashboard.php'; ?>

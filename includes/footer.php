@@ -139,7 +139,7 @@
                     href="../public/connexion.php"
                     class="mrri-professional-link"
                 >
-                    <span class="mrri-lock-icon">🔒</span>
+                    <span class="mrri-lock-icon"></span>
                     Espace professionnel
                 </a>
 
@@ -496,6 +496,9 @@
 
 
 <script src="../../publique/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../../publique/js/vues.js?v=<?= (int) @filemtime(__DIR__ . '/../publique/js/vues.js') ?>"></script>
+<script src="../../publique/js/squelettes.js?v=<?= (int) @filemtime(__DIR__ . '/../publique/js/squelettes.js') ?>"></script>
+<script src="../../publique/js/zones.js?v=<?= (int) @filemtime(__DIR__ . '/../publique/js/zones.js') ?>"></script>
 <script>
   const toggle = document.getElementById('mrriMenuToggle');
   const nav = document.getElementById('mrriNav');

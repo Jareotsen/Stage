@@ -144,50 +144,19 @@ require __DIR__ . '/header_dashboard.php';
             </div>
 
             <div class="row g-4">
-                <div class="col-lg-4">
-                    <div class="mrri-panel">
-                        <div class="mrri-panel-header">
-                            <h2 class="mrri-panel-title">Ajouter un document</h2>
-                        </div>
-                        <div class="mrri-panel-body">
-                            <?php if (!empty($erreur)): ?>
-                                <div class="mrri-alert mrri-alert-danger"><?= echapper($erreur) ?></div>
-                            <?php endif; ?>
-
-                            <form action="" method="post" enctype="multipart/form-data">
-                                <input type="hidden" name="csrf_token" value="<?= echapper($token) ?>">
-                                <input type="hidden" name="action" value="televerser">
-
-                                <div class="mb-3">
-                                    <label for="nom_affichage" class="form-label">Titre du document</label>
-                                    <input type="text" id="nom_affichage" name="nom_affichage" class="form-control"
-                                           placeholder="Ex. : Projet de loi, note de présentation…"
-                                           maxlength="225" required value="<?= echapper($titreSaisi) ?>">
-                                </div>
-
-                                <div class="mb-3">
-                                    <label for="document" class="form-label">Fichier</label>
-                                    <input type="file" id="document" name="document" class="form-control"
-                                           accept=".pdf,.doc,.docx,.txt" required>
-                                    <div class="dc-aide">PDF, Word ou texte. Le document sera <strong>public</strong> :
-                                        tous les citoyens pourront le consulter et le télécharger.</div>
-                                </div>
-
-                                <button type="submit" class="mrri-btn mrri-btn-primary">Téléverser</button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-8">
+                <div class="col-12">
                     <div class="mrri-panel">
                         <div class="mrri-panel-header">
                             <h2 class="mrri-panel-title">Documents publiés (<?= count($documents) ?>)</h2>
+                            <button type="button" class="mrri-btn mrri-btn-primary" data-mrri-modal="modal-ajouter-document">
+                                <i class="bi bi-upload" aria-hidden="true"></i> Ajouter un document
+                            </button>
                         </div>
                         <div class="mrri-panel-body" style="overflow-x:auto;">
                             <?php if (empty($documents)): ?>
                                 <p class="mrri-page-description">Aucun document n'est encore joint à cette consultation.</p>
                             <?php else: ?>
+                                <div class="mrri-vues-liste" data-vues="documents-consultation" data-vue="tableau">
                                 <table class="dc-table">
                                     <thead>
                                         <tr><th>Document</th><th>Type</th><th>Ajouté le</th><th>Par</th><th>Actions</th></tr>
@@ -213,6 +182,7 @@ require __DIR__ . '/header_dashboard.php';
                                         <?php endforeach; ?>
                                     </tbody>
                                 </table>
+                                </div>
                             <?php endif; ?>
                         </div>
                     </div>
@@ -222,5 +192,47 @@ require __DIR__ . '/header_dashboard.php';
         </section>
     </main>
 </div>
+
+<dialog class="mrri-modal" id="modal-ajouter-document" aria-labelledby="modal-ajouter-document-titre"<?= (!empty($erreur)) ? ' data-ouvrir' : '' ?>>
+    <div class="mrri-modal-header">
+        <div>
+            <h2 class="mrri-modal-title" id="modal-ajouter-document-titre">Ajouter un document</h2>
+            <p class="mrri-modal-subtitle">Joignez un document public à cette consultation.</p>
+        </div>
+        <button type="button" class="mrri-modal-close" data-mrri-modal-close aria-label="Fermer">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+    </div>
+    <div class="mrri-modal-body">
+        <?php if (!empty($erreur)): ?>
+            <div class="mrri-alert mrri-alert-danger"><?= echapper($erreur) ?></div>
+        <?php endif; ?>
+
+        <form id="form-ajouter-document" action="" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="csrf_token" value="<?= echapper($token) ?>">
+            <input type="hidden" name="action" value="televerser">
+
+            <div class="mb-3">
+                <label for="nom_affichage" class="form-label">Titre du document</label>
+                <input type="text" id="nom_affichage" name="nom_affichage" class="form-control"
+                       placeholder="Ex. : Projet de loi, note de présentation…"
+                       maxlength="225" required value="<?= echapper($titreSaisi) ?>">
+            </div>
+
+            <div class="mb-3">
+                <label for="document" class="form-label">Fichier</label>
+                <input type="file" id="document" name="document" class="form-control"
+                       accept=".pdf,.doc,.docx,.txt" required>
+                <div class="dc-aide">PDF, Word ou texte. Le document sera <strong>public</strong> :
+                    tous les citoyens pourront le consulter et le télécharger.</div>
+            </div>
+
+        </form>
+    </div>
+    <div class="mrri-modal-footer">
+        <button type="button" class="mrri-btn mrri-btn-outline" data-mrri-modal-close>Annuler</button>
+        <button type="submit" class="mrri-btn mrri-btn-primary" form="form-ajouter-document">Téléverser</button>
+    </div>
+</dialog>
 
 <?php require __DIR__ . '/footer_dashboard.php'; ?>
