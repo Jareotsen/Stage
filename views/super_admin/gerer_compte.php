@@ -106,7 +106,7 @@ if (!verifier_token_csrf($_POST['csrf_token'] ?? null)) {
     header("Location: gerer_compte.php");
     exit();
 } elseif ($action === 'modifier') {
-        $nouveauRole = in_array($_POST['role'] ?? '', ['point_focal', 'agent_ministere', 'conseiller_membre'], true) ? $_POST['role'] : '';
+        $nouveauRole = in_array($_POST['role'] ?? '', ['point_focal', 'agent_ministere'], true) ? $_POST['role'] : '';
         if ($nouveauRole === '') {
             exit('Rôle invalide.');
         }
@@ -206,7 +206,6 @@ $comptes = $comptesStmt->fetchAll(PDO::FETCH_ASSOC);
 $badgesRoles = [
     'point_focal'       => ['bg-secondary-subtle text-secondary', 'Point focal'],
     'agent_ministere'   => ['bg-warning-subtle text-warning-emphasis', 'Agent du Ministère'],
-    'conseiller_membre' => ['bg-info-subtle text-info-emphasis', 'Conseiller Membre'],
 ];
 
 $structuresStmt = $db->query("SELECT id_struc, nom_struc FROM structure ORDER BY nom_struc");
@@ -324,7 +323,6 @@ require '../../includes/header_dashboard.php';
                         <select name="role" id="role-<?= $idCompte ?>" class="form-select form-select-sm" onchange="basculerStructure(<?= $idCompte ?>, this.value)">
                             <option value="point_focal" <?= $estPointFocal ? 'selected' : '' ?>>Point focal</option>
                             <option value="agent_ministere" <?= $compte['role'] === 'agent_ministere' ? 'selected' : '' ?>>Agent Ministère</option>
-                            <option value="conseiller_membre" <?= $compte['role'] === 'conseiller_membre' ? 'selected' : '' ?>>Conseiller Membre</option>
                         </select>
                         <select name="structure" id="structure-select-<?= $idCompte ?>" class="form-select form-select-sm"
                                 aria-label="Structure rattachée à <?= $nomCompte ?>" <?= $estPointFocal ? '' : 'hidden' ?>>
@@ -336,7 +334,9 @@ require '../../includes/header_dashboard.php';
                     </form>
 
                     <form action="" method="post" class="compte-bloc"
-                          onsubmit="return confirm(<?= htmlspecialchars(json_encode('Remplacer le mot de passe du compte « ' . $compte['username'] . ' » ?', JSON_UNESCAPED_UNICODE), ENT_QUOTES) ?>);">
+                          data-confirmer-titre="Réinitialiser le mot de passe ?"
+                          data-confirmer="<?= htmlspecialchars('Un mot de passe provisoire sera attribué au compte « ' . $compte['username'] . ' ». L\'utilisateur devra le changer à sa prochaine connexion.', ENT_QUOTES) ?>"
+                          data-confirmer-bouton="Réinitialiser">
                         <input type="hidden" name="action" value="mot_de_passe">
                         <input type="hidden" name="id" value="<?= $idCompte ?>">
                         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(generer_token_csrf()) ?>">
@@ -347,7 +347,7 @@ require '../../includes/header_dashboard.php';
                         <button type="submit" class="btn btn-outline-secondary btn-sm">Réinitialiser</button>
                     </form>
 
-                    <form action="" method="post" class="compte-suppr" onsubmit="return confirm('Supprimer définitivement ce compte ?');">
+                    <form action="" method="post" class="compte-suppr" data-confirmer-titre="Supprimer le compte ?" data-confirmer="Le compte sera supprimé définitivement. Les actions déjà enregistrées restent dans le journal d'audit." data-confirmer-bouton="Supprimer" data-confirmer-type="danger">
                         <input type="hidden" name="action" value="supprimer">
                         <input type="hidden" name="id" value="<?= $idCompte ?>">
                         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(generer_token_csrf()) ?>">

@@ -1,8 +1,7 @@
 <?php
 // Téléversement et suppression de documents, partagés par :
 //   - le point focal (documents de sa structure / de ses consultations),
-//   - l'agent du ministère (documents des consultations),
-//   - le conseiller membre (documents confidentiels de l'espace conseil).
+//   - l'agent du ministère (documents des consultations).
 // Le contrôle des droits reste à la charge de la page appelante.
 
 require_once __DIR__ . '/verif_doc.php';

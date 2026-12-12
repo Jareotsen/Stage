@@ -49,7 +49,7 @@ if (!verifier_token_csrf($_POST['csrf_token'] ?? null)) {
 
         $erreur = "Le mot de passe doit contenir au moins 8 caractères.";
 
-    } elseif (!in_array($role, ['point_focal', 'agent_ministere', 'conseiller_membre'], true)) {
+    } elseif (!in_array($role, ['point_focal', 'agent_ministere'], true)) {
 
         // Liste blanche : on ne peut pas créer de super administrateur depuis ce formulaire
         $erreur = "Rôle invalide.";
@@ -166,7 +166,6 @@ $nbCategories = (int) $db->query("SELECT COUNT(*) FROM categories")->fetchColumn
 $libellesRoles = [
     'point_focal' => ['Points focaux', 'vert'],
     'agent_ministere' => ['Agents du ministère', 'or'],
-    'conseiller_membre' => ['Conseillers membres', 'bleu'],
     'super_admin' => ['Super administrateurs', 'nuit'],
 ];
 $comptesParRole = array_fill_keys(array_keys($libellesRoles), 0);
@@ -308,7 +307,7 @@ require '../../includes/header_dashboard.php';
     <div class="mrri-modal-header">
         <div>
             <h2 class="mrri-modal-title" id="modal-creer-compte-titre">Créer un compte</h2>
-            <p class="mrri-modal-subtitle">Ajoutez un point focal, un agent du ministère ou un conseiller membre.</p>
+            <p class="mrri-modal-subtitle">Ajoutez un point focal ou un agent du ministère.</p>
         </div>
         <button type="button" class="mrri-modal-close" data-mrri-modal-close aria-label="Fermer">
             <i class="bi bi-x-lg" aria-hidden="true"></i>
@@ -339,7 +338,6 @@ require '../../includes/header_dashboard.php';
                 <select name="role" id="role" class="mrri-form-control">
                     <option value="point_focal" <?= $roleSaisi === 'point_focal' ? 'selected' : '' ?>>Point Focal</option>
                     <option value="agent_ministere" <?= $roleSaisi === 'agent_ministere' ? 'selected' : '' ?>>Agent Ministère</option>
-                    <option value="conseiller_membre" <?= $roleSaisi === 'conseiller_membre' ? 'selected' : '' ?>>Conseiller Membre</option>
                 </select>
             </div>
             <div class="mb-3" id="champ_structure" <?= $roleSaisi !== 'point_focal' ? 'style="display:none"' : '' ?>>

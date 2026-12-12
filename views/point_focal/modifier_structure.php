@@ -488,18 +488,29 @@ require '../../includes/header_dashboard.php';
         actualiser();
 
         formulaire.addEventListener('submit', function (evenement) {
-            if (!identiteModifiee()) {
+            // Deuxième passage, après « Modifier » dans la fenêtre : on laisse partir l'envoi
+            if (!identiteModifiee() || formulaire.dataset.identiteConfirmee === '1') {
+                delete formulaire.dataset.identiteConfirmee;
                 return;
             }
-            const message = 'Vous allez modifier l\'identité officielle de la structure.\n\n'
-                + 'Nom actuel : ' + nom.dataset.initial + '\n'
+            evenement.preventDefault();
+            const bouton = evenement.submitter;
+            const message = 'Nom actuel : ' + nom.dataset.initial + '\n'
                 + 'Nouveau nom : ' + nom.value.trim() + '\n\n'
                 + 'Sigle actuel : ' + (sigle.dataset.initial || '(aucun)') + '\n'
                 + 'Nouveau sigle : ' + (sigle.value.trim() || '(aucun)') + '\n\n'
-                + 'Ce changement sera visible sur tout le site. Confirmer ?';
-            if (!window.confirm(message)) {
-                evenement.preventDefault();
-            }
+                + 'Ce changement sera visible sur tout le site.';
+            mrriConfirmer({
+                titre: 'Modifier l\'identité officielle de la structure ?',
+                message: message,
+                bouton: 'Modifier',
+                type: 'danger'
+            }).then(function (ok) {
+                if (ok) {
+                    formulaire.dataset.identiteConfirmee = '1';
+                    formulaire.requestSubmit(bouton || undefined);
+                }
+            });
         });
     })();
     </script>

@@ -183,12 +183,17 @@ require '../../includes/header_dashboard.php';
                     <div class="mod-texte"><?= nl2br(htmlspecialchars($c['contenu'])) ?></div>
 
                     <?php if ($c['statut'] === 'en_attente'): ?>
-                        <form action="" method="post" class="mod-actions"
-                              onsubmit="return confirm('Confirmer cette décision ?');">
+                        <form action="" method="post" class="mod-actions">
                             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($token) ?>">
                             <input type="hidden" name="id_contribution" value="<?= (int) $c['id_contribution'] ?>">
-                            <button type="submit" name="action" value="valider" class="mod-btn valider">✓ Valider</button>
-                            <button type="submit" name="action" value="rejeter" class="mod-btn rejeter">✕ Rejeter</button>
+                            <button type="submit" name="action" value="valider" class="mod-btn valider"
+                                    data-confirmer-titre="Valider la contribution ?"
+                                    data-confirmer="Elle sera publiée sur la page de la consultation et pourra recevoir des votes."
+                                    data-confirmer-bouton="Valider">✓ Valider</button>
+                            <button type="submit" name="action" value="rejeter" class="mod-btn rejeter"
+                                    data-confirmer-titre="Rejeter la contribution ?"
+                                    data-confirmer="Elle ne sera pas publiée. Cette décision est définitive."
+                                    data-confirmer-bouton="Rejeter" data-confirmer-type="danger">✕ Rejeter</button>
                         </form>
                     <?php else: ?>
                         <div class="mod-trace">

@@ -108,7 +108,7 @@ require '../../includes/header_dashboard.php';
 
                             <form action="supprimer_actualites.php"
                                   method="post"
-                                  onsubmit="return confirm('Supprimer cette actualité ?');">
+                                  data-confirmer-titre="Supprimer l'actualité ?" data-confirmer="Elle sera retirée de la plateforme. Cette action est définitive." data-confirmer-bouton="Supprimer" data-confirmer-type="danger">
 
                                 <input type="hidden"
                                        name="id_actu"

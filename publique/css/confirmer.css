@@ -1,0 +1,166 @@
+/* =========================================================
+   FENÊTRE DE CONFIRMATION (remplace window.confirm du navigateur)
+   Utilisée par publique/js/confirmer.js, sur les pages publiques
+   comme dans l'espace professionnel : les couleurs ont une valeur
+   de secours si dashboard.css n'est pas chargé.
+   ========================================================= */
+
+.mrri-confirm {
+    --mc-vert: var(--cx-vert, #009A44);
+    --mc-vert-fonce: var(--cx-vert-fonce, #006B30);
+    --mc-vert-nuit: var(--cx-vert-nuit, #004A22);
+    --mc-vert-pale: var(--cx-vert-pale, #E6F4EC);
+    --mc-or: var(--cx-or, #D4AF37);
+    --mc-bleu: var(--cx-bleu-roi, #1B3FAE);
+    --mc-texte: var(--cx-texte, #172033);
+    --mc-gris: var(--cx-gris, #6A7489);
+    --mc-champ: var(--cx-champ, #DCD6C8);
+    --mc-rouge: #C0392B;
+    --mc-rouge-fonce: #962D22;
+    --mc-rouge-pale: #FCECEA;
+
+    width: min(440px, calc(100vw - 32px));
+    padding: 0;
+    border: 0;
+    border-radius: 18px;
+    background: #fff;
+    color: var(--mc-texte);
+    box-shadow: 0 24px 60px rgba(16, 24, 40, .22);
+    overflow: hidden;
+    font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+
+.mrri-confirm[open] {
+    animation: mrri-confirm-entree .18s ease-out;
+}
+
+.mrri-confirm::backdrop {
+    background: rgba(16, 24, 40, .38);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+/* Bande tricolore en haut, comme la barre supérieure de la plateforme */
+.mrri-confirm::before {
+    content: "";
+    display: block;
+    height: 4px;
+    background: linear-gradient(90deg, var(--mc-vert) 0 33.33%, var(--mc-or) 33.33% 66.66%, var(--mc-bleu) 66.66% 100%);
+}
+
+.mrri-confirm-corps {
+    display: flex;
+    gap: 16px;
+    padding: 24px 24px 8px;
+}
+
+.mrri-confirm-icone {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--mc-vert-pale);
+    color: var(--mc-vert-fonce);
+    font-size: 1.25rem;
+}
+
+.mrri-confirm-titre {
+    margin: 2px 0 6px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--mc-texte);
+}
+
+.mrri-confirm-message {
+    margin: 0;
+    font-size: .9rem;
+    line-height: 1.55;
+    color: var(--mc-gris);
+    white-space: pre-line;   /* les retours à la ligne du message sont conservés */
+    overflow-wrap: anywhere;
+}
+
+.mrri-confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 20px 24px 24px;
+}
+
+.mrri-confirm-btn {
+    min-width: 110px;
+    padding: 10px 18px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font: inherit;
+    font-size: .88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
+}
+
+.mrri-confirm-btn:focus-visible {
+    outline: 3px solid var(--mc-or);
+    outline-offset: 2px;
+}
+
+.mrri-confirm-annuler {
+    background: #fff;
+    border-color: var(--mc-champ);
+    color: var(--mc-texte);
+}
+
+.mrri-confirm-annuler:hover {
+    background: #F1F8F4;
+    border-color: var(--mc-vert);
+    color: var(--mc-vert-fonce);
+}
+
+.mrri-confirm-valider {
+    background: var(--mc-vert-fonce);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 107, 48, .18);
+}
+
+.mrri-confirm-valider:hover {
+    background: var(--mc-vert-nuit);
+    transform: translateY(-1px);
+}
+
+/* Variante « danger » : suppression, rejet, action définitive */
+.mrri-confirm.danger .mrri-confirm-icone {
+    background: var(--mc-rouge-pale);
+    color: var(--mc-rouge);
+}
+
+.mrri-confirm.danger .mrri-confirm-valider {
+    background: var(--mc-rouge);
+    box-shadow: 0 4px 12px rgba(192, 57, 43, .2);
+}
+
+.mrri-confirm.danger .mrri-confirm-valider:hover {
+    background: var(--mc-rouge-fonce);
+}
+
+/* La page ne défile pas derrière la fenêtre */
+body.mrri-confirm-ouverte {
+    overflow: hidden;
+}
+
+@keyframes mrri-confirm-entree {
+    from { opacity: 0; transform: translateY(10px) scale(.98); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mrri-confirm[open] { animation: none; }
+}
+
+@media (max-width: 480px) {
+    .mrri-confirm-corps { padding: 20px 18px 6px; gap: 12px; }
+    .mrri-confirm-actions { padding: 18px; }
+    .mrri-confirm-btn { flex: 1; min-width: 0; }
+}

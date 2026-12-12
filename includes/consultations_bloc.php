@@ -167,7 +167,7 @@
                                         <a class="cg-lien" href="documents_consultation.php?id=<?= (int) $c['id_consultation'] ?>">Documents (<?= (int) $c['nb_documents'] ?>)</a>
                                         <?php if ($ouverte): ?>
                                             <form action="" method="post" style="display:inline;"
-                                                  onsubmit="return confirm('Fermer cette consultation ? Plus aucune contribution ni vote ne sera possible.');">
+                                                  data-confirmer-titre="Fermer la consultation ?" data-confirmer="Plus aucune contribution ni aucun vote ne sera possible." data-confirmer-bouton="Fermer" data-confirmer-type="danger">
                                                 <input type="hidden" name="csrf_token" value="<?= echapper($token) ?>">
                                                 <input type="hidden" name="action" value="fermer">
                                                 <input type="hidden" name="id_consultation" value="<?= (int) $c['id_consultation'] ?>">

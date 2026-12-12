@@ -442,7 +442,7 @@ $afficherTexte = static function (?string $texte): string {
 
 $nbContributions = count($contributions);
 
-// Documents publics joints par le point focal ou le ministère (jamais les notes confidentielles des conseillers)
+// Documents publics joints par le point focal ou le ministère (jamais les documents confidentiels)
 $documentsConsultation = [];
 if ($consultation) {
     $docsStmt = $db->prepare(
@@ -965,7 +965,7 @@ require '../../includes/header.php';
                 </form>
                 <?php if ($emailConnu): ?>
                     <form action="" method="post" id="form-oublier-email" hidden data-sans-squelette
-                          onsubmit="return confirm('Ne plus mémoriser cette adresse email sur cet appareil ?');">
+                          data-confirmer-titre="Oublier votre adresse email ?" data-confirmer="Elle ne sera plus préremplie sur cet appareil." data-confirmer-bouton="Oublier">
                         <input type="hidden" name="csrf_token" value="<?= echapper($token) ?>">
                         <input type="hidden" name="action" value="oublier_email">
                     </form>

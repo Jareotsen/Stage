@@ -82,7 +82,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'super_admin'       => ['../super_admin/dashboard.php', 'espace d\'administration'],
             'point_focal'       => ['../point_focal/dashboard.php', 'espace point focal'],
             'agent_ministere'   => ['../agent_ministere/dashboard.php', 'espace agent du ministère'],
-            'conseiller_membre' => ['../conseiller_membre/dashboard.php', 'espace conseiller membre'],
         ];
         if ($_SESSION['doit_changer_mdp'] === 1) {
             [$redirection, $espace] = ['../compte/changer_mot_de_passe.php', 'changement du mot de passe'];
@@ -1180,7 +1179,7 @@ padding-right: 45px;
                     <i class="bi bi-people"></i>
 
                     <span>
-                        Agents, points focaux & Conseillers membres
+                        Agents du ministère & points focaux
                     </span>
 
                 </div>

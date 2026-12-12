@@ -43,9 +43,8 @@ function document_accessible(PDO $db, array $document) {
         return false;
     }
 
-    // Règle 1 : les agents du ministère et les conseillers membres (préparation
-    // des séances plénières) sont autorisés.
-    if ($role === 'agent_ministere' || $role === 'conseiller_membre') {
+    // Règle 1 : les agents du ministère sont autorisés.
+    if ($role === 'agent_ministere') {
         return true;
     }
 

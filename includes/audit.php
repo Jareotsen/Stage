@@ -71,7 +71,7 @@ const AUDIT_ROLES = [
     'super_admin'       => 'Super administrateur',
     'agent_ministere'   => 'Agent du ministère',
     'point_focal'       => 'Point focal',
-    'conseiller_membre' => 'Conseiller membre',
+    'conseiller_membre' => 'Conseiller membre (rôle supprimé)', // libellé gardé pour les anciennes entrées du journal
 ];
 
 /** Crée la table et ses protections si elles n'existent pas (même contenu que la migration). */

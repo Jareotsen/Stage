@@ -186,7 +186,7 @@ require '../../includes/header_dashboard.php';
                                             <a class="md-lien" href="../public/document.php?id=<?= (int) $d['id_document'] ?>">Voir</a>
                                             <a class="md-lien" href="../telecharger.php?id_document=<?= (int) $d['id_document'] ?>">Télécharger</a>
                                             <form action="" method="post" style="display:inline;"
-                                                  onsubmit="return confirm('Supprimer ce document ? Cette action est définitive.');">
+                                                  data-confirmer-titre="Supprimer le document ?" data-confirmer="Cette action est définitive." data-confirmer-bouton="Supprimer" data-confirmer-type="danger">
                                                 <input type="hidden" name="csrf_token" value="<?= echapper($token) ?>">
                                                 <input type="hidden" name="action" value="supprimer">
                                                 <input type="hidden" name="id_document" value="<?= (int) $d['id_document'] ?>">
@@ -247,7 +247,7 @@ require '../../includes/header_dashboard.php';
                     </label>
                     <label>
                         <input type="radio" name="visibility" value="prive" <?= $saisie['visibilite'] === 'prive' ? 'checked' : '' ?>>
-                        <span>Confidentiel<small>Réservé à votre structure, aux agents du ministère et aux conseillers membres.</small></span>
+                        <span>Confidentiel<small>Réservé à votre structure et aux agents du ministère.</small></span>
                     </label>
                 </div>
             </fieldset>

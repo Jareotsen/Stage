@@ -67,7 +67,7 @@ if (televersement_trop_volumineux()) {
         $document = document_charger($db, $_POST['id_document'] ?? null);
 
         // Uniquement un document public de CETTE consultation
-        // (jamais une note confidentielle des conseillers membres)
+        // (jamais un document confidentiel)
         if ($document
             && (int) $document['id_consultation'] === $idConsultation
             && (int) $document['est_public'] === 1) {
@@ -171,7 +171,7 @@ require __DIR__ . '/header_dashboard.php';
                                                 <td style="white-space:nowrap;">
                                                     <a class="dc-lien" href="../public/document.php?id=<?= (int) $d['id_document'] ?>">Voir</a>
                                                     <form action="" method="post" style="display:inline;"
-                                                          onsubmit="return confirm('Supprimer ce document ? Les citoyens ne pourront plus le télécharger.');">
+                                                          data-confirmer-titre="Supprimer le document ?" data-confirmer="Les citoyens ne pourront plus le télécharger." data-confirmer-bouton="Supprimer" data-confirmer-type="danger">
                                                         <input type="hidden" name="csrf_token" value="<?= echapper($token) ?>">
                                                         <input type="hidden" name="action" value="supprimer">
                                                         <input type="hidden" name="id_document" value="<?= (int) $d['id_document'] ?>">

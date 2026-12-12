@@ -19,6 +19,7 @@ $versionCss = static fn(string $fichier): int => (int) @filemtime(__DIR__ . '/..
 <?php if (basename($_SERVER['SCRIPT_NAME'] ?? '') === 'localisation.php'): ?>
 <link href="../../publique/vendor/leaflet/leaflet.css" rel="stylesheet">
 <?php endif; ?>
+<link href="../../publique/css/confirmer.css?v=<?= (int) @filemtime(__DIR__ . '/../publique/css/confirmer.css') ?>" rel="stylesheet">
 </head>
 <body>
 <?php
@@ -30,7 +31,6 @@ if (isset($_SESSION['role'])) {
         case 'super_admin': $lienDashboard = '../super_admin/dashboard.php'; break;
         case 'point_focal': $lienDashboard = '../point_focal/dashboard.php'; break;
         case 'agent_ministere': $lienDashboard = '../agent_ministere/dashboard.php'; break;
-        case 'conseiller_membre': $lienDashboard = '../conseiller_membre/dashboard.php'; break;
     }
 }
 

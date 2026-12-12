@@ -202,7 +202,7 @@ $afficherCategorie = static function (array $cat, array $structures, bool $estSo
                         aria-expanded="false" aria-controls="renommer-<?= $id ?>" title="Renommer">
                     <i class="bi bi-pencil" aria-hidden="true"></i><span class="visually-hidden">Renommer « <?= htmlspecialchars($cat['nom_cat']) ?> »</span>
                 </button>
-                <form action="" method="post" onsubmit="return confirm('Supprimer cette catégorie ?');">
+                <form action="" method="post" data-confirmer-titre="Supprimer la catégorie ?" data-confirmer="Cette action est définitive." data-confirmer-bouton="Supprimer" data-confirmer-type="danger">
                     <input type="hidden" name="action" value="supprimer">
                     <input type="hidden" name="id_cat" value="<?= $id ?>">
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($jeton) ?>">

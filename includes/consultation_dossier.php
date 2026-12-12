@@ -235,7 +235,7 @@ require __DIR__ . '/header_dashboard.php';
                     </a>
                     <?php if ($ouverte): ?>
                         <form action="" method="post"
-                              onsubmit="return confirm('Fermer cette consultation ? Plus aucune contribution ni vote ne sera possible.');">
+                              data-confirmer-titre="Fermer la consultation ?" data-confirmer="Plus aucune contribution ni aucun vote ne sera possible." data-confirmer-bouton="Fermer" data-confirmer-type="danger">
                             <input type="hidden" name="csrf_token" value="<?= echapper($token) ?>">
                             <input type="hidden" name="action" value="fermer">
                             <button type="submit" class="pc-btn-fermer">Fermer la consultation</button>
