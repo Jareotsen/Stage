@@ -235,9 +235,9 @@ $afficherCategorie = static function (array $cat, array $structures, bool $estSo
                             <i class="bi <?= $aPf ? 'bi-person-check' : 'bi-person-dash' ?>" aria-hidden="true"></i>
                             <?= $aPf ? htmlspecialchars($s['point_focal']) : 'Aucun point focal' ?>
                         </span>
-                        <a class="sc-fiche" href="../public/fiche.php?id=<?= (int) $s['id_struc'] ?>" target="_blank" rel="noopener"
-                           aria-label="Voir la fiche publique de <?= htmlspecialchars($s['nom_struc']) ?> (nouvel onglet)">
-                            Fiche <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                        <a class="sc-fiche" href="structure.php?id=<?= (int) $s['id_struc'] ?>"
+                           aria-label="Voir la fiche interne de <?= htmlspecialchars($s['nom_struc']) ?>">
+                            Fiche <i class="bi bi-arrow-right" aria-hidden="true"></i>
                         </a>
                     </li>
                 <?php endforeach; ?>

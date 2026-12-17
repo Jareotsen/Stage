@@ -185,7 +185,7 @@ require '../../includes/header_dashboard.php';
                                         <p class="mrri-page-description">
                                             <?= htmlspecialchars($s['adresse'] ?? 'Adresse non renseignée') ?>
                                         </p>
-                                        <a href="../public/fiche.php?id=<?= $s['id_struc'] ?>" class="mrri-btn mrri-btn-outline mt-2">
+                                        <a href="structure.php?id=<?= (int) $s['id_struc'] ?>" class="mrri-btn mrri-btn-outline mt-2">
                                             Voir la fiche
                                         </a>
                                     </div>
