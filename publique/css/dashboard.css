@@ -1871,6 +1871,57 @@ a.mrri-panel .mrri-page-description {
     color: var(--cx-gris);
 }
 
+/* Journal en cartes : libellé au-dessus du contenu, texte aligné à gauche
+   (côte à côte, les cellules à plusieurs lignes étaient écrasées) */
+.mrri-vues-table[data-vue="grille"] .aud-table td:not(:first-child) {
+    display: block;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.mrri-vues-table[data-vue="grille"] .aud-table td:not(:first-child)::before {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.mrri-vues-table[data-vue="grille"] .aud-table .aud-action {
+    margin-top: 6px;
+}
+
+.mrri-vues-table[data-vue="grille"] .aud-table .aud-details ul {
+    max-width: none;
+}
+
+.mrri-vues-table[data-vue="grille"] .aud-table .aud-details li {
+    padding-left: 10px;
+    position: relative;
+}
+
+.mrri-vues-table[data-vue="grille"] .aud-table .aud-details li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .55em;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--cx-gris);
+}
+
+/* Adresse IP : sur une ligne, en pied de carte */
+.mrri-vues-table[data-vue="grille"] .aud-table td.aud-ip {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 10px !important;
+    border-top: 1px solid #F1EDE3 !important;
+}
+
+.mrri-vues-table[data-vue="grille"] .aud-table td.aud-ip::before {
+    margin-bottom: 0;
+}
+
 /* Couleur de chaque type d'action */
 .st-badge.aud-cat-bleu { background: #E8EDFA; color: var(--cx-bleu-roi); }
 .st-badge.aud-cat-vert { background: var(--cx-vert-pale); color: var(--cx-vert-fonce); }
