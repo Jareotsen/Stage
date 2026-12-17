@@ -7,7 +7,7 @@ use PHPMailer\PHPMailer\PHPMailer;
 // Désactivée en attendant la validation du projet : contributions et votes sont
 // enregistrés directement. Pour l'activer : configurer le SMTP (config/mail.local.php)
 // puis passer cette constante à true.
-const VERIFICATION_EMAIL_CITOYEN = false;
+const VERIFICATION_EMAIL_CITOYEN = true;
 
 // Configuration SMTP : config/mail.local.php (non versionné, voir config/mail.local.example.php).
 // Les variables d'environnement MRRI_SMTP_* sont prioritaires (utile en production).
@@ -97,10 +97,53 @@ function envoyer_code_citoyen(string $adresse, string $code): void
         $mail->CharSet = 'UTF-8';
         $mail->setFrom($config['from'], $config['from_name']);
         $mail->addAddress($adresse);
-        $mail->Subject = 'Code de vérification de votre adresse email';
-        $mail->isHTML(false);
-        $mail->Body = "Votre code de vérification est : {$code}\n\n"
-            . "Il expire dans 10 minutes. Si vous n'avez pas demandé ce code, ignorez ce message.";
+        // 1) Objet : clair, avec le nom de la plateforme
+        $mail->Subject = 'Votre code de vérification – Consultations citoyennes MRRI';
+
+        // 2) Le code est protégé avant d'être inséré dans du HTML
+        $codeHtml = htmlspecialchars($code, ENT_QUOTES, 'UTF-8');
+
+        // 3) Version HTML (styles écrits directement dans les balises)
+        $mail->isHTML(true);
+        $mail->Body = <<<HTML
+<!DOCTYPE html>
+<html lang="fr">
+<body style="margin:0;padding:0;background:#f4f6f8;font-family:Arial,Helvetica,sans-serif;color:#1f2937;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f8;padding:24px 0;">
+    <tr><td align="center">
+      <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:8px;padding:32px;">
+        <tr><td>
+          <h1 style="font-size:20px;margin:0 0 16px;">Consultations citoyennes MRRI</h1>
+          <p style="font-size:15px;line-height:1.5;margin:0 0 16px;">Bonjour,</p>
+          <p style="font-size:15px;line-height:1.5;margin:0 0 16px;">
+            Vous avez demandé à participer à une consultation citoyenne.
+            Pour confirmer votre adresse email, saisissez le code ci-dessous sur la plateforme :
+          </p>
+          <p style="text-align:center;margin:24px 0;">
+            <span style="display:inline-block;font-size:28px;font-weight:bold;letter-spacing:6px;padding:12px 24px;background:#eef2ff;border-radius:6px;">{$codeHtml}</span>
+          </p>
+          <p style="font-size:14px;line-height:1.5;margin:0 0 16px;">Ce code est valable <strong>10 minutes</strong>.</p>
+          <p style="font-size:13px;line-height:1.5;color:#6b7280;margin:24px 0 0;">
+            Si vous n'êtes pas à l'origine de cette demande, ignorez simplement ce message :
+            aucune participation ne sera enregistrée.<br>
+            Ne communiquez jamais ce code à une autre personne.
+          </p>
+        </td></tr>
+      </table>
+      <p style="font-size:12px;color:#9ca3af;margin:16px 0 0;">Message automatique, merci de ne pas y répondre.</p>
+    </td></tr>
+  </table>
+</body>
+</html>
+HTML;
+
+        // 4) Version texte : affichée si la messagerie ne lit pas le HTML
+        $mail->AltBody = "Consultations citoyennes MRRI\n\n"
+            . "Bonjour,\n\n"
+            . "Pour confirmer votre adresse email, saisissez ce code sur la plateforme : {$code}\n\n"
+            . "Ce code est valable 10 minutes.\n\n"
+            . "Si vous n'êtes pas à l'origine de cette demande, ignorez ce message.\n"
+            . "Ne communiquez jamais ce code à une autre personne.";
         $mail->send();
     } catch (MailException $e) {
         error_log('Envoi du code de vérification citoyen : ' . $mail->ErrorInfo);
