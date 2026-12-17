@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1600" width="1900" height="1600" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#475467"/></marker></defs>
+<rect width="1900" height="1600" fill="#fff"/>
+<text x="950" y="34" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="20" font-weight="700" fill="#172033">MLD — Plateforme de consultation des structures sous tutelle (MRRI)</text>
+<rect x="24" y="1010" width="534" height="250" rx="8" fill="#F9FAFB" stroke="#98A2B3" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="36" y="1028" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#667085">Tables techniques (sans clé étrangère)</text>
+<path d="M1790,1290 L1872,1290 L1872,100 L1790,100" fill="none" stroke="#475467" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<text transform="rotate(-90 1872 660)" x="1872" y="664" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round">id_utilisateur (logique)</text><text transform="rotate(-90 1872 660)" x="1872" y="664" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#667085">id_utilisateur (logique)</text>
+<path d="M270,168 C330,168 330,118 270,118" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="336" y="148" text-anchor="start" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round">parent_id</text><text x="336" y="148" text-anchor="start" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#1B3FAE">parent_id</text>
+<path d="M560,250 L270,150" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="418.3" y="194.5" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round">id_cat</text><text x="418.3" y="194.5" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#1B3FAE">id_cat</text>
+<path d="M790,240 L1560,140" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="1176.3" y="203.9" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round">id_responsable</text><text x="1176.3" y="203.9" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#1B3FAE">id_responsable</text>
+<path d="M270,420 L560,420" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="415" y="434" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round">id_structure</text><text x="415" y="434" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#1B3FAE">id_structure</text>
+<path d="M270,600 L560,580" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="415.7" y="604" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round">id_structure</text><text x="415.7" y="604" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#1B3FAE">id_structure</text>
+<path d="M155,800 L155,688" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="165" y="748" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round">id_actualites</text><text x="165" y="748" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#1B3FAE">id_actualites</text>
+<path d="M675,880 L675,668" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="685" y="778" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round">id_structure</text><text x="685" y="778" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#1B3FAE">id_structure</text>
+<path d="M790,960 L1080,440" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="943.7" y="708.9" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round">id_consultation</text><text x="943.7" y="708.9" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#1B3FAE">id_consultation</text>
+<path d="M675,1088 L675,1150 L1850,1150 L1850,160 L1790,160" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="1820" y="154" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round">id_auteur</text><text x="1820" y="154" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#1B3FAE">id_auteur</text>
+<path d="M1080,300 L790,300" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="935" y="294" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round">id_structure</text><text x="935" y="294" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#1B3FAE">id_structure</text>
+<path d="M1310,300 L1560,190" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="1439" y="258.2" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round">id_createur</text><text x="1439" y="258.2" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#1B3FAE">id_createur</text>
+<path d="M1195,600 L1195,458" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="1205" y="533" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round">id_consultation</text><text x="1205" y="533" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#1B3FAE">id_consultation</text>
+<path d="M1310,650 L1630,228" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="1478.1" y="438.9" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round">id_moderateur</text><text x="1478.1" y="438.9" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#1B3FAE">id_moderateur</text>
+<path d="M1195,900 L1195,808" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="1205" y="858" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round">id_contribution</text><text x="1205" y="858" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#1B3FAE">id_contribution</text>
+<path d="M1310,640 L1560,780" fill="none" stroke="#475467" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<text x="1439.9" y="705.3" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round">email_contributeur (logique)</text><text x="1439.9" y="705.3" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#667085">email_contributeur (logique)</text>
+<path d="M1310,940 L1640,908" fill="none" stroke="#475467" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<text x="1476.2" y="939.9" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round">email_votant (logique)</text><text x="1476.2" y="939.9" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#667085">email_votant (logique)</text>
+<rect x="40" y="80" width="230" height="108" rx="5" fill="#fff" stroke="#1B3FAE" stroke-width="2"/>
+<path d="M40,110 L40,85 Q40,80 45,80 L265,80 Q270,80 270,85 L270,110 Z" fill="#1B3FAE"/>
+<text x="155" y="100" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">CATEGORIES</text>
+<text x="54" y="128" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="700" fill="#172033">id_cat</text>
+<line x1="54" y1="131" x2="97.2" y2="131" stroke="#172033" stroke-width="1.4"/>
+<line x1="40" y1="136" x2="270" y2="136" stroke="#1B3FAE" stroke-width="1"/>
+<text x="54" y="154" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">nom_cat</text>
+<text x="54" y="174" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#1B3FAE">#parent_id</text>
+<rect x="40" y="330" width="230" height="128" rx="5" fill="#fff" stroke="#1B3FAE" stroke-width="2"/>
+<path d="M40,360 L40,335 Q40,330 45,330 L265,330 Q270,330 270,335 L270,360 Z" fill="#1B3FAE"/>
+<text x="155" y="350" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">STRUCTURE_PHOTOS</text>
+<text x="54" y="378" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="700" fill="#172033">id_photos</text>
+<line x1="54" y1="381" x2="118.8" y2="381" stroke="#172033" stroke-width="1.4"/>
+<line x1="40" y1="386" x2="270" y2="386" stroke="#1B3FAE" stroke-width="1"/>
+<text x="54" y="404" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">photos_url</text>
+<text x="54" y="424" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">position</text>
+<text x="54" y="444" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#1B3FAE">#id_structure</text>
+<rect x="40" y="540" width="230" height="148" rx="5" fill="#fff" stroke="#1B3FAE" stroke-width="2"/>
+<path d="M40,570 L40,545 Q40,540 45,540 L265,540 Q270,540 270,545 L270,570 Z" fill="#1B3FAE"/>
+<text x="155" y="560" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">ACTUALITES</text>
+<text x="54" y="588" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="700" fill="#172033">id_actu</text>
+<line x1="54" y1="591" x2="104.4" y2="591" stroke="#172033" stroke-width="1.4"/>
+<line x1="40" y1="596" x2="270" y2="596" stroke="#1B3FAE" stroke-width="1"/>
+<text x="54" y="614" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">titre</text>
+<text x="54" y="634" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">contenu</text>
+<text x="54" y="654" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">date_publication</text>
+<text x="54" y="674" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#1B3FAE">#id_structure</text>
+<rect x="40" y="800" width="230" height="128" rx="5" fill="#fff" stroke="#1B3FAE" stroke-width="2"/>
+<path d="M40,830 L40,805 Q40,800 45,800 L265,800 Q270,800 270,805 L270,830 Z" fill="#1B3FAE"/>
+<text x="155" y="820" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">ACTUALITES_PHOTOS</text>
+<text x="54" y="848" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="700" fill="#172033">id_actulites_photos</text>
+<line x1="54" y1="851" x2="190.8" y2="851" stroke="#172033" stroke-width="1.4"/>
+<line x1="40" y1="856" x2="270" y2="856" stroke="#1B3FAE" stroke-width="1"/>
+<text x="54" y="874" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">photos_actu_url</text>
+<text x="54" y="894" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">position</text>
+<text x="54" y="914" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#1B3FAE">#id_actualites</text>
+<rect x="560" y="220" width="230" height="448" rx="5" fill="#fff" stroke="#1B3FAE" stroke-width="2"/>
+<path d="M560,250 L560,225 Q560,220 565,220 L785,220 Q790,220 790,225 L790,250 Z" fill="#1B3FAE"/>
+<text x="675" y="240" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">STRUCTURE</text>
+<text x="574" y="268" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="700" fill="#172033">id_struc</text>
+<line x1="574" y1="271" x2="631.6" y2="271" stroke="#172033" stroke-width="1.4"/>
+<line x1="560" y1="276" x2="790" y2="276" stroke="#1B3FAE" stroke-width="1"/>
+<text x="574" y="294" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">nom_struc</text>
+<text x="574" y="314" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">sigle</text>
+<text x="574" y="334" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">adresse</text>
+<text x="574" y="354" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">telephone</text>
+<text x="574" y="374" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">email</text>
+<text x="574" y="394" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">site_web</text>
+<text x="574" y="414" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">mission</text>
+<text x="574" y="434" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">historique</text>
+<text x="574" y="454" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">composition</text>
+<text x="574" y="474" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">date_creation</text>
+<text x="574" y="494" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">texte_fondateur</text>
+<text x="574" y="514" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">directeur_general</text>
+<text x="574" y="534" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">fonction_dirigeant</text>
+<text x="574" y="554" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">dirigeant_depuis</text>
+<text x="574" y="574" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">photo_dirigeant</text>
+<text x="574" y="594" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">latitude</text>
+<text x="574" y="614" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">longitude</text>
+<text x="574" y="634" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#1B3FAE">#id_cat</text>
+<text x="574" y="654" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#1B3FAE">#id_responsable</text>
+<rect x="560" y="880" width="230" height="208" rx="5" fill="#fff" stroke="#C9972C" stroke-width="2"/>
+<path d="M560,910 L560,885 Q560,880 565,880 L785,880 Q790,880 790,885 L790,910 Z" fill="#C9972C"/>
+<text x="675" y="900" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">DOCUMENTS</text>
+<text x="574" y="928" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="700" fill="#172033">id_document</text>
+<line x1="574" y1="931" x2="653.2" y2="931" stroke="#172033" stroke-width="1.4"/>
+<line x1="560" y1="936" x2="790" y2="936" stroke="#C9972C" stroke-width="1"/>
+<text x="574" y="954" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">nom_affichage</text>
+<text x="574" y="974" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">doc_url</text>
+<text x="574" y="994" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">est_public</text>
+<text x="574" y="1014" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">date_ajout</text>
+<text x="574" y="1034" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#1B3FAE">#id_structure</text>
+<text x="574" y="1054" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#1B3FAE">#id_consultation</text>
+<text x="574" y="1074" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#1B3FAE">#id_auteur</text>
+<rect x="1080" y="230" width="230" height="228" rx="5" fill="#fff" stroke="#0E7490" stroke-width="2"/>
+<path d="M1080,260 L1080,235 Q1080,230 1085,230 L1305,230 Q1310,230 1310,235 L1310,260 Z" fill="#0E7490"/>
+<text x="1195" y="250" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">CONSULTATIONS</text>
+<text x="1094" y="278" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="700" fill="#172033">id_consultation</text>
+<line x1="1094" y1="281" x2="1202" y2="281" stroke="#172033" stroke-width="1.4"/>
+<line x1="1080" y1="286" x2="1310" y2="286" stroke="#0E7490" stroke-width="1"/>
+<text x="1094" y="304" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">titre</text>
+<text x="1094" y="324" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">contenu</text>
+<text x="1094" y="344" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">theme</text>
+<text x="1094" y="364" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">date_ouverture</text>
+<text x="1094" y="384" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">date_fermeture</text>
+<text x="1094" y="404" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">statut</text>
+<text x="1094" y="424" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#1B3FAE">#id_structure</text>
+<text x="1094" y="444" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#1B3FAE">#id_createur</text>
+<rect x="1080" y="600" width="230" height="208" rx="5" fill="#fff" stroke="#0E7490" stroke-width="2"/>
+<path d="M1080,630 L1080,605 Q1080,600 1085,600 L1305,600 Q1310,600 1310,605 L1310,630 Z" fill="#0E7490"/>
+<text x="1195" y="620" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">CONTRIBUTIONS</text>
+<text x="1094" y="648" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="700" fill="#172033">id_contribution</text>
+<line x1="1094" y1="651" x2="1202" y2="651" stroke="#172033" stroke-width="1.4"/>
+<line x1="1080" y1="656" x2="1310" y2="656" stroke="#0E7490" stroke-width="1"/>
+<text x="1094" y="674" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">email_contributeur</text>
+<text x="1094" y="694" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">contenu</text>
+<text x="1094" y="714" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">statut</text>
+<text x="1094" y="734" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">date_contribution</text>
+<text x="1094" y="754" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">date_moderation</text>
+<text x="1094" y="774" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#1B3FAE">#id_consultation</text>
+<text x="1094" y="794" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#1B3FAE">#id_moderateur</text>
+<rect x="1080" y="900" width="230" height="148" rx="5" fill="#fff" stroke="#0E7490" stroke-width="2"/>
+<path d="M1080,930 L1080,905 Q1080,900 1085,900 L1305,900 Q1310,900 1310,905 L1310,930 Z" fill="#0E7490"/>
+<text x="1195" y="920" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">VOTES</text>
+<text x="1094" y="948" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="700" fill="#172033">id_vote</text>
+<line x1="1094" y1="951" x2="1144.4" y2="951" stroke="#172033" stroke-width="1.4"/>
+<line x1="1080" y1="956" x2="1310" y2="956" stroke="#0E7490" stroke-width="1"/>
+<text x="1094" y="974" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">email_votant</text>
+<text x="1094" y="994" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">valeur_vote</text>
+<text x="1094" y="1014" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">date_vote</text>
+<text x="1094" y="1034" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#1B3FAE">#id_contribution</text>
+<rect x="1560" y="80" width="230" height="148" rx="5" fill="#fff" stroke="#0F8A4B" stroke-width="2"/>
+<path d="M1560,110 L1560,85 Q1560,80 1565,80 L1785,80 Q1790,80 1790,85 L1790,110 Z" fill="#0F8A4B"/>
+<text x="1675" y="100" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">UTILISATEURS</text>
+<text x="1574" y="128" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="700" fill="#172033">id</text>
+<line x1="1574" y1="131" x2="1588.4" y2="131" stroke="#172033" stroke-width="1.4"/>
+<line x1="1560" y1="136" x2="1790" y2="136" stroke="#0F8A4B" stroke-width="1"/>
+<text x="1574" y="154" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">username</text>
+<text x="1574" y="174" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">password</text>
+<text x="1574" y="194" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">role</text>
+<text x="1574" y="214" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">doit_changer_mdp</text>
+<rect x="1560" y="740" width="230" height="168" rx="5" fill="#fff" stroke="#0E7490" stroke-width="2"/>
+<path d="M1560,770 L1560,745 Q1560,740 1565,740 L1785,740 Q1790,740 1790,745 L1790,770 Z" fill="#0E7490"/>
+<text x="1675" y="760" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">CITOYENS</text>
+<text x="1574" y="788" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="700" fill="#172033">email</text>
+<line x1="1574" y1="791" x2="1610" y2="791" stroke="#172033" stroke-width="1.4"/>
+<line x1="1560" y1="796" x2="1790" y2="796" stroke="#0E7490" stroke-width="1"/>
+<text x="1574" y="814" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">genre</text>
+<text x="1574" y="834" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">tranche_age</text>
+<text x="1574" y="854" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">secteur_activite</text>
+<text x="1574" y="874" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">consentement_statistiques_le</text>
+<text x="1574" y="894" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">email_verifie_le</text>
+<rect x="40" y="1040" width="230" height="128" rx="5" fill="#fff" stroke="#667085" stroke-width="2"/>
+<path d="M40,1070 L40,1045 Q40,1040 45,1040 L265,1040 Q270,1040 270,1045 L270,1070 Z" fill="#667085"/>
+<text x="155" y="1060" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">TENTATIVES_CONNEXION</text>
+<text x="54" y="1088" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="700" fill="#172033">id</text>
+<line x1="54" y1="1091" x2="68.4" y2="1091" stroke="#172033" stroke-width="1.4"/>
+<line x1="40" y1="1096" x2="270" y2="1096" stroke="#667085" stroke-width="1"/>
+<text x="54" y="1114" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">ip</text>
+<text x="54" y="1134" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">username</text>
+<text x="54" y="1154" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">tente_le</text>
+<rect x="300" y="1040" width="230" height="208" rx="5" fill="#fff" stroke="#667085" stroke-width="2"/>
+<path d="M300,1070 L300,1045 Q300,1040 305,1040 L525,1040 Q530,1040 530,1045 L530,1070 Z" fill="#667085"/>
+<text x="415" y="1060" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">VERIFICATIONS_CITOYENS</text>
+<text x="314" y="1088" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="700" fill="#172033">email</text>
+<line x1="314" y1="1091" x2="350" y2="1091" stroke="#172033" stroke-width="1.4"/>
+<line x1="300" y1="1096" x2="530" y2="1096" stroke="#667085" stroke-width="1"/>
+<text x="314" y="1114" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">genre</text>
+<text x="314" y="1134" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">tranche_age</text>
+<text x="314" y="1154" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">secteur_activite</text>
+<text x="314" y="1174" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">code_hash</text>
+<text x="314" y="1194" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">expire_le</text>
+<text x="314" y="1214" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">envoye_le</text>
+<text x="314" y="1234" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">tentatives</text>
+<rect x="1560" y="1200" width="230" height="328" rx="5" fill="#fff" stroke="#6941C6" stroke-width="2"/>
+<path d="M1560,1230 L1560,1205 Q1560,1200 1565,1200 L1785,1200 Q1790,1200 1790,1205 L1790,1230 Z" fill="#6941C6"/>
+<text x="1675" y="1220" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">JOURNAL_AUDIT</text>
+<text x="1574" y="1248" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="700" fill="#172033">id</text>
+<line x1="1574" y1="1251" x2="1588.4" y2="1251" stroke="#172033" stroke-width="1.4"/>
+<line x1="1560" y1="1256" x2="1790" y2="1256" stroke="#6941C6" stroke-width="1"/>
+<text x="1574" y="1274" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">date_action</text>
+<text x="1574" y="1294" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">id_utilisateur</text>
+<text x="1574" y="1314" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">username</text>
+<text x="1574" y="1334" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">role</text>
+<text x="1574" y="1354" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">categorie</text>
+<text x="1574" y="1374" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">action</text>
+<text x="1574" y="1394" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">resultat</text>
+<text x="1574" y="1414" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">cible_type</text>
+<text x="1574" y="1434" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">cible_id</text>
+<text x="1574" y="1454" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">cible_libelle</text>
+<text x="1574" y="1474" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">details</text>
+<text x="1574" y="1494" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">ip</text>
+<text x="1574" y="1514" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="13" font-weight="400" fill="#172033">navigateur</text>
+<text x="40" y="1580" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#667085">Légende : clé primaire soulignée · #attribut (bleu) = clé étrangère · flèche = référence vers la table cible · pointillés = lien logique par email ou identifiant (sans contrainte de clé étrangère) · violet = journal d’audit</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3ZDQ4ODVhMi1hYWI0LTQ2MjktYjY2NS0xZTRlMDIxNTU0OWMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaGmCFRumXLQMrFAk71lV/CQAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowYzJhZDBhZi1hODA0LTRkNWYtOTFjMy00NWM0N2FjNDNkZTdscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoEU178Ga8MZQhTCdGZAt1bQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggWhsfektGB8ohYN+AYnYIqeBfW5zNgZ0yYHvTpYjxY6+kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaMAvssZ1+bEtV+YRbij/4SsAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIKE6AzSzjFeuefMq4rYmbu5DvdQq31aKkTaYMHswg1cOZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GYOiZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjdkNDg4NWEyLWFhYjQtNDYyOS1iNjY1LTFlNGUwMjE1NTQ5Yy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmYzYzZiMDY4LTE2ZWMtNDMwZS1iNjJiLTM5YWUwNGI0ZDNkN3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBaGx96S0YHyiFg34Bidgip4F9bnM2BnTJge9OliPFjr6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggObBfcoUy+RTDWiUu/zG0qRefPDoJFVdEHZ3QZGTbuFWiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggwJ2Ef0aSyLkPaaVyfxLoTxDXw2u1qpu0aG3Qp59jEuZ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQBf+LeQdy+6B9tRpQN8j9fnxAuQzNvMWIzHQIv484OY7GwL1nC7AeajCsOQWa585/p3N0O03NyDnqlze72nxlnU=</c2pa:manifest></metadata></svg>
