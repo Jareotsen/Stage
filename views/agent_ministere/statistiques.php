@@ -429,6 +429,127 @@ if (in_array($_GET['export'] ?? '', ['xlsx', 'csv'], true)) {
     exit();
 }
 
+/* =========================================================
+   EXPORT PDF — avant toute sortie HTML
+   Mêmes données que le classeur Excel : synthèse, détail par
+   consultation, profil des participants et activité.
+   ========================================================= */
+if (($_GET['export'] ?? '') === 'pdf') {
+    require_once '../../includes/export_pdf.php';
+
+    $entier = static fn($n): string => number_format((int) $n, 0, ',', ' ');
+    $part = static fn(int $n, int $total): string => $total > 0 ? number_format(100 * $n / $total, 1, ',', ' ') . ' %' : '–';
+    $dateFr = static fn(?string $sql): string => empty($sql) ? '—' : date('d/m/Y', strtotime($sql));
+
+    // Tableau « libellé / valeur / part » avec barre proportionnelle
+    $tableauRepartition = static function (string $titreColonne, array $valeurs) use ($entier, $part): string {
+        $total = array_sum($valeurs);
+        $max = max(1, ...array_values($valeurs ?: [0]));
+        $html = '<table><thead><tr><th style="width:38%">' . pdf_h($titreColonne) . '</th><th class="d" style="width:12%">Effectif</th>'
+            . '<th class="d" style="width:12%">Part</th><th></th></tr></thead><tbody>';
+        foreach ($valeurs as $libelle => $valeur) {
+            $largeur = max(1, (int) round(100 * $valeur / $max));
+            $html .= '<tr><td>' . pdf_h($libelle) . '</td><td class="d">' . $entier($valeur) . '</td><td class="d">' . $part($valeur, $total) . '</td>'
+                . '<td>' . ($valeur > 0 ? '<div class="barre" style="width:' . $largeur . '%"></div>' : '') . '</td></tr>';
+        }
+        $html .= '<tr class="total"><td>Total</td><td class="d">' . $entier($total) . '</td><td class="d">' . ($total > 0 ? '100,0 %' : '–') . '</td><td></td></tr>';
+        return $html . '</tbody></table>';
+    };
+
+    /* ---------- Synthèse ---------- */
+    $corps = '<table class="kpis"><tr>';
+    foreach ([
+        ['Consultations', $nbConsultations, $nbOuvertes . ' ouverte' . ($nbOuvertes > 1 ? 's' : '')],
+        ['Contributions reçues', $totalContributions, ''],
+        ['Votes exprimés', $totalVotes, ''],
+        ['Participants uniques', $nbParticipants, 'contributeurs + votants'],
+        ['En attente de modération', $totauxModeration['attente'], ''],
+    ] as [$libelle, $valeur, $precision]) {
+        $corps .= '<td><div class="val">' . $entier($valeur) . '</div><div class="lib">' . pdf_h($libelle)
+            . ($precision !== '' ? '<br>' . pdf_h($precision) : '') . '</div></td>';
+    }
+    $corps .= '</tr></table>';
+
+    $corps .= '<h2>Modération des contributions</h2>' . $tableauRepartition('Statut', [
+        'Validées' => $totauxModeration['validees'],
+        'En attente' => $totauxModeration['attente'],
+        'Rejetées' => $totauxModeration['rejetees'],
+    ]);
+    $corps .= '<h2>Avis des votants</h2>' . $tableauRepartition('Vote', ['Pour' => $totalPour, 'Contre' => $totalContre]);
+
+    /* ---------- Détail par consultation ---------- */
+    $corps .= '<h2 class="saut">Détail par consultation</h2>';
+    if (!$lignes) {
+        $corps .= '<p class="muet">Aucune consultation pour le moment.</p>';
+    } else {
+        $corps .= '<table><thead><tr><th>Consultation</th><th style="width:14%">Portée</th><th class="c" style="width:7%">Statut</th>'
+            . '<th class="c" style="width:8%">Ouverture</th><th class="c" style="width:8%">Fermeture</th>'
+            . '<th class="d" style="width:6%">Contrib.</th><th class="d" style="width:6%">Validées</th><th class="d" style="width:6%">Attente</th>'
+            . '<th class="d" style="width:6%">Rejetées</th><th class="d" style="width:6%">Pour</th><th class="d" style="width:6%">Contre</th>'
+            . '<th class="d" style="width:6%">% pour</th></tr></thead><tbody>';
+        $somme = array_fill_keys(['nb_total', 'nb_validees', 'nb_attente', 'nb_rejetees', 'nb_pour', 'nb_contre'], 0);
+        foreach ($lignes as $l) {
+            $ouverte = consultationEstOuverte($l);
+            foreach ($somme as $cle => $_) {
+                $somme[$cle] += (int) $l[$cle];
+            }
+            $exprimes = (int) $l['nb_pour'] + (int) $l['nb_contre'];
+            $corps .= '<tr><td class="gras">' . pdf_h($l['titre']) . '</td>'
+                . '<td>' . pdf_h(empty($l['id_structure']) ? 'Générale' : $l['nom_struc']) . '</td>'
+                . '<td class="c ' . ($ouverte ? 'vert' : 'muet') . '">' . ($ouverte ? 'Ouverte' : 'Clôturée') . '</td>'
+                . '<td class="c">' . $dateFr($l['date_ouverture']) . '</td><td class="c">' . $dateFr($l['date_fermeture']) . '</td>'
+                . '<td class="d">' . $entier($l['nb_total']) . '</td><td class="d">' . $entier($l['nb_validees']) . '</td>'
+                . '<td class="d">' . $entier($l['nb_attente']) . '</td><td class="d">' . $entier($l['nb_rejetees']) . '</td>'
+                . '<td class="d">' . $entier($l['nb_pour']) . '</td><td class="d">' . $entier($l['nb_contre']) . '</td>'
+                . '<td class="d">' . ($exprimes > 0 ? round(100 * $l['nb_pour'] / $exprimes) . ' %' : '–') . '</td></tr>';
+        }
+        $exprimes = $somme['nb_pour'] + $somme['nb_contre'];
+        $corps .= '<tr class="total"><td colspan="5">Total</td>';
+        foreach ($somme as $valeur) {
+            $corps .= '<td class="d">' . $entier($valeur) . '</td>';
+        }
+        $corps .= '<td class="d">' . ($exprimes > 0 ? round(100 * $somme['nb_pour'] / $exprimes) . ' %' : '–') . '</td></tr></tbody></table>';
+        $corps .= '<p class="note">% pour = votes pour / votes exprimés.</p>';
+    }
+
+    /* ---------- Profil des participants ---------- */
+    $corps .= '<h2 class="saut">Profil des participants</h2>';
+    foreach (['genre' => 'Genre', 'age' => 'Tranche d’âge', 'secteur' => 'Secteur d’activité'] as $cle => $titre) {
+        $valeurs = [];
+        foreach ($donneesDemographiques[$cle] as $code => $valeur) {
+            $valeurs[$labelsDemographiques[$cle][$code]] = (int) $valeur;
+        }
+        if ($cle === 'secteur') {
+            arsort($valeurs);
+        }
+        $corps .= $tableauRepartition($titre, $valeurs);
+    }
+    $corps .= '<p class="note">Participants ayant accepté l’utilisation statistique de leur profil. Données agrégées, aucune information individuelle.</p>';
+
+    /* ---------- Activité ---------- */
+    $actifs = array_values(array_filter($activite, static fn($p) => $p['contributions'] + $p['votes'] > 0));
+    $corps .= '<h2>Participation dans le temps</h2>';
+    if (!$actifs) {
+        $corps .= '<p class="muet">Aucune contribution ni aucun vote pour le moment.</p>';
+    } else {
+        $corps .= '<table><thead><tr><th>' . (!empty($parSemaine) ? 'Semaine du' : 'Date') . '</th><th class="d">Contributions</th><th class="d">Votes</th>'
+            . '<th class="d">Cumul contributions</th><th class="d">Cumul votes</th></tr></thead><tbody>';
+        foreach ($actifs as $p) {
+            $corps .= '<tr><td>' . $dateFr($p['date']) . '</td><td class="d">' . $entier($p['contributions']) . '</td><td class="d">' . $entier($p['votes']) . '</td>'
+                . '<td class="d muet">' . $entier($p['cumul_contributions']) . '</td><td class="d muet">' . $entier($p['cumul_votes']) . '</td></tr>';
+        }
+        $corps .= '</tbody></table>';
+    }
+
+    require_once '../../includes/audit.php';
+    journaliser($db, 'export.statistiques', [
+        'cible_libelle' => 'Statistiques des consultations',
+        'details' => ['Format' => 'PDF', 'Consultations exportées' => count($lignes)],
+    ]);
+    envoyer_pdf('Statistiques des consultations', '', $corps, 'statistiques_consultations_' . date('Ymd') . '.pdf', true);
+    exit();
+}
+
 require '../../includes/header_dashboard.php';
 ?>
 
@@ -460,7 +581,10 @@ require '../../includes/header_dashboard.php';
                     <h1 class="mrri-page-title">Statistiques des consultations</h1>
                     <p class="mrri-page-description">Participation et résultats, consultation par consultation.</p>
                 </div>
-                <a href="statistiques.php?export=xlsx" class="mrri-btn mrri-btn-primary"><i class="bi bi-file-earmark-excel" aria-hidden="true"></i> Exporter en Excel</a>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="statistiques.php?export=xlsx" class="mrri-btn mrri-btn-primary"><i class="bi bi-file-earmark-excel" aria-hidden="true"></i> Exporter en Excel</a>
+                    <a href="statistiques.php?export=pdf" class="mrri-btn mrri-btn-outline"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Exporter en PDF</a>
+                </div>
             </div>
 
             <div class="st-kpis">

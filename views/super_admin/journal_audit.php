@@ -141,6 +141,61 @@ if (($_GET['export'] ?? '') === 'xlsx') {
 }
 
 /* =========================================================
+   EXPORT PDF (lignes filtrées) — avant toute sortie HTML
+   Limité aux lignes les plus récentes : au-delà, un PDF devient
+   trop lourd à produire et à lire (l'export Excel reste complet).
+   ========================================================= */
+if (($_GET['export'] ?? '') === 'pdf') {
+    require_once '../../includes/export_pdf.php';
+    $maxPdf = 2000;
+
+    $stmt = $db->prepare("SELECT * FROM journal_audit {$where} ORDER BY date_action DESC, id DESC LIMIT " . $maxPdf);
+    $stmt->execute($parametres);
+    $entrees = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    $descriptionFiltres = [];
+    foreach ($filtresActifs as $cle => $valeur) {
+        $descriptionFiltres[] = $cle . ' = ' . ($cle === 'categorie' ? AUDIT_CATEGORIES[$valeur][0] : $valeur);
+    }
+    journaliser($db, 'export.journal', [
+        'cible_libelle' => 'Journal d’audit',
+        'details' => ['Format' => 'PDF', 'Lignes exportées' => count($entrees), 'Filtres' => $descriptionFiltres ?: ['aucun']],
+    ]);
+
+    $sousTitre = 'Par ' . pdf_h($_SESSION['username'] ?? 'super administrateur')
+        . ' · Filtres : ' . pdf_h($descriptionFiltres ? implode(' ; ', $descriptionFiltres) : 'aucun')
+        . ' · ' . count($entrees) . ' entrée' . (count($entrees) > 1 ? 's' : '')
+        . (count($entrees) === $maxPdf ? ' (limité aux ' . $maxPdf . ' plus récentes ; l’export Excel est complet)' : '');
+
+    $corps = '<table><thead><tr>'
+        . '<th style="width:11%">Date et heure</th><th style="width:11%">Utilisateur</th><th style="width:16%">Action</th>'
+        . '<th style="width:18%">Élément concerné</th><th>Détails</th><th style="width:7%">Résultat</th><th style="width:9%">Adresse IP</th>'
+        . '</tr></thead><tbody>';
+    if (!$entrees) {
+        $corps .= '<tr><td colspan="7" class="muet c">Aucune entrée ne correspond aux filtres.</td></tr>';
+    }
+    foreach ($entrees as $e) {
+        $echec = $e['resultat'] === 'echec';
+        $horodatage = strtotime($e['date_action']);
+        $details = audit_details_lignes($e['details']);
+        $corps .= '<tr>'
+            . '<td>' . date('d/m/Y', $horodatage) . '<br><span class="muet">' . date('H:i:s', $horodatage) . '</span></td>'
+            . '<td><span class="gras">' . pdf_h($e['username'] ?? '—') . '</span><br><span class="muet petit">' . pdf_h($libelleRole($e['role'])) . '</span></td>'
+            . '<td>' . pdf_h($libelleAction($e['action'])) . '</td>'
+            . '<td>' . pdf_h($e['cible_libelle'] ?? '')
+            . ($e['cible_id'] !== null ? '<br><span class="muet petit">' . pdf_h($e['cible_type']) . ' n° ' . pdf_h($e['cible_id']) . '</span>' : '') . '</td>'
+            . '<td class="petit">' . ($details ? implode('<br>', array_map('pdf_h', $details)) : '<span class="muet">—</span>') . '</td>'
+            . '<td class="c ' . ($echec ? 'rouge' : 'vert') . '">' . ($echec ? 'Échec' : 'Succès') . '</td>'
+            . '<td class="muet petit">' . pdf_h($e['ip'] ?? '—') . '</td>'
+            . '</tr>';
+    }
+    $corps .= '</tbody></table>';
+
+    envoyer_pdf('Journal d’audit', $sousTitre, $corps, 'journal_audit_' . date('Ymd_His') . '.pdf', true, 'Document confidentiel');
+    exit();
+}
+
+/* =========================================================
    INDICATEURS (indépendants des filtres)
    ========================================================= */
 $indicateurs = $db->query(
@@ -211,9 +266,14 @@ require '../../includes/header_dashboard.php';
                     <h1 class="mrri-page-title">Journal d’audit</h1>
                     <p class="mrri-page-description">Qui a fait quoi, quand et depuis quelle adresse. Les entrées ne peuvent être ni modifiées ni supprimées.</p>
                 </div>
-                <a href="<?= $h($lien(['export' => 'xlsx'])) ?>" class="mrri-btn mrri-btn-primary" data-zone="export">
-                    <i class="bi bi-file-earmark-excel" aria-hidden="true"></i> Exporter en Excel
-                </a>
+                <div class="d-flex flex-wrap gap-2" data-zone="export">
+                    <a href="<?= $h($lien(['export' => 'xlsx'])) ?>" class="mrri-btn mrri-btn-primary">
+                        <i class="bi bi-file-earmark-excel" aria-hidden="true"></i> Exporter en Excel
+                    </a>
+                    <a href="<?= $h($lien(['export' => 'pdf'])) ?>" class="mrri-btn mrri-btn-outline">
+                        <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Exporter en PDF
+                    </a>
+                </div>
             </div>
 
             <div class="st-kpis">
