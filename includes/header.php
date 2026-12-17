@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Plateforme de consultations publiques</title>
-<link rel="icon" type="image/png" href="../../publique/image/logo.JPG">
+<link rel="icon" type="image/jpeg" href="../../publique/image/logo-mrri.jpeg">
 <link href="../../publique/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
 <link href="../../publique/vendor/fonts/fonts.css" rel="stylesheet">
 <link href="../../publique/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
