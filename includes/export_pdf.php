@@ -10,6 +10,7 @@ use Dompdf\Dompdf;
 use Dompdf\Options;
 
 const PDF_INSTITUTION = 'Ministère de la Réforme et des Relations avec les Institutions';
+const PDF_ADRESSE = '102 impasse Jean-Rémi AYOUNE, Batterie IV ; Site : reformes-institutions.gouv.ga';
 
 // Échappement pour le HTML du rapport
 function pdf_h($valeur): string
@@ -40,13 +41,39 @@ function envoyer_pdf(string $titre, string $sousTitre, string $corps, string $no
 
     $genereLe = 'Généré le ' . date('d/m/Y') . ' à ' . date('H\hi');
 
+    // Armoiries (drapeau et sceau de la République gabonaise) de l'en-tête officiel
+    $sceau = dirname(__DIR__) . '/publique/image/sceau.png';
+    $imageSceau = is_file($sceau)
+        ? '<img src="' . pdf_h($sceau) . '" alt="République gabonaise" style="width:150px;">'
+        : '';
+
+    // En-tête officiel du ministère (première page) : bloc administratif à gauche, armoiries à droite
+    $enteteOfficiel = '<table class="lettre"><tr>'
+        . '<td class="lettre-bloc">'
+        . '<div class="gras">MINISTERE DE LA REFORME ET DES<br>RELATIONS AVEC LES INSTITUTIONS</div>'
+        . '<div>------------</div>'
+        . '<div class="gras">SECRETARIAT GENERAL</div>'
+        . '<div>------------</div>'
+        . '<div>PLATEFORME DE CONSULTATION PUBLIQUE</div>'
+        . '<div class="lettre-numero">N°_______________MRRI/SAMARI/DCSI</div>'
+        . '</td>'
+        . '<td class="lettre-armoiries">' . $imageSceau . '</td>'
+        . '</tr></table>'
+        . '<p class="lettre-date">' . pdf_h($genereLe) . '</p>';
+
     $html = '<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>' . pdf_h($titre) . '</title><style>
-        @page { margin: 22mm 14mm 18mm 14mm; }
+        @page { margin: 16mm 14mm 24mm 14mm; }
         body { font-family: "DejaVu Sans", sans-serif; font-size: 9pt; color: #1F2937; }
-        .entete { border-bottom: 2px solid #3A3FB0; padding-bottom: 8px; margin-bottom: 14px; }
-        .entete h1 { margin: 0 0 4px; font-size: 17pt; color: #1F2366; }
-        .entete p { margin: 0; color: #6B7280; font-size: 8pt; }
-        h2 { margin: 18px 0 6px; padding-bottom: 3px; font-size: 11pt; color: #3A3FB0; border-bottom: 1px solid #3A3FB0; }
+        table.lettre { width: 100%; margin: 0; }
+        table.lettre td { border: 0; padding: 0; background: none; vertical-align: top; }
+        .lettre-bloc { width: 45%; text-align: center; font-family: "Times New Roman", Times, serif; font-size: 9.5pt; line-height: 1.35; color: #000; }
+        .lettre-numero { margin-top: 10px; }
+        .lettre-armoiries { text-align: right; }
+        .lettre-date { margin: 22px 0 0 30px; font-family: "Times New Roman", Times, serif; font-size: 13pt; color: #000; }
+        .entete { margin: 34px 0 14px; padding-bottom: 6px; border-bottom: 1.5px solid #3A3FB0; }
+        .entete h1 { margin: 0 0 8px; text-align: center; font-family: "Times New Roman", Times, serif; font-size: 18pt; font-weight: normal; color: #000; }
+        .entete p { margin: 0; color: #6B7280; font-size: 7.5pt; font-family: "Times New Roman", Times, serif; }
+        h2 { margin: 18px 0 6px; padding-bottom: 3px; font-family: "Times New Roman", Times, serif; font-size: 13pt; font-weight: normal; color: #3A3FB0; border-bottom: 1px solid #3A3FB0; }
         table { width: 100%; border-collapse: collapse; margin-bottom: 6px; }
         thead { display: table-header-group; }
         tr { page-break-inside: avoid; }
@@ -68,9 +95,9 @@ function envoyer_pdf(string $titre, string $sousTitre, string $corps, string $no
         .barre { height: 7px; background: #3A3FB0; }
         .saut { page-break-before: always; }
     </style></head><body>'
+        . $enteteOfficiel
         . '<div class="entete"><h1>' . pdf_h($titre) . '</h1>'
-        . '<p>' . pdf_h(PDF_INSTITUTION) . ' — Plateforme de consultation publique</p>'
-        . '<p>' . pdf_h($genereLe) . ($sousTitre !== '' ? ' · ' . $sousTitre : '') . '</p></div>'
+        . '<p>' . pdf_h(PDF_INSTITUTION) . ($sousTitre !== '' ? ' · ' . $sousTitre : '') . '</p></div>'
         . $corps
         . '</body></html>';
 
@@ -87,17 +114,30 @@ function envoyer_pdf(string $titre, string $sousTitre, string $corps, string $no
     $dompdf->addInfo('Author', PDF_INSTITUTION);
     $dompdf->render();
 
-    // Pied de page sur chaque page : institution, mention, numéro de page
+    // Pied de page officiel sur chaque page : filet, coordonnées du ministère
+    // centrées en italique, mention éventuelle et numéro de page
     $canvas = $dompdf->getCanvas();
-    $police = $dompdf->getFontMetrics()->getFont('DejaVu Sans');
+    $metriques = $dompdf->getFontMetrics();
+    $italique = $metriques->getFont('times', 'italic');
+    $police = $metriques->getFont('times');
     $largeur = $canvas->get_width();
-    $y = $canvas->get_height() - 28;
+    $hauteur = $canvas->get_height();
+    $noir = [0, 0, 0];
     $gris = [0.42, 0.45, 0.5];
-    $canvas->page_text(40, $y, 'MRRI — ' . $titre, $police, 7, $gris);
-    if ($mention !== '') {
-        $canvas->page_text($largeur / 2 - 40, $y, $mention, $police, 7, $gris);
+    $marge = 40;
+
+    $canvas->page_line($marge, $hauteur - 52, $largeur - $marge, $hauteur - 52, $noir, 0.8);
+    foreach ([
+        [PDF_INSTITUTION, $hauteur - 46],
+        [PDF_ADRESSE, $hauteur - 36],
+    ] as [$texte, $y]) {
+        $x = ($largeur - $metriques->getTextWidth($texte, $italique, 7.5)) / 2;
+        $canvas->page_text($x, $y, $texte, $italique, 7.5, $noir);
     }
-    $canvas->page_text($largeur - 95, $y, 'Page {PAGE_NUM} / {PAGE_COUNT}', $police, 7, $gris);
+    if ($mention !== '') {
+        $canvas->page_text($marge, $hauteur - 24, $mention, $police, 7, $gris);
+    }
+    $canvas->page_text($largeur - $marge - 50, $hauteur - 24, 'Page {PAGE_NUM} / {PAGE_COUNT}', $police, 7, $gris);
 
     $dompdf->stream($nomFichier, ['Attachment' => true]);
 }
