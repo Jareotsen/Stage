@@ -176,7 +176,15 @@ img { display: block; max-width: 100%; }
 .actif .flottant { animation: flotte var(--du, 8s) ease-in-out infinite alternate; }
 @keyframes flotte { to { transform: translateY(-26px) rotate(7deg); } }
 
-/* 02 — MRRI */
+/* 02 — Plan */
+.plan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 44px; }
+.partie { position: relative; min-height: 230px; padding: 28px 30px; border-top: 5px solid var(--c); border-radius: 6px 6px 18px 18px; background: #fff; box-shadow: 0 14px 34px rgba(10,26,51,.08); }
+.partie .n { font-family: var(--titre); font-size: 50px; font-weight: 600; line-height: 1; color: var(--encre); }
+.partie > i { position: absolute; top: 30px; right: 30px; color: var(--c); font-size: 34px; }
+.partie b { display: block; margin: 16px 0 8px; font-family: var(--titre); font-size: 28px; font-weight: 600; line-height: 1.15; }
+.partie p { margin: 0; color: var(--gris); font-size: 18px; line-height: 1.45; }
+
+/* 03 — MRRI */
 .d-mrri { display: grid; grid-template-columns: 1fr 640px; gap: 70px; align-items: center; }
 .points { margin: 34px 0 0; padding: 0; list-style: none; }
 .points li { display: flex; gap: 18px; align-items: flex-start; padding: 16px 0; border-top: 1px solid var(--ligne); font-size: 21px; line-height: 1.45; }
@@ -197,7 +205,7 @@ img { display: block; max-width: 100%; }
 .dcsi { display: inline-flex; align-items: center; gap: 12px; margin-top: 26px; padding: 12px 20px; border-radius: 999px; background: var(--nuit); color: #fff; font-size: 17px; }
 .dcsi i { color: var(--jaune); }
 
-/* 03 — Constat */
+/* 04 — Constat */
 .papiers { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; margin-top: 54px; }
 .papier { position: relative; min-height: 300px; padding: 30px 24px; border-radius: 6px; background: #FFFDF6; box-shadow: 0 16px 34px rgba(74,63,42,.16); color: #4A3F2A; transform: rotate(var(--r)); }
 .papier::before { content: ""; position: absolute; top: -14px; left: 50%; width: 80px; height: 26px; background: rgba(252,209,22,.55); transform: translateX(-50%) rotate(-3deg); }
@@ -210,7 +218,7 @@ img { display: block; max-width: 100%; }
 .actif .tampon { animation: tampon .55s cubic-bezier(.5,0,.7,1.4) 2.4s forwards; }
 @keyframes tampon { 0% { opacity: 0; transform: scale(2.6) rotate(-14deg); } 70% { opacity: 1; transform: scale(.92) rotate(-8deg); } 100% { opacity: 1; transform: scale(1) rotate(-8deg); } }
 
-/* 04 — Problématique */
+/* 05 — Problématique */
 .d-pb { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
 .d-pb .guill { position: absolute; top: 70px; left: 90px; color: rgba(252,209,22,.14); font-family: var(--titre); font-size: 420px; line-height: 1; }
 .question { max-width: 24ch; margin: 0; font-family: var(--titre); font-size: 62px; font-weight: 600; line-height: 1.2; }
@@ -219,7 +227,7 @@ img { display: block; max-width: 100%; }
 .d-pb .axes span { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; font-size: 18px; font-weight: 600; }
 .d-pb .axes i { color: var(--vert); }
 
-/* 05 — Solution (orbite) */
+/* 06 — Solution (orbite) */
 .d-sol { display: grid; grid-template-columns: 1fr 640px; gap: 60px; align-items: center; }
 .fonctions { margin: 34px 0 0; padding: 0; list-style: none; counter-reset: f; }
 .fonctions li { position: relative; padding: 18px 0 18px 72px; border-top: 1px solid var(--ligne); font-size: 21px; line-height: 1.45; counter-increment: f; }
@@ -240,7 +248,24 @@ img { display: block; max-width: 100%; }
 .persona span { display: flex; align-items: center; justify-content: center; width: 78px; height: 78px; border: 4px solid #fff; border-radius: 50%; background: var(--c); color: var(--t, #fff); font-size: 30px; box-shadow: 0 12px 26px rgba(10,26,51,.18); }
 .persona em { padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,.95); font-size: 14px; font-style: normal; font-weight: 700; box-shadow: 0 4px 12px rgba(10,26,51,.08); }
 
-/* 06 — Valeur ajoutée */
+.scrum { margin-top: 22px; padding: 20px 24px; border-radius: 18px; background: var(--nuit); color: #fff; }
+.scrum > b { display: flex; align-items: center; gap: 12px; font-size: 20px; }
+.scrum > b i { color: var(--jaune); font-size: 24px; }
+.scrum p { margin: 6px 0 14px; color: rgba(255,255,255,.78); font-size: 17px; line-height: 1.45; }
+.scrum .cycle { display: flex; align-items: center; justify-content: space-between; font-size: 16px; font-weight: 700; }
+.scrum .cycle span { padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.1); }
+.scrum .cycle i { color: var(--jaune); }
+
+/* 07 — Définition */
+.definition { max-width: 1240px; margin: 34px 0 0; padding: 6px 0 6px 34px; border-left: 6px solid var(--jaune); font-family: var(--titre); font-size: 36px; line-height: 1.4; }
+.definition b { color: var(--jaune); font-weight: 600; }
+.reperes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 48px; }
+.repere { padding: 26px 24px; border: 1px solid rgba(255,255,255,.14); border-radius: 18px; background: rgba(255,255,255,.06); }
+.repere i { color: var(--jaune); font-size: 32px; }
+.repere b { display: block; margin: 12px 0 6px; font-size: 22px; }
+.repere p { margin: 0; color: rgba(255,255,255,.76); font-size: 18px; line-height: 1.45; }
+
+/* 08 — Valeur ajoutée */
 .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 40px; overflow: hidden; border-radius: 22px; box-shadow: 0 30px 60px rgba(10,26,51,.13); }
 .compare > div { padding: 34px 40px; }
 .compare .av { background: repeating-linear-gradient(-45deg, #EDE6D6 0 14px, #E6DDC9 14px 28px); color: #4A3F2A; }
@@ -256,7 +281,7 @@ img { display: block; max-width: 100%; }
 .chiffre strong { display: block; font-family: var(--titre); font-size: 52px; font-weight: 600; line-height: 1; color: var(--encre); font-variant-numeric: tabular-nums; }
 .chiffre span { color: var(--gris); font-size: 16px; }
 
-/* 07 — Démarche */
+/* 09 — Démarche */
 .d-dem { display: flex; flex-direction: column; }
 .frise { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; margin: auto 0; }
 .frise::before { content: ""; position: absolute; top: 52px; left: 6%; right: 6%; height: 4px; border-radius: 4px; background: var(--ligne); }
@@ -269,7 +294,7 @@ img { display: block; max-width: 100%; }
 .jalon p { margin: 0 0 14px; color: var(--gris); font-size: 18px; line-height: 1.45; }
 .jalon small { display: inline-block; padding: 6px 14px; border-radius: 999px; background: #E6F6EF; color: var(--vert-f); font-size: 15px; font-weight: 700; }
 
-/* 08 / 09 / 10 — Diagrammes */
+/* 10 / 11 / 12 — Diagrammes */
 .d-uml { display: grid; grid-template-columns: 420px 1fr; gap: 50px; }
 .onglets { display: flex; flex-direction: column; gap: 12px; margin-top: 30px; }
 .onglet { display: flex; align-items: center; gap: 14px; padding: 15px 18px; border: 1px solid var(--ligne); border-radius: 14px; background: #fff; font-size: 18px; font-weight: 600; color: var(--gris); transition: all .45s var(--ease); }
@@ -303,7 +328,7 @@ img { display: block; max-width: 100%; }
 .fleche-mm span.on { background: var(--nuit); color: var(--jaune); }
 .fleche-mm i { color: var(--vert); }
 
-/* 11 — Étude comparative des outils */
+/* 13 — Étude comparative des outils */
 .tableau { width: 100%; margin-top: 38px; border-collapse: separate; border-spacing: 0; font-size: 19px; }
 .tableau th, .tableau td { padding: 16px 22px; text-align: left; border-bottom: 1px solid var(--ligne); }
 .tableau thead th { color: var(--gris); font-size: 14px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
@@ -321,7 +346,7 @@ img { display: block; max-width: 100%; }
 .verdict i { color: var(--jaune); font-size: 30px; }
 .verdict b { color: var(--jaune); }
 
-/* 12 — Types d'architecture */
+/* 14 — Types d'architecture */
 .archis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 44px; }
 .archi { position: relative; display: flex; flex-direction: column; padding: 28px 24px; border: 2px solid var(--ligne); border-radius: 20px; background: #fff; }
 .archi.choix { border-color: var(--vert); box-shadow: 0 24px 50px rgba(0,158,96,.18); }
@@ -337,7 +362,7 @@ img { display: block; max-width: 100%; }
 .archi li .bi-x-circle-fill { color: #C4161C; }
 .archi .ruban { top: -15px; }
 
-/* 13 — MVC dans le projet */
+/* 15 — MVC dans le projet */
 .d-mvc { display: grid; grid-template-columns: 860px 1fr; gap: 50px; }
 .circuit { position: relative; width: 860px; height: 430px; margin-top: 70px; }
 .circuit svg.liens { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -356,7 +381,7 @@ img { display: block; max-width: 100%; }
 .pourquoi li i { flex: none; color: var(--jaune); font-size: 24px; }
 .pourquoi b { display: block; color: #fff; font-size: 20px; }
 
-/* 14 — Outils d'implémentation */
+/* 16 — Outils d'implémentation */
 .outils { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 56px; }
 .outil { position: relative; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; min-height: 220px; padding: 30px 26px; border-radius: 18px; background: #fff; box-shadow: 0 12px 30px rgba(10,26,51,.07); }
 .outil > i { flex: none; display: flex; align-items: center; justify-content: center; width: 68px; height: 68px; border-radius: 18px; background: var(--c); color: #fff; font-size: 32px; }
@@ -369,7 +394,7 @@ img { display: block; max-width: 100%; }
 .dossiers span { padding: 8px 14px; border-radius: 10px; background: var(--nuit); color: rgba(255,255,255,.85); }
 .dossiers span b { color: var(--jaune); font-weight: 600; }
 
-/* 15 — Captures */
+/* 17 — Captures */
 .d-cap { display: grid; grid-template-columns: 360px 1fr; gap: 50px; }
 .navigateur { position: relative; height: 700px; margin-top: 0; overflow: hidden; border-radius: 16px; background: #fff; box-shadow: 0 40px 80px rgba(10,26,51,.22); }
 .navigateur .barre { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; background: #E9EDF3; }
@@ -387,7 +412,7 @@ img { display: block; max-width: 100%; }
 .vignette.on { background: var(--nuit); color: #fff; transform: translateX(12px); }
 .vignette.on i { color: var(--jaune); }
 
-/* 16 — Résultats */
+/* 18 — Résultats */
 .d-res { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
 .tests { margin: 26px 0 0; padding: 0; list-style: none; }
 .tests li { display: flex; align-items: center; gap: 16px; padding: 13px 0; border-top: 1px solid var(--ligne); font-size: 18px; }
@@ -407,7 +432,7 @@ img { display: block; max-width: 100%; }
 .espaces div { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px 8px; border-radius: 16px; background: var(--fond); font-size: 16px; font-weight: 700; }
 .espaces i { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: #fff; color: var(--vert-f); font-size: 24px; box-shadow: 0 8px 18px rgba(10,26,51,.08); }
 
-/* 17 — Conclusion & merci */
+/* 19 — Conclusion & merci */
 .d-fin { display: flex; flex-direction: column; justify-content: center; text-align: center; padding-bottom: 150px; }
 .d-fin canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .d-fin h2 { margin: 0 0 20px; font-family: var(--titre); font-size: 108px; font-weight: 600; line-height: 1; }
@@ -457,7 +482,27 @@ img { display: block; max-width: 100%; }
     </div>
   </section>
 
-  <!-- ===================== 02. LE MRRI ===================== -->
+  <!-- ===================== 02. PLAN ===================== -->
+  <section class="diapo douce" data-chap="Plan">
+    <span class="surtitre" data-a="fondu">Sommaire</span>
+    <h2 class="idee" data-a style="--d:.1">Plan de la <em>présentation</em></h2>
+    <div class="plan">
+      <?php
+      $plan = [
+          ['bi-bank', 'Contexte et problématique', 'Le MRRI, l\'existant et la question posée', 'var(--vert)'],
+          ['bi-lightbulb', 'Solution proposée', 'La plateforme, la consultation publique, la valeur ajoutée', 'var(--jaune)'],
+          ['bi-bezier2', 'Démarche et conception', 'Étapes du projet, diagrammes UML, modèles Merise', 'var(--bleu)'],
+          ['bi-layers', 'Outils et architecture', 'Étude comparative, choix du MVC, implémentation', 'var(--vert)'],
+          ['bi-window', 'Réalisation et résultats', 'Captures d\'écran, tests de recette, sécurité', 'var(--jaune)'],
+          ['bi-flag', 'Conclusion', 'Bilan et perspectives', 'var(--bleu)'],
+      ];
+      foreach ($plan as $i => [$ic, $t, $p, $c]): ?>
+        <div class="partie" data-a style="--d:<?= .3 + $i * .12 ?>;--c:<?= $c ?>"><span class="n"><?= $i + 1 ?></span><i class="bi <?= $ic ?>"></i><b><?= e($t) ?></b><p><?= e($p) ?></p></div>
+      <?php endforeach; ?>
+    </div>
+  </section>
+
+  <!-- ===================== 03. LE MRRI ===================== -->
   <section class="diapo d-mrri" data-chap="Contexte">
     <div>
       <span class="surtitre" data-a="fondu">La structure d'accueil</span>
@@ -483,7 +528,7 @@ img { display: block; max-width: 100%; }
     </div>
   </section>
 
-  <!-- ===================== 03. LE CONSTAT ===================== -->
+  <!-- ===================== 04. LE CONSTAT ===================== -->
   <section class="diapo douce" data-chap="Contexte">
     <span class="surtitre" data-a="fondu">L'existant</span>
     <h2 class="idee" data-a style="--d:.1">Un circuit <em>100 % papier</em> et dispersé</h2>
@@ -504,7 +549,7 @@ img { display: block; max-width: 100%; }
     </div>
   </section>
 
-  <!-- ===================== 04. PROBLÉMATIQUE ===================== -->
+  <!-- ===================== 05. PROBLÉMATIQUE ===================== -->
   <section class="diapo sombre d-pb" data-chap="Problématique">
     <span class="guill" aria-hidden="true">“</span>
     <span class="surtitre" data-a="fondu">Problématique</span>
@@ -516,7 +561,7 @@ img { display: block; max-width: 100%; }
     </div>
   </section>
 
-  <!-- ===================== 05. LA SOLUTION ===================== -->
+  <!-- ===================== 06. LA SOLUTION ===================== -->
   <section class="diapo d-sol" data-chap="Solution">
     <div>
       <span class="surtitre" data-a="fondu">Notre solution</span>
@@ -526,6 +571,11 @@ img { display: block; max-width: 100%; }
         <li data-a="gauche" style="--d:.65"><b>Participer</b><span>Le citoyen vérifie son courriel, donne son avis, vote pour / contre.</span></li>
         <li data-a="gauche" style="--d:.8"><b>Informer</b><span>Fiches, actualités, documents et carte des structures, au même endroit.</span></li>
       </ul>
+      <div class="scrum" data-a style="--d:1">
+        <b><i class="bi bi-arrow-repeat"></i>Réalisée avec une méthode agile : Scrum</b>
+        <p>Un développement par sprints, module par module, adapté à un projet individuel.</p>
+        <div class="cycle"><span>Backlog</span><i class="bi bi-arrow-right"></i><span>Sprint</span><i class="bi bi-arrow-right"></i><span>Revue</span><i class="bi bi-arrow-right"></i><span>Incrément</span></div>
+      </div>
     </div>
     <div class="orbite" data-a="zoom" style="--d:.3" aria-hidden="true">
       <div class="anneau"></div>
@@ -538,7 +588,19 @@ img { display: block; max-width: 100%; }
     </div>
   </section>
 
-  <!-- ===================== 06. VALEUR AJOUTÉE ===================== -->
+  <!-- ===================== 07. DÉFINITION ===================== -->
+  <section class="diapo sombre" data-chap="Solution">
+    <span class="surtitre" data-a="fondu">Définition</span>
+    <h2 class="idee" data-a style="--d:.1">Qu'est-ce qu'une <em>consultation publique</em> ?</h2>
+    <p class="definition" data-a="gauche" style="--d:.4">Une démarche par laquelle une autorité publique <b>recueille l'avis des citoyens</b> et des acteurs concernés sur un projet, un texte ou une politique, <b>avant de prendre sa décision</b>.</p>
+    <div class="reperes">
+      <?php foreach ([['bi-people','Qui ?','Citoyens, associations, entreprises et institutions concernées.'],['bi-file-earmark-text','Sur quoi ?','Un projet de texte, une réforme ou un service public.'],['bi-calendar-range','Comment ?','Une période ouverte, avec une date de début et une date de clôture.'],['bi-signpost-split','Pour quoi ?','Éclairer la décision : l\'avis est consultatif, l\'autorité décide.']] as $i => [$ic, $t, $p]): ?>
+        <div class="repere" data-a style="--d:<?= .8 + $i * .15 ?>"><i class="bi <?= $ic ?>"></i><b><?= $t ?></b><p><?= e($p) ?></p></div>
+      <?php endforeach; ?>
+    </div>
+  </section>
+
+  <!-- ===================== 08. VALEUR AJOUTÉE ===================== -->
   <section class="diapo douce" data-chap="Solution">
     <span class="surtitre" data-a="fondu">Valeur ajoutée</span>
     <h2 class="idee" data-a style="--d:.1">Du guichet au <em>clic</em> : l'avis citoyen devient traçable</h2>
@@ -567,7 +629,7 @@ img { display: block; max-width: 100%; }
     </div>
   </section>
 
-  <!-- ===================== 07. DÉMARCHE ===================== -->
+  <!-- ===================== 09. DÉMARCHE ===================== -->
   <section class="diapo d-dem" data-chap="Conception">
     <span class="surtitre" data-a="fondu">Démarche</span>
     <h2 class="idee" data-a style="--d:.1">Six étapes, de l'<em>observation</em> à la recette</h2>
@@ -587,7 +649,7 @@ img { display: block; max-width: 100%; }
     </div>
   </section>
 
-  <!-- ===================== 08. UML — CAS D'UTILISATION ===================== -->
+  <!-- ===================== 10. UML — CAS D'UTILISATION ===================== -->
   <section class="diapo douce d-uml" data-chap="Conception · UML">
     <div>
       <span class="surtitre" data-a="fondu">UML · Cas d'utilisation</span>
@@ -609,7 +671,7 @@ img { display: block; max-width: 100%; }
     </div>
   </section>
 
-  <!-- ===================== 09. UML — SÉQUENCE ===================== -->
+  <!-- ===================== 11. UML — SÉQUENCE ===================== -->
   <section class="diapo douce d-seq" data-chap="Conception · UML">
     <div>
       <span class="surtitre" data-a="fondu">UML · Diagramme de séquence</span>
@@ -628,7 +690,7 @@ img { display: block; max-width: 100%; }
     </div>
   </section>
 
-  <!-- ===================== 10. MERISE ===================== -->
+  <!-- ===================== 12. MERISE ===================== -->
   <section class="diapo douce d-merise" data-chap="Conception · Merise">
     <div>
       <span class="surtitre" data-a="fondu">Merise · Base de données</span>
@@ -647,7 +709,7 @@ img { display: block; max-width: 100%; }
     </div>
   </section>
 
-  <!-- ===================== 11. ANALYSE DES OUTILS ===================== -->
+  <!-- ===================== 13. ANALYSE DES OUTILS ===================== -->
   <section class="diapo" data-chap="Analyse des outils">
     <span class="surtitre" data-a="fondu">Étude comparative</span>
     <h2 class="idee" data-a style="--d:.1">CMS, framework ou <em>PHP natif</em> ?</h2>
@@ -679,7 +741,7 @@ img { display: block; max-width: 100%; }
     <div class="verdict" data-a style="--d:2.2"><i class="bi bi-trophy"></i><span><b>Résultat :</b> PHP 8 natif + PDO — contrôle total du code, exécution légère, requêtes préparées contre l'injection SQL, et maîtrisé en formation.</span></div>
   </section>
 
-  <!-- ===================== 12. TYPES D'ARCHITECTURE ===================== -->
+  <!-- ===================== 14. TYPES D'ARCHITECTURE ===================== -->
   <section class="diapo douce" data-chap="Architecture">
     <span class="surtitre" data-a="fondu">Architectures logicielles</span>
     <h2 class="idee" data-a style="--d:.1">Quatre façons d'organiser le code</h2>
@@ -702,7 +764,7 @@ img { display: block; max-width: 100%; }
     </div>
   </section>
 
-  <!-- ===================== 13. MVC DANS LE PROJET ===================== -->
+  <!-- ===================== 15. MVC DANS LE PROJET ===================== -->
   <section class="diapo sombre d-mvc" data-chap="Architecture">
     <div>
       <span class="surtitre" data-a="fondu">Architecture retenue</span>
@@ -730,7 +792,7 @@ img { display: block; max-width: 100%; }
     </div>
   </section>
 
-  <!-- ===================== 14. OUTILS D'IMPLÉMENTATION ===================== -->
+  <!-- ===================== 16. OUTILS D'IMPLÉMENTATION ===================== -->
   <section class="diapo douce" data-chap="Implémentation">
     <span class="surtitre" data-a="fondu">Outils d'implémentation</span>
     <h2 class="idee" data-a style="--d:.1">La <em>boîte à outils</em> du projet</h2>
@@ -755,7 +817,7 @@ img { display: block; max-width: 100%; }
     </div>
   </section>
 
-  <!-- ===================== 15. CAPTURES D'ÉCRAN ===================== -->
+  <!-- ===================== 17. CAPTURES D'ÉCRAN ===================== -->
   <section class="diapo douce d-cap" data-chap="Réalisation">
     <div>
       <span class="surtitre" data-a="fondu">Captures d'écran</span>
@@ -784,7 +846,7 @@ img { display: block; max-width: 100%; }
     </div>
   </section>
 
-  <!-- ===================== 16. RÉSULTATS ===================== -->
+  <!-- ===================== 18. RÉSULTATS ===================== -->
   <section class="diapo d-res" data-chap="Résultats">
     <div>
       <span class="surtitre" data-a="fondu">Tests de recette</span>
@@ -816,7 +878,7 @@ img { display: block; max-width: 100%; }
     </div>
   </section>
 
-  <!-- ===================== 17. CONCLUSION & MERCI ===================== -->
+  <!-- ===================== 19. CONCLUSION & MERCI ===================== -->
   <section class="diapo sombre d-fin" data-chap="Conclusion" id="diapo-fin">
     <canvas id="confettis" aria-hidden="true"></canvas>
     <span class="surtitre" data-a="fondu">Conclusion</span>
@@ -838,7 +900,7 @@ img { display: block; max-width: 100%; }
   <div class="entete" id="entete" aria-hidden="true"><span class="chap"><b id="num-chap">01</b><span id="nom-chap"></span></span><span>MRRI · DCSI</span></div>
   <div class="rideau" id="rideau" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="pied" aria-hidden="true"><i id="progression"></i></div>
-  <div class="infos" id="infos"><span class="chrono" id="chrono"><i class="bi bi-stopwatch"></i><span>00:00</span></span><span class="num"><b id="num">01</b> / <span id="total">17</span></span></div>
+  <div class="infos" id="infos"><span class="chrono" id="chrono"><i class="bi bi-stopwatch"></i><span>00:00</span></span><span class="num"><b id="num">01</b> / <span id="total">19</span></span></div>
   <div class="aide" id="aide">← → pour naviguer · F plein écran · T chrono</div>
 </div>
 
